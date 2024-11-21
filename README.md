@@ -5,8 +5,6 @@ List of features:
 
 Main Menu Screen - Simple menu screen when launching the game. Displays the game’s name, and data about the last run. If there wasn’t one, a blank box is displayed instead.  “NEW GAME (E)” is displayed at the bottom. When pressing ‘E’ the game starts.
 
-Screen Resizer - ()
-
 Text boxes - Any text information like characters speech, objects description and additional info in-game, is displayed inside text boxes.
 
 Player movement - The character moves with ‘WASD’ keys.
