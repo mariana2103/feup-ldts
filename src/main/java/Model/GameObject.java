@@ -4,7 +4,7 @@ package Model;
 public class GameObject extends Element  {
     String name;
 
-    public GameObject(int x, int y) {
+    public GameObject(int x, int y, String name) {
         super(x,y);
         this.name = name;
     }
@@ -13,5 +13,5 @@ public class GameObject extends Element  {
     }
 
     //future implementation
-    public void interact() {} //different types of interaction for different types of objects
+    public void activate() {} //different types of interaction for different types of objects
 }
