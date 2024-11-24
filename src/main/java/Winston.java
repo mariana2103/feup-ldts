@@ -6,7 +6,10 @@ public class Winston {
     private static Position position;
     private static Winston instance;
 
-    private Winston(int x, int y) { position = new Position(x, y);}
+    private Winston(int x, int y) {
+        position = new Position(x, y);
+    }
+
     public Position getPosition() {return position;} // Getter for position
     public void setPosition(Position position) {this.position = position;} // Setter for position
 
