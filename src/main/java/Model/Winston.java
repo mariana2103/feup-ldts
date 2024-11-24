@@ -1,9 +1,14 @@
 package Model;
 
+import com.googlecode.lanterna.screen.TerminalScreen;
+
+import java.io.IOException;
+
 public class Winston extends Element{
     private static Winston instance;
 
     private Winston(int x, int y) {super(x, y);}
+
     //
             // Move methods
             public void moveUp() {
@@ -27,6 +32,11 @@ public class Winston extends Element{
                 }
                 return instance;
             }
+
+    @Override
+    public void draw(GameObject model, TerminalScreen screen) throws IOException {
+
+    }
 
 }
 
