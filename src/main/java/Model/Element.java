@@ -19,5 +19,5 @@ public abstract class Element {
     public void setY(int y) {this.position.setY(y);}
 
     //Element viewer related
-    public abstract void draw(GameObject model, TerminalScreen screen) throws IOException;
+    public void draw(GameObject model, TerminalScreen screen) throws IOException{};
 }

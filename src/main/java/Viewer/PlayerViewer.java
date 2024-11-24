@@ -1,12 +1,8 @@
 package Viewer;
 
-
 import Model.Winston;
 import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.screen.TerminalScreen;
-
-import java.io.IOException;
-
 
 public class PlayerViewer implements ElementViewer<Winston> {  // Implement the interface
     @Override

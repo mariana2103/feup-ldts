@@ -33,10 +33,5 @@ public class Winston extends Element{
                 return instance;
             }
 
-    @Override
-    public void draw(GameObject model, TerminalScreen screen) throws IOException {
-
-    }
-
 }
 
