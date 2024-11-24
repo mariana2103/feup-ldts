@@ -1,31 +1,36 @@
-import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.TextCharacter;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.TerminalScreen;
-import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
-import com.googlecode.lanterna.terminal.Terminal;
 
 import java.io.IOException;
 
 public class Game {
-    private static TerminalScreen screen;
+    private Winston winston;
+    private KeyHandler keyHandler;
+    private ScreenMaker screen;
 
-    public static void main(String[] args) throws IOException {
-        try {
-            TerminalSize terminalSize = new TerminalSize(96, 36);
-            DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory()
-                    .setInitialTerminalSize(terminalSize);
-            Terminal terminal = terminalFactory.createTerminal();
+    public Game() throws IOException {
+        screen = new ScreenMaker();
+        winston = new Winston(10,10);
+        keyHandler = new KeyHandler(winston);
+    }
 
-            screen = new TerminalScreen(terminal);
-            screen.setCursorPosition(null); // we don't need a cursor
-            screen.startScreen(); // screens must be started
+    public void draw() throws IOException {
+        screen.getScreen().clear();
+        winston.draw(screen.getScreen());
+        screen.getScreen().refresh();
+    }
 
-        } catch (IOException e) {
-            e.printStackTrace();
+    public boolean run() throws IOException {
+        KeyStroke key = screen.getScreen().readInput();
+
+        if (key.getKeyType() == KeyType.Escape){
+            screen.getScreen().stopScreen(true);
+            return false;
         }
-        screen.clear();
-        screen.setCharacter(10, 10, TextCharacter.fromCharacter('X')
-                [0]);
-        screen.refresh();
+
+        keyHandler.processKey(key);
+        draw();
+        return true;
     }
-    }
+}
