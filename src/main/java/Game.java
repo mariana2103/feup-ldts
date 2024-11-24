@@ -11,7 +11,7 @@ public class Game {
 
     public Game() throws IOException {
         screen = ScreenMaker.getInstance(); // Singleton access
-        winston = new Winston(10,10);
+        winston = Winston.getInstance();
         keyHandler = new KeyHandler(winston);
     }
 

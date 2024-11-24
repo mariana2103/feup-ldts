@@ -3,9 +3,10 @@ import com.googlecode.lanterna.screen.TerminalScreen;
 import java.io.IOException;
 
 public class Winston {
-    private Position position;
+    private static Position position;
+    private static Winston instance;
 
-    public Winston(int x, int y) { position = new Position(x, y);}
+    private Winston(int x, int y) { position = new Position(x, y);}
     public Position getPosition() {return position;} // Getter for position
     public void setPosition(Position position) {this.position = position;} // Setter for position
 
@@ -30,4 +31,12 @@ public class Winston {
             public void draw(TerminalScreen screen) throws IOException {
                 screen.setCharacter(position.getX(), position.getY(), TextCharacter.fromCharacter('X')[0]); // Draw 'X' at position
             }
-        }
+
+            public static Winston getInstance() {
+                    if (instance == null) {
+                        instance = new Winston(10, 10);
+                    }
+                    return instance;
+                }
+            }
+
