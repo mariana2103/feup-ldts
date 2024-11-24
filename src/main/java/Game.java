@@ -1,6 +1,9 @@
+import Controller.KeyHandler;
+import Model.Winston;
+import Viewer.PlayerViewer;
+import Viewer.ScreenMaker;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
-import com.googlecode.lanterna.screen.TerminalScreen;
 
 import java.io.IOException;
 
@@ -17,7 +20,8 @@ public class Game {
 
     public void draw() throws IOException {
         screen.getScreen().clear();
-        winston.draw(screen.getScreen());
+        PlayerViewer playerViewer = new PlayerViewer();
+        playerViewer.draw(screen.getScreen(),winston);
         screen.getScreen().refresh();
     }
 

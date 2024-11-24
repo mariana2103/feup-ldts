@@ -1,3 +1,5 @@
+package Model;
+
 import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.screen.TerminalScreen;
 

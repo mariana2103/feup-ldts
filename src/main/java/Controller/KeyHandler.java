@@ -1,3 +1,6 @@
+package Controller;
+
+import Model.Winston;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 

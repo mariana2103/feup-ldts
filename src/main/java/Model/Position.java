@@ -1,3 +1,5 @@
+package Model;
+
 public class Position {
     private static int x;
     private static int y;
