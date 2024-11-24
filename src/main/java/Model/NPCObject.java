@@ -1,7 +1,7 @@
 package Model;
 
-public class MovableObject extends GameObject {
-    public MovableObject(int x, int y, String name) {
+public class NPCObject extends GameObject {
+    public NPCObject(int x, int y, String name) {
         super(x, y, name);
     }
 

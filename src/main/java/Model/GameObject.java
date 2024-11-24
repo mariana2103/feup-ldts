@@ -13,5 +13,8 @@ public class GameObject extends Element  {
     }
 
     //future implementation
-    public void activate() {} //different types of interaction for different types of objects
+    public void activate() {} //
+    /*when the player walks past an object he can choose
+    to interact with it by pressing E and "activating" that object, or not
+     */
 }
