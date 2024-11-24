@@ -1,6 +1,9 @@
+import Controller.KeyHandler;
+import Model.Winston;
+import Viewer.PlayerViewer;
+import Viewer.ScreenMaker;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
-import com.googlecode.lanterna.screen.TerminalScreen;
 
 import java.io.IOException;
 
@@ -11,13 +14,14 @@ public class Game {
 
     public Game() throws IOException {
         screen = ScreenMaker.getInstance(); // Singleton access
-        winston = Winston.getInstance();
+        winston = new Winston(10,10); //mudar
         keyHandler = new KeyHandler(winston);
     }
 
     public void draw() throws IOException {
         screen.getScreen().clear();
-        winston.draw(screen.getScreen());
+        PlayerViewer playerViewer = new PlayerViewer();
+        playerViewer.draw(winston,screen.getScreen());
         screen.getScreen().refresh();
     }
 
