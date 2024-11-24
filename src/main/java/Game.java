@@ -1,6 +1,8 @@
 import Controller.KeyHandler;
+import Model.GameObject;
 import Model.Winston;
-import Viewer.PlayerViewer;
+import Viewer.GameObjectViewer;
+import Viewer.WinstonViewer;
 import Viewer.ScreenMaker;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
@@ -11,17 +13,28 @@ public class Game {
     private Winston winston;
     private KeyHandler keyHandler;
     private ScreenMaker screen;
+    private GameObject randomObject;
+    private WinstonViewer winstonViewer;
+    private GameObjectViewer gameObjectViewer;
 
     public Game() throws IOException {
         screen = ScreenMaker.getInstance(); // Singleton access
         winston = Winston.getInstance();
+        randomObject = new GameObject(30, 20);
+
         keyHandler = new KeyHandler(winston);
+
+        winstonViewer = new WinstonViewer();
+        gameObjectViewer = new GameObjectViewer();
+
     }
 
     public void draw() throws IOException {
         screen.getScreen().clear();
-        PlayerViewer playerViewer = new PlayerViewer();
-        playerViewer.draw(winston,screen.getScreen());
+
+        winstonViewer.draw(winston,screen.getScreen());
+        gameObjectViewer.draw(randomObject,screen.getScreen());
+
         screen.getScreen().refresh();
     }
 
@@ -35,6 +48,7 @@ public class Game {
 
         keyHandler.processKey(key);
         draw();
+
         return true;
     }
 }

@@ -1,6 +1,7 @@
 package Model;
 
-public abstract class GameObject extends Element  {
+//will be made abstract when actual objects start being introduced
+public class GameObject extends Element  {
     String name;
 
     public GameObject(int x, int y) {

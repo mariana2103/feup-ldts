@@ -1,9 +1,5 @@
 package Model;
 
-import com.googlecode.lanterna.screen.TerminalScreen;
-
-import java.io.IOException;
-
 public class Winston extends Element{
     private static Winston instance;
 
@@ -11,9 +7,7 @@ public class Winston extends Element{
 
     //
             // Move methods
-            public void moveUp() {
-                this.setY(this.getY() - 1); // Decrement y to move up
-            }
+            public void moveUp() {this.setY(this.getY() - 1);} // Decrement y to move up
 
             public void moveDown() {
                 this.setY(this.getY() + 1); // Increment y to move down
