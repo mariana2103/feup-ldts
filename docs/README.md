@@ -8,7 +8,7 @@
 Blindfolded is a 2D exploration game where the player controls a rookie cop and detective Winston F. Scholes, who must investigate a house where the murder of Louise Rosewaters, a known Hollywood actress and model, allegedly happened. By exploring the house, interacting with objects and solving puzzles, the player will get closer to solving the case. The knowledge acquired through exploring is then tested by Winston’s boss.
 
 ><p>
->Project developed by Leonor (up@fe.up.pt) Mariana Almeida (up202405731@fe.up.pt) and Tomás Salgueiro (up@fe.up.pt)
+>Project developed by Leonor Matias (up202303772@fe.up.pt) Mariana Almeida (up202405731@fe.up.pt) and Tomás Salgueiro (up202305511@fe.up.pt)
 ></p>
 
 ## Table of Contents
@@ -30,7 +30,7 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 
 `S`: Moves the player down.
 
-`E`: Makes the player interact with the objects.
+`E`: Makes the player interact with the objects and confirm choices.
 
 `ESC`: Press ESC to quit.
 
