@@ -10,7 +10,7 @@ public class Game {
     private ScreenMaker screen;
 
     public Game() throws IOException {
-        screen = new ScreenMaker();
+        screen = ScreenMaker.getInstance(); // Singleton access
         winston = new Winston(10,10);
         keyHandler = new KeyHandler(winston);
     }

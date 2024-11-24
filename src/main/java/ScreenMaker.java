@@ -7,9 +7,9 @@ import java.io.IOException;
 
 public class ScreenMaker {
     private static TerminalScreen screen;
-    private Winston winston;
+    private static ScreenMaker instance;
 
-    public ScreenMaker() throws IOException {
+    private ScreenMaker() throws IOException {
         try {
             TerminalSize terminalSize = new TerminalSize(96, 36);
             DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory()
@@ -25,7 +25,16 @@ public class ScreenMaker {
             e.printStackTrace();
         }
     }
+
+    public static ScreenMaker getInstance() throws IOException {
+        if (instance == null) {
+            instance = new ScreenMaker();
+        }
+        return instance;
+    }
+
     public TerminalScreen getScreen() {
         return screen;
     }
 }
+
