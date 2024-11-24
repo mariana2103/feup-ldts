@@ -21,7 +21,7 @@ public class Game {
     public void draw() throws IOException {
         screen.getScreen().clear();
         PlayerViewer playerViewer = new PlayerViewer();
-        playerViewer.draw(screen.getScreen(),winston);
+        playerViewer.draw(winston,screen.getScreen());
         screen.getScreen().refresh();
     }
 

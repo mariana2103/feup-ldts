@@ -5,25 +5,22 @@ import com.googlecode.lanterna.screen.TerminalScreen;
 
 import java.io.IOException;
 
-public class GameObject {
-    protected Position position;
-    protected String name;
+public abstract class GameObject extends Element  {
+    String name;
 
     public GameObject(int x, int y) {
-        position = new Position(x, y);
+        super(x,y);
         name = name;
     }
 
-    public Position getPosition() {
-        return position;
-    }
     public String getName() {
         return name;
     }
 
     public void interact() {} //different types of interaction for different types of objects
 
-    public void draw(TerminalScreen screen) throws IOException {
-        screen.setCharacter(position.getX(), position.getY(), TextCharacter.fromCharacter('O')[0]);
+    @Override
+    public void draw(GameObject model, TerminalScreen screen) throws IOException {
+        screen.setCharacter(model.getPosition().getX(), model.getPosition().getY(), TextCharacter.fromCharacter('O')[0]);
     }
 }
