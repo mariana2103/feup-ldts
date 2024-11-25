@@ -46,3 +46,5 @@ bin/
 out/
 build/
 *.iml
+gradlew
+gradlew.bat
