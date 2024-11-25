@@ -48,32 +48,12 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 
 ## GENERAL UML
 <p >
-  <img src="UML/game.png" alt="game"/>
+  <img src="UML/GeneralUML.png" alt="General_UML"/>
 </p>
 
 ## DESIGN PATTERNS
 
 ### Code Structure
-
-#### Problem in Context
-
-When developing software that requires a user interface, it's crucial to establish a well-structured architectural pattern. The code should be organized in a way that promotes separation of responsibilities, ensuring that each part of the code handles a specific task. This avoids violations of the Single Responsibility Principle and keeps the system manageable.
-
-To achieve this, we needed an approach that allows us to handle various parts of our game independently—such as processing user input, rendering graphics, and managing game logic.
-
-#### The Pattern
-
-To address these needs, we chose the Model/View/Controller (MVC) pattern, a commonly used design in graphical user interfaces (GUIs). This pattern breaks down the application into three distinct parts:
-
-- **Model** – Represents the game's data, rules, and core logic.
-- **View** – Renders the model's state and interacts with the controller based on user actions.
-- **Controller** – Connects the model and view, processing user inputs and updating the model accordingly.
-With this pattern in mind, we began by creating initial classes and methods for each section of the game. After integrating and refining our code, we established the core game components. The MVC pattern allowed us to make further adjustments smoothly, as the components were well-isolated and could be modified without extensive interdependencies.
-
-#### Consequences
-
-As previously discussed, applying this architecture pattern enables cleaner code organization and separation of responsibilities, which minimizes the likelihood of one change causing issues in other parts of the code. This modular structure is especially beneficial when making updates or expanding the game, as each component operates more independently, allowing for simpler adjustments and reducing the chance of conflicts across the codebase.
-
 #### Implementation
 
 <p >
@@ -102,6 +82,9 @@ Using the Singleton pattern ensures a single, consistent instance of a class, ma
   <img src= "UML/Singleton.png" style="width: 35%; height: auto;" alt="Singleton"/>
 </p>
 
+<p >
+  <img src= "UML/SingletonState.png" style="width: 35%; height: auto;" alt="Singleton"/>
+</p>
 
 #### Problem in Context
 
@@ -114,7 +97,7 @@ The solution involves implementing the State Pattern to manage different game st
 #### Consequence
 
 Implementing the State Pattern improves maintainability and extensibility by organizing behavior into distinct state classes, making it easier to add new states without modifying existing code. It also enhances code readability by clearly separating state-specific logic.
-Nevertheless, it introduces complexity and an increase in the number of classes, which can make the code harder to navigate. Managing state transitions can become challenging, leading to potential bugs and difficulties in debugging. Additionally, the pattern may incur performance overhead due to extra memory usage and object management, which might not be ideal for simpler applications.
+Nevertheless, it introduces complexity and an increase in the number of classes, which can make the code harder to navigate. Managing state transitions can become challenging, leading to potential bugs and difficulties in debugging. Additionally, the pattern may incur performance overhead due to extra memory usage and object management.
 
 #### Implementation
 
@@ -122,14 +105,18 @@ Nevertheless, it introduces complexity and an increase in the number of classes,
   <img src= "UML/State.png" alt="State"/>
 </p>
 
+<p >
+  <img src= "UML/GameState.png" alt="State"/>
+</p>
+
 
 #### Problem in Context
 
-In a video game, the player is in a house and needs to collect two items: a key and a flashlight. These items are located in the Living Room. The Bedroom Door is locked at the start. Once both the key and flashlight are collected, the Bedroom Door will unlock.
+In Blindfolded, the player is in a house and needs to move between rooms and  interact with items.  When the player presses the interact key near an item, it is added to their inventor and every change needs to update the state of the item and the room. When 
 
 #### The pattern
 
-The game loop handles player movement and interactions, constantly checking for input. When the player presses the interact key near an item, it is added to their inventory. The game logic checks if both items have been collected, and if so, updates the state of the Bedroom Door to unlocked. The loop also continuously updates the game world, rendering the player, items, and the door. It ensures that the player's progress is reflected in real-time. Once the door is unlocked, the player can proceed to the next area, ending the loop.
+The game loop handles player movement and interactions, constantly checking for input. The game logic checks if any items have been collected, and if so, updates the state of other elements of the room. The loop also continuously updates the game world, rendering the player, items, and the room. It ensures that the player's progress is reflected in real-time.
 
 #### Consequence
 
@@ -138,45 +125,26 @@ The game loop ensures that input (like movement and item collection) is processe
 #### Implementation
 
 <p >
-  <img src= "UML/Game_loop.png" alt="Game_loop"/>
+  <img src= "UML/GameLoop.png" alt="Game_loop"/>
 </p>
 
 
 #### Problem in Context
 
-You are developing a cross-platform application that requires different types of UI elements (buttons, menus, and dialogs). Each platform should have its own specific design for these UI elements. The goal is to allow the creation of these platform-specific UI elements without tightly coupling the client code to the underlying platform-specific classes. The client should be able to easily switch between platform designs without changing the code that uses the UI elements.
+In developing the game, there was a need to manage multiple controllers, each responsible for handling a specific state of the game (e.g., start menu, gameplay, quiz, game over). This design choice allows the system to process user inputs and update the view differently depending on the game’s state.
 
 #### The pattern
 
-To solve this problem, we can implement the Abstract Factory pattern, which allows us to create related objects without specifying their concrete classes. You would create a separate factory for each platform that implements this interface.. Each factory would generate platform-specific versions of the UI components. The client can then interact with these factories to create the necessary components.
+To address this, the Abstract Factory pattern was employed. This pattern allows the game to instantiate controllers based on the current state without needing to reference specific controller classes. This design abstracts away the instantiation details, enabling the system to request controllers through a single interface rather than managing them individually.
 
 #### Consequence
 
-This pattern ensures that related products across the platform are consistent. Adding a new family of products does not require changes to the client code which promotes easier maintenance and extensibility. On the other hand, it is very difficult to add new product types across the existing families.
+By using the Abstract Factory pattern, the codebase gains flexibility and modularity in several ways like easier maintenance and expansion, reduced coupling and encapsulation of instantiation logic. Using the Abstract Factory pattern in this context results in a cleaner, more adaptable codebase that can evolve with the game’s requirements.
 
 #### Implementation
 
 <p >
-  <img src= "UML/abstract_factory.png" style="width: 35%; height: auto;" alt="abastract_factory"/>
-</p>
-
-
-#### Problem in context
-
-In a game, players need to locate a hidden house on a vast map, but the random placement of the house makes it difficult to find. Without clear guidance, players often wander aimlessly, leading to frustration and reducing the overall enjoyment of the game. The lack of direction results in wasted time and disengagement from the experience.
-
-#### The pattern
-
-Use the Observer Pattern to dynamically update environmental clues. The hidden house acts as the subject, and various environmental elements (e.g., glowing arrows) act as observers. As the player moves closer to the house, the house notifies its observers to change their state.
-
-#### Consequence
-
-The Observer Pattern offers clear benefits for guiding players in the 2D game. It allows environmental clues to dynamically respond to the player's proximity to the hidden house, creating a seamless and engaging experience. Its modular design makes it easy to add or change clues without affecting the core system. That said, it adds some complexity, requiring careful implementation to avoid potential performance issues.
-
-#### Implementation
-
-<p >
-  <img src= "UML/observer.png" alt="observer"/>
+  <img src= "UML/AbstractFactory.png" style="width: 35%; height: auto;" alt="abastract_factory"/>
 </p>
 
 
