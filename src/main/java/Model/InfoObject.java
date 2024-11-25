@@ -7,5 +7,12 @@ public class InfoObject extends GameObject {
         super(x, y, name);
         this.lore = lore;
     }
-    //future implement function to display the lore in a textbox
+
+    public void setLore(String s) {
+        this.lore = s;
+    }
+
+    public String getLore() {
+        return this.lore;
+    }
 }
