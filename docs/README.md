@@ -26,15 +26,13 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 ## MOCKS
 
 **Scenery**
-<center>
-  <img src="mocks/garden_mockup.png" style="width: 55%; height: auto;" alt="abstract_factory"/>
-</center>
+
+<img src="mocks/garden_mockup.png" style="width: 70%; height: auto;" alt="abstract_factory"/>
+
 
 **Winston: Main character**
 
-<center>
-  <img src="mocks/winston_showcase.gif" style="width: 35%; height: auto;" alt="abstract_factory"/>
-</center>
+<img src="mocks/winston_showcase.gif" style="width: 35%; height: auto;" alt="abstract_factory"/>
 
 ## CONTROLS
 
@@ -123,12 +121,16 @@ Nevertheless, it introduces complexity and an increase in the number of classes,
 
 #### Implementation
 
-<p >
-  <img src= "UML/State.png" alt="State"/>
-</p>
+**State UML**
 
 <p >
-  <img src= "UML/GameState.png" alt="State"/>
+  <img src= "UML/State.png" style=" height: 200px;" alt="State"/>
+</p>
+
+**State Diagram**
+
+<p >
+  <img src= "UML/GameState.png" style=" height: 200px;" alt="State"/>
 </p>
 
 
@@ -147,7 +149,7 @@ The game loop ensures that input (like movement and item collection) is processe
 #### Implementation
 
 <p >
-  <img src= "UML/GameLoop.png" alt="Game_loop"/>
+  <img src= "UML/GameLoop.png" style=" height: 200px;" alt="Game_loop"/>
 </p>
 
 
@@ -166,7 +168,7 @@ By using the Abstract Factory pattern, the codebase gains flexibility and modula
 #### Implementation
 
 <p >
-  <img src= "UML/AbstractFactory.png" style="width: 35%; height: auto;" alt="abastract_factory"/>
+  <img src= "UML/AbstractFactory.png" style=" height: 200px;" alt="abastract_factory"/>
 </p>
 
 
