@@ -81,6 +81,104 @@ As previously discussed, applying this architecture pattern enables cleaner code
 </p>
 
 
+#### Problem in Context
+
+In a game where scenes change frequently and new objects are introduced for interaction, it’s crucial to have a well-designed system to manage instance creation. Without proper control, multiple instances of the same resource or component could be created, leading to inconsistencies or inefficiencies. Ensuring that only one instance of a resource or component is active at any time is key to solving this problem.
+
+#### The Pattern
+
+The solution consists in using the Singleton pattern, commonly used to ensure a class has only one instance and provides global access to it. It's useful for managing shared resources,like a configuration manager, where multiple instances would lead to inconsistency or resource conflicts. The pattern typically involves a private static instance and a public static method to access it, ensuring that only one instance is created.
+A typical implementation involves:
+- A private static variable to hold the unique instance.
+- A public static method to provide access to that instance, ensuring  it's only created once.
+
+#### Consequences
+
+Using the Singleton pattern ensures a single, consistent instance of a class, making it ideal for managing shared resources. However, it can introduce global state, complicating testing and debugging. Overuse of Singleton can lead to tightly coupled code, reducing flexibility. It may also become a bottleneck, affecting performance in large systems. Additionally, it creates a single point of failure, which can impact system reliability.
+
+#### Implementation
+
+<p >
+  <img src= "UML/Singleton.png" alt="Singleton"/>
+</p>
+
+
+#### Problem in Context
+
+In a game where the player explores a house and picks up objects, the game’s state changes based on the objects the player picks up and interacts with. The game involves different rooms, and each room contains various objects that the player can pick up, examine, or use. The state of the game should reflect the player’s actions and which objects are in the player's inventory.
+
+#### The pattern
+
+The solution involves implementing the State Pattern to manage different game states such as exploring rooms, picking up objects, examining them, and interacting with the inventory. Each state encapsulates the logic for specific player actions. The game context transitions between these states based on player input. When the player interacts with objects or views their inventory, the current state changes accordingly, enabling smooth gameplay progression and state management. This approach ensures scalability and maintainability.
+
+#### Consequence
+
+Implementing the State Pattern improves maintainability and extensibility by organizing behavior into distinct state classes, making it easier to add new states without modifying existing code. It also enhances code readability by clearly separating state-specific logic.
+Nevertheless, it introduces complexity and an increase in the number of classes, which can make the code harder to navigate. Managing state transitions can become challenging, leading to potential bugs and difficulties in debugging. Additionally, the pattern may incur performance overhead due to extra memory usage and object management, which might not be ideal for simpler applications.
+
+#### Implementation
+
+<p >
+  <img src= "UML/State.png" alt="State"/>
+</p>
+
+
+#### Problem in Context
+
+In a video game, the player is in a house and needs to collect two items: a key and a flashlight. These items are located in the Living Room. The Bedroom Door is locked at the start. Once both the key and flashlight are collected, the Bedroom Door will unlock.
+
+#### The pattern
+
+The game loop handles player movement and interactions, constantly checking for input. When the player presses the interact key near an item, it is added to their inventory. The game logic checks if both items have been collected, and if so, updates the state of the Bedroom Door to unlocked. The loop also continuously updates the game world, rendering the player, items, and the door. It ensures that the player's progress is reflected in real-time. Once the door is unlocked, the player can proceed to the next area, ending the loop.
+
+#### Consequence
+
+The game loop ensures that input (like movement and item collection) is processed continuously. This means that the player receives immediate feedback based on their actions, leading to a smooth and interactive experience. However, since the loop runs repeatedly and checks for input and updates, performance could become a concern.
+
+#### Implementation
+
+<p >
+  <img src= "UML/Game_loop.png" alt="Game_loop"/>
+</p>
+
+
+#### Problem in Context
+
+You are developing a cross-platform application that requires different types of UI elements (buttons, menus, and dialogs). Each platform should have its own specific design for these UI elements. The goal is to allow the creation of these platform-specific UI elements without tightly coupling the client code to the underlying platform-specific classes. The client should be able to easily switch between platform designs without changing the code that uses the UI elements.
+
+#### The pattern
+
+To solve this problem, we can implement the Abstract Factory pattern, which allows us to create related objects without specifying their concrete classes. You would create a separate factory for each platform that implements this interface.. Each factory would generate platform-specific versions of the UI components. The client can then interact with these factories to create the necessary components.
+
+#### Consequence
+
+This pattern ensures that related products across the platform are consistent. Adding a new family of products does not require changes to the client code which promotes easier maintenance and extensibility. On the other hand, it is very difficult to add new product types across the existing families.
+
+#### Implementation
+
+<p >
+  <img src= "UML/abstract_factory.png" alt="abastract_factory"/>
+</p>
+
+
+#### Problem in context
+
+In a game, players need to locate a hidden house on a vast map, but the random placement of the house makes it difficult to find. Without clear guidance, players often wander aimlessly, leading to frustration and reducing the overall enjoyment of the game. The lack of direction results in wasted time and disengagement from the experience.
+
+#### The pattern
+
+Use the Observer Pattern to dynamically update environmental clues. The hidden house acts as the subject, and various environmental elements (e.g., glowing arrows) act as observers. As the player moves closer to the house, the house notifies its observers to change their state.
+
+#### Consequence
+
+The Observer Pattern offers clear benefits for guiding players in the 2D game. It allows environmental clues to dynamically respond to the player's proximity to the hidden house, creating a seamless and engaging experience. Its modular design makes it easy to add or change clues without affecting the core system. That said, it adds some complexity, requiring careful implementation to avoid potential performance issues.
+
+#### Implementation
+
+<p >
+  <img src= "UML/observer.png" alt="observer"/>
+</p>
+
 
 ## TESTING
 
