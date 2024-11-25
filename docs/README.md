@@ -27,12 +27,12 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 
 **Scenery**
 
-<img src="docs/mocks/garden_mockup.png" style="width: 70%; height: auto;" alt="abstract_factory"/>
+<img src="mocks/garden_mockup.png" style="width: 70%; height: auto;" alt="abstract_factory"/>
 
 
 **Winston: Main character**
 
-<img src="docs/mocks/winston_showcase.gif" style="width: 35%; height: auto;" alt="abstract_factory"/>
+<img src="mocks/winston_showcase.gif" style="width: 35%; height: auto;" alt="abstract_factory"/>
 
 ## CONTROLS
 
@@ -64,7 +64,7 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 
 ## GENERAL UML
 <p >
-  <img src="docs/UML/GeneralUML.png" style = "width = 100%;" alt="General_UML"/>
+  <img src="UML/GeneralUML.png" style = "width = 100%;" alt="General_UML"/>
 </p>
 
 **Note**: ElementViewer is an Interface, and is implemented in WinstonViewer (not PlayerViewer), TileViewer, and GameObjectViewer (instead of MobViewer and ObjectViewer). 
@@ -75,7 +75,7 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 #### Implementation
 
 <p >
-  <img src= "docs/UML/MVC.png" style = "width = 60%;" alt="MVC"/>
+  <img src= "UML/MVC.png" style = "width = 60%;" alt="MVC"/>
 </p>
 
 
@@ -99,13 +99,13 @@ Using the **Singleton pattern** ensures a single, consistent instance of a class
 **Character**
 
 <div style="display: flex; justify-content: center;">
-  <img src= "docs/UML/Singleton.png" style= "width = 30%;" alt="Singleton"/>
+  <img src= "UML/Singleton.png" style= "width = 30%;" alt="Singleton"/>
 </div>
 
 **State** 
 
 <div style="display: flex; justify-content: center;">
-  <img src= "docs/UML/SingletonState.png" style="width = 30%;" alt="Singleton"/>
+  <img src= "UML/SingletonState.png" style="width = 30%;" alt="Singleton"/>
 </div>
 
 #### Problem in Context
@@ -126,13 +126,13 @@ Nevertheless, it introduces complexity and an increase in the number of classes,
 **State UML**
 
 <p >
-  <img src= "docs/UML/State.png" style=" width = 30%;" alt="State"/>
+  <img src= "UML/State.png" style=" width = 30%;" alt="State"/>
 </p>
 
 **State Diagram**
 
 <p >
-  <img src= "docs/UML/GameState.png" style=" width = 80%;" alt="State"/>
+  <img src= "UML/GameState.png" style=" width = 80%;" alt="State"/>
 </p>
 
 
@@ -151,7 +151,7 @@ The game loop ensures that input (like movement and item collection) is processe
 #### Implementation
 
 <p >
-  <img src= "docs/UML/GameLoop.png" style=" width = 30%;" alt="Game_loop"/>
+  <img src= "UML/GameLoop.png" style=" width = 30%;" alt="Game_loop"/>
 </p>
 
 
@@ -170,7 +170,7 @@ By using the **Abstract Factory** pattern, the codebase gains flexibility and mo
 #### Implementation
 
 <p >
-  <img src= "docs/UML/AbstractFactory.png" style=" width = 80%" alt="abstract_factory"/>
+  <img src= "UML/AbstractFactory.png" style=" width = 80%" alt="abstract_factory"/>
 </p>
 
 
