@@ -99,7 +99,7 @@ Using the Singleton pattern ensures a single, consistent instance of a class, ma
 #### Implementation
 
 <p >
-  <img src= "UML/Singleton.png" alt="Singleton"/>
+  <img src= "UML/Singleton.png" style="width: 35%; height: auto;" alt="Singleton"/>
 </p>
 
 
@@ -157,7 +157,7 @@ This pattern ensures that related products across the platform are consistent. A
 #### Implementation
 
 <p >
-  <img src= "UML/abstract_factory.png" alt="abastract_factory"/>
+  <img src= "UML/abstract_factory.png" style="width: 35%; height: auto;" alt="abastract_factory"/>
 </p>
 
 
