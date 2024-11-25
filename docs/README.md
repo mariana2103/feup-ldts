@@ -26,18 +26,15 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 ## MOCKS
 
 **Scenery**
-<div style="display: flex; justify-content: center;">
-  <img src= "mocks/garden_mockup.png" style="width: 55%; height: auto; align" alt="abastract_factory"/>
-</div>
+<center>
+  <img src="mocks/garden_mockup.png" style="width: 55%; height: auto;" alt="abstract_factory"/>
+</center>
 
 **Winston: Main character**
 
-<div style="display: flex; justify-content: center;">
-<p >
-  <img src= "mocks/winston_showcase.gif" style="width: 35%; height: auto;" alt="abastract_factory"/>
-</p>
-</div>
-
+<center>
+  <img src="mocks/winston_showcase.gif" style="width: 35%; height: auto;" alt="abstract_factory"/>
+</center>
 
 ## CONTROLS
 
@@ -102,13 +99,13 @@ Using the Singleton pattern ensures a single, consistent instance of a class, ma
 **Character**
 
 <div style="display: flex; justify-content: center;">
-  <img src= "UML/Singleton.png" style=" height: 15px;" alt="Singleton"/>
+  <img src= "UML/Singleton.png" style=" height: 200px;" alt="Singleton"/>
 </div>
 
 **State** 
 
 <div style="display: flex; justify-content: center;">
-  <img src= "UML/SingletonState.png" style="height: 15px;" alt="Singleton"/>
+  <img src= "UML/SingletonState.png" style="height: 200px;" alt="Singleton"/>
 </div>
 
 #### Problem in Context
