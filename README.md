@@ -67,6 +67,8 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
   <img src="docs/UML/GeneralUML.png" style = "width = 100%;" alt="General_UML"/>
 </p>
 
+**Note**: ElementViewer is an Interface, and is implemented in WinstonViewer (not PlayerViewer), TileViewer, and GameObjectViewer (instead of MobViewer and ObjectViewer). 
+
 ## DESIGN PATTERNS
 
 ### Code Structure
