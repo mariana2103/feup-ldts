@@ -11,14 +11,33 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 >Project developed by Leonor Matias (up202303772@fe.up.pt) Mariana Almeida (up202405731@fe.up.pt) and Tomás Salgueiro (up202305511@fe.up.pt)
 ></p>
 
+
+
 ## Table of Contents
 
+- [Mocks](#Mocks)
 - [Controls](#Controls)
 - [List of features](#List-of-features)
 - [General UML](#general-UML)
 - [Design Patterns](#Design-patterns)
   - [Model-View-Controller](#code-structure)
 - [Testing](#testing)
+
+## MOCKS
+
+**Scenery**
+<div style="display: flex; justify-content: center;">
+  <img src= "mocks/garden_mockup.png" style="width: 55%; height: auto; align" alt="abastract_factory"/>
+</div>
+
+**Winston: Main character**
+
+<div style="display: flex; justify-content: center;">
+<p >
+  <img src= "mocks/winston_showcase.gif" style="width: 35%; height: auto;" alt="abastract_factory"/>
+</p>
+</div>
+
 
 ## CONTROLS
 
@@ -33,6 +52,8 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 `E`: Makes the player interact with the objects and confirm choices.
 
 `ESC`: Press ESC to quit.
+
+
 
 
 ## List of features:

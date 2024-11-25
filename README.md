@@ -1,6 +1,13 @@
 **Description:**\
 Blindfolded is a 2D exploration game where the player controls a rookie cop and detective Winston F. Scholes, who must investigate a house where the murder of Louise Rosewaters, a known Hollywood actress and model, allegedly happened. By exploring the house, interacting with objects and solving puzzles, the player will get closer to solving the case. The knowledge acquired through exploring is then tested by Winston’s boss.
 
+
+
+
+<div style="display: flex; justify-content: center;">
+  <img src= "docs/mocks/garden_mockup.png" style="width: 55%; height: auto; align" alt="abastract_factory"/>
+</div>
+
 **List of features:**\
 **Main Menu Screen** - Simple menu screen when launching the game. Displays the game’s name, and data about the last run. If there wasn’t one, a blank box is displayed instead.  “NEW GAME (E)” is displayed at the bottom. When pressing ‘E’ the game starts.\
 **Text boxes** - Any text information like characters speech, objects description and additional info in-game, is displayed inside text boxes.\
