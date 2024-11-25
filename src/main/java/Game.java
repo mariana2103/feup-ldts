@@ -20,7 +20,7 @@ public class Game {
     public Game() throws IOException {
         screen = ScreenMaker.getInstance(); // Singleton access
         winston = Winston.getInstance();
-        randomObject = new GameObject(30, 20);
+        randomObject = new GameObject(30, 20, "random");
 
         keyHandler = new KeyHandler(winston);
 

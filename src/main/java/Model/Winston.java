@@ -20,12 +20,19 @@ public class Winston extends Element{
             public void moveRight() {this.setX(this.getX() + 1); // Increment x to move right
             }
 
-            public static Winston getInstance() {
-                if (instance == null) {
-                    instance = new Winston(10, 10);
-                }
-                return instance;
-            }
+
+    // Factory method or dependency injection to create Winston instances
+    public static Winston getInstance() {
+        if (instance == null) {
+            instance = new Winston(10, 10);
+        }
+        return instance;
+    }
+
+    // Allow setting instance for testing purposes
+    public static void setInstance(Winston newInstance) {
+        instance = newInstance;
+    }
 
 }
 

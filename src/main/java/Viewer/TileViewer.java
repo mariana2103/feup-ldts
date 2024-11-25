@@ -1,10 +1,14 @@
 package Viewer;
 
+import Model.Tile;
 import com.googlecode.lanterna.screen.TerminalScreen;
 
-public class TileViewer implements ElementViewer{
-    @Override
-    public void draw(Object model, TerminalScreen screen) {
+import com.googlecode.lanterna.TextCharacter;
 
+public class TileViewer implements ElementViewer<Tile> {
+    @Override
+    public void draw(Tile tile, TerminalScreen screen) {
+        // Set the character at the position (x, y) specified by the Tile object
+        screen.setCharacter(tile.getX(), tile.getY(), TextCharacter.fromCharacter(tile.getCharacter())[0]);
     }
 }

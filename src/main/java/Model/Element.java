@@ -1,8 +1,5 @@
 package Model;
 
-import com.googlecode.lanterna.screen.TerminalScreen;
-
-import java.io.IOException;
 
 public abstract class Element {
     protected Position position;
@@ -18,6 +15,4 @@ public abstract class Element {
     public void setX(int x) {this.position.setX(x);}
     public void setY(int y) {this.position.setY(y);}
 
-    //Element viewer related
-    public void draw(GameObject model, TerminalScreen screen) throws IOException{};
 }
