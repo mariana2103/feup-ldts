@@ -174,3 +174,12 @@ By using the Abstract Factory pattern, the codebase gains flexibility and modula
 
 ## TESTING
 
+To execute the Testing properly we excluded Game classes. The Game class executes the main function and runs the game loop, so testing it would be pointless and could cause some issues.
+
+**Gradle**
+
+<p >
+  <img src= "Testing/Coverage Report.pdf" style=" width = 60%" alt="coverage_report"/>
+</p>
+
+
