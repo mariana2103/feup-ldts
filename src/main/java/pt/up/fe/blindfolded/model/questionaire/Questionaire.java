@@ -1,0 +1,78 @@
+package pt.up.fe.blindfolded.model.questionaire;
+
+import java.util.List;
+import java.io.*;
+import java.util.*;
+
+public class Questionaire {
+    private static int lives = 3;
+    private String question;
+    private List<String> answers;
+    private int currentAnswer = 0;
+    private static int currentquestion = 1;
+    private int correctAnswer;
+
+    public Questionaire() {
+        currentquestion++;
+    }
+
+    public static void decreaselives() {
+        lives--;
+    }
+
+    public static boolean nolives() {
+        return lives == 0;
+    }
+
+    public static int getCurrentquestion() {
+        return currentquestion;
+    }
+
+    public void nextAnswer() {
+        currentAnswer++;
+        if (currentAnswer > this.answers.size() - 1)
+            currentAnswer = 0;
+    }
+
+    public void previousAnswer() {
+        currentAnswer--;
+        if (currentAnswer < 0)
+            currentAnswer = this.answers.size() - 1;
+    }
+
+    public List<String> getAnswers(){
+        return this.answers;
+    }
+
+    public void setCorrect(int i){
+        this.correctAnswer = i;
+    }
+    public int getCorrect(){
+        return this.correctAnswer;
+    }
+    public String getQuestion() {
+        return this.question;
+    }
+    public void setQuestion(String line) {
+        this.question = line;
+    }
+
+    public String getAnswer(int i) {
+        return answers.get(i);
+    }
+
+    public boolean isSelected(int i) {
+        return currentAnswer == i;
+    }
+
+    public int getNumberAnswers() {
+        return this.answers.size();
+    }
+
+    public boolean isCorrect(){
+        return isSelected(getCorrect());
+    }
+    public void setAnswers(List<String> answers) {
+        this.answers = answers;
+    }
+}
