@@ -27,12 +27,12 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 
 **Scenery**
 
-<img src="mocks/garden_mockup.png" style="width: 70%; height: auto;" alt="abstract_factory"/>
+<img src="docs/mocks/garden_mockup.png" style="width: 70%; height: auto;" alt="abstract_factory"/>
 
 
 **Winston: Main character**
 
-<img src="mocks/winston_showcase.gif" style="width: 35%; height: auto;" alt="abstract_factory"/>
+<img src="docs/mocks/winston_showcase.gif" style="width: 35%; height: auto;" alt="abstract_factory"/>
 
 ## CONTROLS
 
@@ -53,7 +53,7 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 
 ## List of features:
 
-**Main Menu Screen** - Simple menu screen when launching the game. Displays the game’s name, and data about the last run. If there wasn’t one, a blank box is displayed instead.  “NEW GAME (E)” is displayed at the bottom. When pressing ‘E’ the game starts.\
+**Main Menu Screen** - Simple menu screen when launching the game. Displays the game’s name, and data about the last run. If there wasn’t one, a text box with "PRESS (E)" is displayed instead. “NEW GAME (E)” is displayed at the bottom. When pressing ‘E’ the game starts.\
 **Text boxes** - Any text information like characters speech, objects description and additional info in-game, is displayed inside text boxes.\
 **Player movement** - The character moves with ‘WASD’ keys.\
 **Object Interaction** - When walking past an object the player can interact with, text at the bottom appears, incentivizing the player to press ‘E’. By doing that, the player has access to the object’s description. The item is then automatically added to the inventory. (To determine whether it will be accessible any time or not).\
@@ -64,8 +64,10 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 
 ## GENERAL UML
 <p >
-  <img src="UML/GeneralUML.png" style = "width = 100%;" alt="General_UML"/>
+  <img src="docs/UML/GeneralUML.png" style = "width = 100%;" alt="General_UML"/>
 </p>
+
+**Note**: ElementViewer is an Interface, and is implemented in WinstonViewer (not PlayerViewer), TileViewer, and GameObjectViewer (instead of MobViewer and ObjectViewer). 
 
 ## DESIGN PATTERNS
 
@@ -73,7 +75,7 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 #### Implementation
 
 <p >
-  <img src= "UML/MVC.png" style = "width = 60%;" alt="MVC"/>
+  <img src= "docs/UML/MVC.png" style = "width = 60%;" alt="MVC"/>
 </p>
 
 
@@ -83,27 +85,27 @@ In a game where scenes change frequently and new objects are introduced for inte
 
 #### The Pattern
 
-The solution consists in using the Singleton pattern, commonly used to ensure a class has only one instance and provides global access to it. It's useful for managing shared resources,like a configuration manager, where multiple instances would lead to inconsistency or resource conflicts. The pattern typically involves a private static instance and a public static method to access it, ensuring that only one instance is created.
+The solution consists in using the **Singleton pattern**, commonly used to ensure a class has only one instance and provides global access to it. It's useful for managing shared resources,like a configuration manager, where multiple instances would lead to inconsistency or resource conflicts.
 A typical implementation involves:
 - A private static variable to hold the unique instance.
 - A public static method to provide access to that instance, ensuring  it's only created once.
 
 #### Consequences
 
-Using the Singleton pattern ensures a single, consistent instance of a class, making it ideal for managing shared resources. However, it can introduce global state, complicating testing and debugging. Overuse of Singleton can lead to tightly coupled code, reducing flexibility. It may also become a bottleneck, affecting performance in large systems. Additionally, it creates a single point of failure, which can impact system reliability.
+Using the **Singleton pattern** ensures a single, consistent instance of a class, making it ideal for managing shared resources. However, it can introduce global state, complicating testing and debugging. Overuse of Singleton can lead to tightly coupled code, reducing flexibility. It may also become a bottleneck, affecting performance in large systems. Additionally, it creates a single point of failure, which can impact system reliability.
 
 #### Implementation
 
 **Character**
 
 <div style="display: flex; justify-content: center;">
-  <img src= "UML/Singleton.png" style= "width = 30%;" alt="Singleton"/>
+  <img src= "docs/UML/Singleton.png" style= "width = 30%;" alt="Singleton"/>
 </div>
 
 **State** 
 
 <div style="display: flex; justify-content: center;">
-  <img src= "UML/SingletonState.png" style="width = 30%;" alt="Singleton"/>
+  <img src= "docs/UML/SingletonState.png" style="width = 30%;" alt="Singleton"/>
 </div>
 
 #### Problem in Context
@@ -112,11 +114,11 @@ In a game where the player explores a house and picks up objects, the game’s s
 
 #### The pattern
 
-The solution involves implementing the State Pattern to manage different game states such as exploring rooms, picking up objects, examining them, and interacting with the inventory. Each state encapsulates the logic for specific player actions. The game context transitions between these states based on player input. When the player interacts with objects or views their inventory, the current state changes accordingly, enabling smooth gameplay progression and state management. This approach ensures scalability and maintainability.
+The solution involves implementing the **State Pattern** to manage different game states such as exploring rooms, picking up objects, and examining them. Each state encapsulates the logic for specific player actions. The game transitions between these states based on player input, so when the player interacts with objects, the current state changes accordingly, enabling smooth gameplay progression and state management. 
 
 #### Consequence
 
-Implementing the State Pattern improves maintainability and extensibility by organizing behavior into distinct state classes, making it easier to add new states without modifying existing code. It also enhances code readability by clearly separating state-specific logic.
+Implementing the **State Pattern** improves maintainability and extensibility by organizing behavior into distinct state classes, making it easier to add new states without modifying existing code. It also enhances code readability by clearly separating state-specific logic.\
 Nevertheless, it introduces complexity and an increase in the number of classes, which can make the code harder to navigate. Managing state transitions can become challenging, leading to potential bugs and difficulties in debugging. Additionally, the pattern may incur performance overhead due to extra memory usage and object management.
 
 #### Implementation
@@ -124,23 +126,23 @@ Nevertheless, it introduces complexity and an increase in the number of classes,
 **State UML**
 
 <p >
-  <img src= "UML/State.png" style=" width = 30%;" alt="State"/>
+  <img src= "docs/UML/State.png" style=" width = 30%;" alt="State"/>
 </p>
 
 **State Diagram**
 
 <p >
-  <img src= "UML/GameState.png" style=" width = 80%;" alt="State"/>
+  <img src= "docs/UML/GameState.png" style=" width = 80%;" alt="State"/>
 </p>
 
 
 #### Problem in Context
 
-In Blindfolded, the player is in a house and needs to move between rooms and  interact with items.  When the player presses the interact key near an item, it is added to their inventor and every change needs to update the state of the item and the room. When 
+In Blindfolded, the player is in a house and needs to move between rooms and  interact with objects.  When the player presses the interact key near an item, it is added to their inventory, and every change needs to update the state of the item and the room. 
 
 #### The pattern
 
-The game loop handles player movement and interactions, constantly checking for input. The game logic checks if any items have been collected, and if so, updates the state of other elements of the room. The loop also continuously updates the game world, rendering the player, items, and the room. It ensures that the player's progress is reflected in real-time.
+The **game loop** handles player movement and interactions, constantly checking for input. The game logic checks if any items have been collected, and if so, updates the state of other elements of the room. The loop also continuously updates the game world, rendering the player, items, and the room. It ensures that the player's progress is reflected in real-time.
 
 #### Consequence
 
@@ -149,26 +151,26 @@ The game loop ensures that input (like movement and item collection) is processe
 #### Implementation
 
 <p >
-  <img src= "UML/GameLoop.png" style=" width = 30%;" alt="Game_loop"/>
+  <img src= "docs/UML/GameLoop.png" style=" width = 30%;" alt="Game_loop"/>
 </p>
 
 
 #### Problem in Context
 
-In developing the game, there was a need to manage multiple controllers, each responsible for handling a specific state of the game (e.g., start menu, gameplay, quiz, game over). This design choice allows the system to process user inputs and update the view differently depending on the game’s state.
+When thinking about the implementation of our game, we realized there was a need to manage multiple controllers, each responsible for handling a specific state of the game (e.g., start menu, gameplay, quiz, game over). This design choice allows the system to process user inputs and update the view differently depending on the game’s state.
 
 #### The pattern
 
-To address this, the Abstract Factory pattern was employed. This pattern allows the game to instantiate controllers based on the current state without needing to reference specific controller classes. This design abstracts away the instantiation details, enabling the system to request controllers through a single interface rather than managing them individually.
+To address this, we decided to use the **Abstract Factory** pattern. This pattern allows the game to instantiate controllers based on the current state without needing to reference specific controller classes. This design abstracts away the instantiation details, enabling the system to request controllers through a single interface rather than managing them individually.
 
 #### Consequence
 
-By using the Abstract Factory pattern, the codebase gains flexibility and modularity in several ways like easier maintenance and expansion, reduced coupling and encapsulation of instantiation logic. Using the Abstract Factory pattern in this context results in a cleaner, more adaptable codebase that can evolve with the game’s requirements.
+By using the **Abstract Factory** pattern, the codebase gains flexibility and modularity in several ways like easier maintenance and expansion, and reduced coupling and encapsulation of instantiation logic. Using the Abstract Factory pattern in this context results in a cleaner, more adaptable codebase that can evolve with the game’s requirements.
 
 #### Implementation
 
 <p >
-  <img src= "UML/AbstractFactory.png" style=" width = 80%" alt="abstract_factory"/>
+  <img src= "docs/UML/AbstractFactory.png" style=" width = 80%" alt="abstract_factory"/>
 </p>
 
 
