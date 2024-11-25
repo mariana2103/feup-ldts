@@ -1,0 +1,60 @@
+1. Who was the last person seen with the victim?
+- Clara Myers
+- Peter Thompson
+- Alice Monroe
+- John Harris
+1
+2. Who wrote on the wall with blood?
+- Clara Myers
+- Lucas Bennett
+- Marina Carter
+- Richard Blake
+2
+3. Who was seen near the broken window in the living room?
+- Clara Myers
+- Lucas Bennett
+- Emily Ross
+- Daniel Cross
+3
+4. Who left the threatening note in the kitchen?
+- Clara Myers
+- Peter Thompson
+- Alice Monroe
+- Richard Blake
+4
+5. Who spilled wine on the floor?
+- Emily Ross
+- Daniel Cross
+- Alice Monroe
+- Peter Thompson
+1
+6. Who argued with the victim the night before the murder?
+- Richard Blake
+- Marina Carter
+- Peter Thompson
+- Clara Myers
+2
+7. Who was seen holding a knife in the hallway?
+- Daniel Cross
+- Emily Ross
+- Alice Monroe
+- Lucas Bennett
+3
+8. Who called the victim several times the day before the murder?
+- Richard Blake
+- Alice Monroe
+- Clara Myers
+- Peter Thompson
+4
+9. Who was found hiding in the garden after the murder?
+- Emily Ross
+- Lucas Bennett
+- Marina Carter
+- Daniel Cross
+5
+10. Who killed the victim?
+- Clara Myers
+- Peter Thompson
+- Lucas Bennett
+- Marina Carter
+6

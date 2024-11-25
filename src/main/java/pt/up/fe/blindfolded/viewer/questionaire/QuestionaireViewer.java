@@ -1,0 +1,77 @@
+package pt.up.fe.blindfolded.viewer.questionaire;
+
+
+import pt.up.fe.blindfolded.gui.LanternaGUI;
+import pt.up.fe.blindfolded.model.Position;
+import pt.up.fe.blindfolded.model.questionaire.Questionaire;
+import pt.up.fe.blindfolded.viewer.Viewer;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class QuestionaireViewer extends Viewer<Questionaire> {
+    public QuestionaireViewer(Questionaire questionaire) throws IOException {
+        super(questionaire);
+        loadQuestionFromFile("src/main/resources/text/questions.txt");
+    }
+
+    public void loadQuestionFromFile(String filePath) throws IOException {
+        int startLine = (Questionaire.getCurrentquestion() - 1) * 6; // Adjusted for 6 lines per question
+        List<String> answers;
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            int currentLine = 0;
+
+            // Navigate to the starting line of the question
+            while ((line = reader.readLine()) != null) {
+                // When the desired start line is reached
+                if (currentLine == startLine) {
+                    // Save the question
+                    getModel().setQuestion(line);
+
+                    // Initialize the list of answers
+                    answers = new ArrayList<>(4);
+                    for (int i = 0; i < 4; i++) {
+                        line = reader.readLine();
+                        currentLine++; // Increment for each answer line
+                        if (line == null) {
+                            throw new IOException("File does not contain enough lines for the answers.");
+                        }
+                        answers.add(line);
+                    }
+
+                    // Set the answers in the model
+                    getModel().setAnswers(answers);
+
+                    // Read the correct answer index
+                    line = reader.readLine();
+                    currentLine++; // Increment for the correct answer line
+                    int correctIndex = Integer.parseInt(line.trim());
+                    getModel().setCorrect(correctIndex);
+                    return;
+                }
+                currentLine++;
+            }
+
+            // If we exit the loop without finding the question
+            throw new IOException("Question number " + Questionaire.getCurrentquestion() + " not found in the file.");
+        }
+    }
+
+
+
+    @Override
+    public void drawElements(LanternaGUI lanternaGUI) {
+        lanternaGUI.drawText(new Position(5, 5), getModel().getQuestion(), "#FFFFFF");
+
+        for (int i = 0; i < getModel().getNumberAnswers(); i++)
+            lanternaGUI.drawText(
+                    new Position(5, 7 + i),
+                    getModel().getAnswer(i),
+                    getModel().isSelected(i) ? "#FFD700" : "#FFFFFF");
+    }
+}
