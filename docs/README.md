@@ -179,7 +179,7 @@ To execute the Testing properly we excluded Game classes. The Game class execute
 **Gradle**
 
 <p >
-  <img src= "Testing/Coverage Report.pdf" style=" width = 60%" alt="coverage_report"/>
+  <img src= "Testing/CoverageReport.png" style=" width = 80%" alt="coverage_report"/>
 </p>
 
 
