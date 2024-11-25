@@ -99,13 +99,17 @@ Using the Singleton pattern ensures a single, consistent instance of a class, ma
 
 #### Implementation
 
-<p >
-  <img src= "UML/Singleton.png" style="width: 35%; height: auto;" alt="Singleton"/>
-</p>
+**Character**
 
-<p >
-  <img src= "UML/SingletonState.png" style="width: 35%; height: auto;" alt="Singleton"/>
-</p>
+<div style="display: flex; justify-content: center;">
+  <img src= "UML/Singleton.png" style=" height: 15px;" alt="Singleton"/>
+</div>
+
+**State** 
+
+<div style="display: flex; justify-content: center;">
+  <img src= "UML/SingletonState.png" style="height: 15px;" alt="Singleton"/>
+</div>
 
 #### Problem in Context
 
