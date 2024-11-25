@@ -64,7 +64,7 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 
 ## GENERAL UML
 <p >
-  <img src="UML/GeneralUML.png" alt="General_UML"/>
+  <img src="UML/GeneralUML.png" style = "width = 100%;" alt="General_UML"/>
 </p>
 
 ## DESIGN PATTERNS
@@ -73,7 +73,7 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 #### Implementation
 
 <p >
-  <img src= "UML/MVC.png" alt="MVC"/>
+  <img src= "UML/MVC.png" style = "width = 60%;" alt="MVC"/>
 </p>
 
 
@@ -97,13 +97,13 @@ Using the Singleton pattern ensures a single, consistent instance of a class, ma
 **Character**
 
 <div style="display: flex; justify-content: center;">
-  <img src= "UML/Singleton.png" style=" height: 200px;" alt="Singleton"/>
+  <img src= "UML/Singleton.png" style= "width = 30%;" alt="Singleton"/>
 </div>
 
 **State** 
 
 <div style="display: flex; justify-content: center;">
-  <img src= "UML/SingletonState.png" style="height: 200px;" alt="Singleton"/>
+  <img src= "UML/SingletonState.png" style="width = 30%;" alt="Singleton"/>
 </div>
 
 #### Problem in Context
@@ -124,13 +124,13 @@ Nevertheless, it introduces complexity and an increase in the number of classes,
 **State UML**
 
 <p >
-  <img src= "UML/State.png" style=" height: 200px;" alt="State"/>
+  <img src= "UML/State.png" style=" width = 30%;" alt="State"/>
 </p>
 
 **State Diagram**
 
 <p >
-  <img src= "UML/GameState.png" style=" height: 200px;" alt="State"/>
+  <img src= "UML/GameState.png" style=" width = 80%;" alt="State"/>
 </p>
 
 
@@ -149,7 +149,7 @@ The game loop ensures that input (like movement and item collection) is processe
 #### Implementation
 
 <p >
-  <img src= "UML/GameLoop.png" style=" height: 200px;" alt="Game_loop"/>
+  <img src= "UML/GameLoop.png" style=" width = 30%;" alt="Game_loop"/>
 </p>
 
 
@@ -168,7 +168,7 @@ By using the Abstract Factory pattern, the codebase gains flexibility and modula
 #### Implementation
 
 <p >
-  <img src= "UML/AbstractFactory.png" style=" height: 200px;" alt="abastract_factory"/>
+  <img src= "UML/AbstractFactory.png" style=" width = 80%" alt="abstract_factory"/>
 </p>
 
 
