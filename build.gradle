@@ -5,7 +5,7 @@ plugins {
     id 'groovy'
 }
 
-group = 'org.example'
+group = 'pt.up.fe.blindfolded'
 version = '1.0-SNAPSHOT'
 
 repositories {
@@ -13,9 +13,8 @@ repositories {
 }
 
 application {
-    // Specify the main class with the package name if it's inside a package.
-    // If your Main class is in the default package, just use the class name.
-    mainClass = 'Main'  // Update this if the class is in a package, e.g. 'com.example.Main'
+
+    mainClass = 'pt.up.fe.blindfolded.Main'
 }
 
 pitest {

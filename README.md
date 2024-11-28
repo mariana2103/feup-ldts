@@ -20,7 +20,7 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 <img src="docs/mocks/garden_mockup.png" style="width: 70%; height: auto;" alt="abstract_factory"/>
 
 
-**Winston: Main character**
+**Winston: pt.up.fe.blindfolded.Main character**
 
 <img src="docs/mocks/winston_showcase.gif" style="width: 35%; height: auto;" alt="abstract_factory"/>
 
@@ -40,7 +40,7 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 
 ## List of features:
 
-**Main Menu Screen** - Simple menu screen when launching the game. Displays the game’s name, and data about the last run. If there wasn’t one, a text box with "PRESS (E)" is displayed instead. “NEW GAME (E)” is displayed at the bottom. When pressing ‘E’ the game starts.\
+**pt.up.fe.blindfolded.Main Menu Screen** - Simple menu screen when launching the game. Displays the game’s name, and data about the last run. If there wasn’t one, a text box with "PRESS (E)" is displayed instead. “NEW GAME (E)” is displayed at the bottom. When pressing ‘E’ the game starts.\
 **Text boxes** - Any text information like characters speech, objects description and additional info in-game, is displayed inside text boxes.\
 **Player movement** - The character moves with ‘WASD’ keys.\
 **Object Interaction** - When walking past an object the player can interact with, text at the bottom appears, incentivizing the player to press ‘E’. By doing that, the player has access to the object’s description. The item is then automatically added to the inventory. (To determine whether it will be accessible any time or not).\
