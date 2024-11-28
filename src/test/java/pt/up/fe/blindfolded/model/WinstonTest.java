@@ -6,26 +6,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class WinstonTest {
 
-    @BeforeEach
-    void setUp() {
-        // Reset the Winston instance before each test
-        Winston.setInstance(null); // Reset the Singleton instance
-    }
-
-    @Test
-    void testSingletonInstance() {
-        // Arrange
-        Winston instance1 = Winston.getInstance();
-        Winston instance2 = Winston.getInstance();
-
-        // Assert
-        assertSame(instance1, instance2, "Winston should return the same instance every time");
-    }
+    Winston winston = new Winston(10, 10);
 
     @Test
     void testMoveUp() {
         // Arrange
-        Winston winston = Winston.getInstance();
         int initialY = winston.getY();
 
         // Act
@@ -38,7 +23,6 @@ class WinstonTest {
     @Test
     void testMoveDown() {
         // Arrange
-        Winston winston = Winston.getInstance();
         int initialY = winston.getY();
 
         // Act
@@ -51,7 +35,6 @@ class WinstonTest {
     @Test
     void testMoveLeft() {
         // Arrange
-        Winston winston = Winston.getInstance();
         int initialX = winston.getX();
 
         // Act
@@ -64,7 +47,6 @@ class WinstonTest {
     @Test
     void testMoveRight() {
         // Arrange
-        Winston winston = Winston.getInstance();
         int initialX = winston.getX();
 
         // Act

@@ -18,18 +18,13 @@ class WinstonViewerTest {
     @BeforeEach
     void setUp() {
         // Reset the Winston singleton instance to ensure test isolation
-        Winston.setInstance(null);
+        winston = new Winston(10, 10);
 
         // Create a mock instance of TerminalScreen
         mockScreen = Mockito.mock(TerminalScreen.class);
 
         // Initialize WinstonViewer
         winstonViewer = new WinstonViewer();
-
-        // Create a Winston instance at coordinates (5, 10) using the singleton
-        winston = Winston.getInstance();
-        winston.setX(5); // Set custom position if needed
-        winston.setY(10); // Set custom position if needed
     }
 
     @Test
