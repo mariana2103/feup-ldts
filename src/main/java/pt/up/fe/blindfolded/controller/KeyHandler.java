@@ -25,6 +25,18 @@ public class KeyHandler {
                 case 'd': // Move right
                     winston.moveRight();
                     break;
+                case 'W': // Move up
+                    winston.moveUp();
+                    break;
+                case 'S': // Move down
+                    winston.moveDown();
+                    break;
+                case 'A': // Move left
+                    winston.moveLeft();
+                    break;
+                case 'D': // Move right
+                    winston.moveRight();
+                    break;
             }
         }
         }
