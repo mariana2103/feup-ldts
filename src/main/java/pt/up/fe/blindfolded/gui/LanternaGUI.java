@@ -13,10 +13,9 @@ import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
 
 import java.awt.*;
-import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.net.URISyntaxException;
-import java.net.URL;
+import java.io.InputStream;
 
 public class LanternaGUI implements GUI {
     private final Screen screen;
@@ -49,18 +48,20 @@ public class LanternaGUI implements GUI {
         return terminalFactory.createTerminal();
     }
 
-    private AWTTerminalFontConfiguration loadSquareFont() throws URISyntaxException, FontFormatException, IOException {
-        URL resource = getClass().getClassLoader().getResource("fonts/square.ttf");
-        File fontFile = new File(resource.toURI());
-        Font font = Font.createFont(Font.TRUETYPE_FONT, fontFile);
+    private AWTTerminalFontConfiguration loadSquareFont() throws IOException, FontFormatException {
+        InputStream fontStream = getClass().getClassLoader().getResourceAsStream("fonts/font.otf");
+        if (fontStream == null) {
+            throw new FileNotFoundException("Font file 'fonts/cutefont.ttf' not found!");
+        }
 
+        Font font = Font.createFont(Font.TRUETYPE_FONT, fontStream);
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         ge.registerFont(font);
 
-        Font loadedFont = font.deriveFont(Font.PLAIN, 25);
-        AWTTerminalFontConfiguration fontConfig = AWTTerminalFontConfiguration.newInstance(loadedFont);
-        return fontConfig;
+        Font loadedFont = font.deriveFont(Font.PLAIN, 25f);
+        return AWTTerminalFontConfiguration.newInstance(loadedFont);
     }
+
 
     public ACTION getNextAction() throws IOException {
         KeyStroke keyStroke = screen.pollInput();
@@ -86,35 +87,43 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawWinston(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'H', "#FFD700");
+        drawCharacter(position.getX(), position.getY(), 'H', "#FFD700","#eef5ed");
     }
 
     @Override
     public void drawRoom(Position position) {
-        drawCharacter(position.getX(), position.getY(), '#', "#3333FF");
+        drawCharacter(position.getX(), position.getY(), '#', "#3333FF","#eef5ed");
     }
 
     @Override
     public void drawObject(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'O', "#CC0000");
+        drawCharacter(position.getX(), position.getY(), 'O', "#CC0000","#eef5ed");
     }
 
-    public void drawNPC(Position position) {drawCharacter(position.getX(), position.getY(), 'N', "#FFFFFF");}
+    public void drawNPC(Position position) {drawCharacter(position.getX(), position.getY(), 'N', "#FFFFFF","#eef5ed");}
 
-    public void drawTile(Position position) {drawCharacter(position.getX(), position.getY(), 'X', "#FF0000");}
+    public void drawTile(Position position) {drawCharacter(position.getX(), position.getY(), 'X', "#9dbf9d","#eef5ed");}
 
     @Override
-    public void drawText(Position position, String text, String color) {
+    public void drawText(Position position, String text, String color, String backgroundColor) {
         TextGraphics tg = screen.newTextGraphics();
-        tg.setForegroundColor(TextColor.Factory.fromString(color));
+        tg.setForegroundColor(TextColor.Factory.fromString(color));  // Set the text (foreground) color
+        tg.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));  // Set the background color
+
+        // Put the text at the specified position
         tg.putString(position.getX(), position.getY(), text);
     }
 
-    private void drawCharacter(int x, int y, char c, String color) {
+
+    private void drawCharacter(int x, int y, char c, String color, String backgroundColor) {
         TextGraphics tg = screen.newTextGraphics();
-        tg.setForegroundColor(TextColor.Factory.fromString(color));
-        tg.putString(x, y + 1, "" + c);
+        tg.setForegroundColor(TextColor.Factory.fromString(color));  // Set the text color
+        tg.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));  // Set the background color
+
+        // Draw the character at the specified position
+        tg.putString(x, y, "" + c);  // Place the character at the position
     }
+
 
     @Override
     public void clear() {
@@ -131,4 +140,24 @@ public class LanternaGUI implements GUI {
         screen.close();
     }
 
+    public void paintBackground(String color) {
+        TextGraphics tg = screen.newTextGraphics();
+        tg.setBackgroundColor(TextColor.Factory.fromString(color));
+
+        // Get the terminal size (width and height)
+        int width = screen.getTerminalSize().getColumns();
+        int height = screen.getTerminalSize().getRows();
+
+        // Fill the screen with the background color
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                tg.putString(x, y, " ");  // Draw a space character to apply the background
+            }
+        }
+    }
+
+
+
 }
+
+

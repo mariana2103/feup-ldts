@@ -33,10 +33,12 @@ public class InfoViewer extends Viewer<Info> {
 
     @Override
     public void drawElements(LanternaGUI lanternaGUI) {
+
+        lanternaGUI.paintBackground("#eef5ed");
         // Draw the lore text starting at position (0, 0) to fill the whole page
         String[] lines = getModel().getLore().split("\n");
         for (int i = 0; i < lines.length; i++) {
-            lanternaGUI.drawText(new Position(0, i), lines[i], "#FFFFFF");
+            lanternaGUI.drawText(new Position(0, i), lines[i], "#6a9176" ,"#eef5ed");
         }
     }
 }

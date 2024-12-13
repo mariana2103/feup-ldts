@@ -9,7 +9,7 @@ public class Questionaire {
     private String question;
     private List<String> answers;
     private int currentAnswer = 0;
-    private static int currentquestion = 1;
+    private static int currentquestion = 0;
     private int correctAnswer;
 
     public Questionaire() {
@@ -26,6 +26,10 @@ public class Questionaire {
 
     public static int getCurrentquestion() {
         return currentquestion;
+    }
+
+    public static int getlives() {
+        return lives;
     }
 
     public void nextAnswer() {
@@ -47,12 +51,15 @@ public class Questionaire {
     public void setCorrect(int i){
         this.correctAnswer = i;
     }
+
     public int getCorrect(){
         return this.correctAnswer;
     }
+
     public String getQuestion() {
         return this.question;
     }
+
     public void setQuestion(String line) {
         this.question = line;
     }
@@ -70,8 +77,9 @@ public class Questionaire {
     }
 
     public boolean isCorrect(){
-        return isSelected(getCorrect());
+        return isSelected(getCorrect()-1);
     }
+
     public void setAnswers(List<String> answers) {
         this.answers = answers;
     }

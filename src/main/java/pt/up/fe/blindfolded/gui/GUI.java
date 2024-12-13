@@ -13,7 +13,7 @@ public interface GUI {
 
     void drawObject(Position position);
 
-    void drawText(Position position, String text, String color);
+    void drawText(Position position, String text, String color, String background);
 
     void clear();
 
@@ -21,5 +21,8 @@ public interface GUI {
 
     void close() throws IOException;
 
+    void paintBackground(String color);
+
     enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT,INTERACT}
+
 }

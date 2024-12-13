@@ -13,12 +13,13 @@ public class MenuViewer extends Viewer<Menu> {
 
     @Override
     public void drawElements(LanternaGUI lanternaGUI) {
-        lanternaGUI.drawText(new Position(5, 5), "Menu", "#FFFFFF");
+        lanternaGUI.paintBackground("#eef5ed");
+        lanternaGUI.drawText(new Position(5, 5), "Menu", "#6a9176","#eef5ed");
 
         for (int i = 0; i < getModel().getNumberEntries(); i++)
             lanternaGUI.drawText(
                     new Position(5, 7 + i),
                     getModel().getEntry(i),
-                    getModel().isSelected(i) ? "#FFD700" : "#FFFFFF");
+                    getModel().isSelected(i) ? "#6a9176" : "#94b39d","#eef5ed");
     }
 }
