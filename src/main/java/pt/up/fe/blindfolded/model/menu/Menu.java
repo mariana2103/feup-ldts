@@ -1,14 +1,15 @@
 package pt.up.fe.blindfolded.model.menu;
 
-import java.util.Arrays;
 import java.util.List;
 
 public class Menu {
     private final List<String> entries;
+    private final String text;
     private int currentEntry = 0;
 
-    public Menu() {
-        this.entries = Arrays.asList("Start", "Exit");
+    public Menu(String text, List<String> entries) {
+        this.entries = entries;
+        this.text= text;
     }
 
     public void nextEntry() {
@@ -25,6 +26,10 @@ public class Menu {
 
     public String getEntry(int i) {
         return entries.get(i);
+    }
+
+    public String getText() {
+        return this.text;
     }
 
     public boolean isSelected(int i) {

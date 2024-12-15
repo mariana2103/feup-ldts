@@ -1,9 +1,6 @@
 package pt.up.fe.blindfolded.model.game.room;
 
-import pt.up.fe.blindfolded.model.game.elements.Winston;
-import pt.up.fe.blindfolded.model.game.elements.NPC;
-import pt.up.fe.blindfolded.model.game.elements.Tile;
-import pt.up.fe.blindfolded.model.game.elements.Object;
+import pt.up.fe.blindfolded.model.game.elements.*;
 
 import java.util.List;
 
@@ -14,6 +11,9 @@ public abstract class RoomBuilder {
         room.setWinston(createWinston());
         room.setNPCs(createNPCs());
         room.setTiles(createTiles());
+        room.setKeys(createKeys());
+        room.setLocks(createLocks());
+        room.setInfoObjects(createInfoObjects());
 
         return room;
     }
@@ -26,7 +26,11 @@ public abstract class RoomBuilder {
 
     protected abstract List<Tile> createTiles();
 
-    protected abstract List<NPC> createNPCs();
+    protected abstract List<InfoObject> createInfoObjects();
 
-    protected abstract List<Object> createObjects();
+    protected abstract List<Lock> createLocks();
+
+    protected abstract List<Key> createKeys();
+
+    protected abstract List<NPC> createNPCs();
 }

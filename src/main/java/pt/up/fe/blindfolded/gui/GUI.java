@@ -9,10 +9,6 @@ public interface GUI {
 
     void drawWinston(Position position);
 
-    void drawRoom(Position position);
-
-    void drawObject(Position position);
-
     void drawText(Position position, String text, String color, String background);
 
     void clear();

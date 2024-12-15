@@ -8,14 +8,15 @@ import pt.up.fe.blindfolded.model.menu.Menu;
 import java.awt.*;
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.util.Arrays;
 
 public class Game {
     private final LanternaGUI gui;
     private State state;
 
     public Game() throws FontFormatException, IOException, URISyntaxException {
-        this.gui = new LanternaGUI(20, 20);
-        this.state = new MenuState(new Menu());
+        this.gui = new LanternaGUI(15, 10);
+        this.state = new MenuState(new Menu("Menu", Arrays.asList("Start", "Exit")));
     }
 
     public static void main(String[] args) throws IOException, FontFormatException, URISyntaxException {

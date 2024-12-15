@@ -4,10 +4,13 @@ package pt.up.fe.blindfolded.controller.questionaire;
 import pt.up.fe.blindfolded.Game;
 import pt.up.fe.blindfolded.controller.Controller;
 import pt.up.fe.blindfolded.gui.LanternaGUI;
+import pt.up.fe.blindfolded.model.menu.Menu;
 import pt.up.fe.blindfolded.model.questionaire.Questionaire;
+import pt.up.fe.blindfolded.states.MenuState;
 import pt.up.fe.blindfolded.states.QuestionaireState;
 
 import java.io.IOException;
+import java.util.Arrays;
 
 public class QuestionaireController extends Controller<Questionaire> {
     public QuestionaireController(Questionaire questionaire) {
@@ -27,7 +30,7 @@ public class QuestionaireController extends Controller<Questionaire> {
                 if (getModel().isCorrect()) game.setState(new QuestionaireState(new Questionaire()));
                 else{
                     Questionaire.decreaselives();
-                    if (Questionaire.nolives()) game.setState(null);
+                    if (Questionaire.nolives()) game.setState(new MenuState(new Menu("YOU LOST", Arrays.asList("Restart", "Exit"))));
                     else game.setState(new QuestionaireState(new Questionaire()));
                 }
         }

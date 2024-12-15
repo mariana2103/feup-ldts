@@ -16,6 +16,7 @@ import java.awt.*;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URISyntaxException;
 
 public class LanternaGUI implements GUI {
     private final Screen screen;
@@ -90,19 +91,18 @@ public class LanternaGUI implements GUI {
         drawCharacter(position.getX(), position.getY(), 'H', "#FFD700","#eef5ed");
     }
 
-    @Override
-    public void drawRoom(Position position) {
-        drawCharacter(position.getX(), position.getY(), '#', "#3333FF","#eef5ed");
-    }
 
-    @Override
-    public void drawObject(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'O', "#CC0000","#eef5ed");
+    public void drawInfoObject(Position position) {
+        drawCharacter(position.getX(), position.getY(), 'I', "#CC0000","#eef5ed");
     }
 
     public void drawNPC(Position position) {drawCharacter(position.getX(), position.getY(), 'N', "#FFFFFF","#eef5ed");}
 
     public void drawTile(Position position) {drawCharacter(position.getX(), position.getY(), 'X', "#9dbf9d","#eef5ed");}
+
+    public void drawKey(Position position) {drawCharacter(position.getX(), position.getY(), 'K', "#9dbf9d","#eef5ed");}
+
+    public void drawLock(Position position) {drawCharacter(position.getX(), position.getY(), 'L', "#9dbf9d","#eef5ed");}
 
     @Override
     public void drawText(Position position, String text, String color, String backgroundColor) {

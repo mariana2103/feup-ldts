@@ -20,14 +20,23 @@ public class GameViewer extends Viewer<Room> {
         lanternaGUI.paintBackground("#eef5ed");
         drawElements(lanternaGUI, getModel().getTiles(), new TileViewer());
         drawElements(lanternaGUI, getModel().getNPCs(), new NPCViewer());
+        drawElements(lanternaGUI, getModel().getKeys(), new KeyViewer());
+        drawElements(lanternaGUI, getModel().getLocks(), new LockViewer());
+        drawElements(lanternaGUI, getModel().getInfoObjects(), new InfoObjectsViewer());
         drawElement(lanternaGUI, getModel().getWinston(), new WinstonViewer());
         lanternaGUI.drawText(new Position(0, 0), getModel().getWinston().isInteractable() ? "Press 'E' to interact" : "", "#FFD700","#eef5ed");
     }
 
     private <T extends Element> void drawElements(LanternaGUI lanternaGUI, List<T> elements, ElementViewer<T> viewer) {
-        for (T element : elements)
+        if (elements == null || viewer == null || lanternaGUI == null) {
+            return;
+        }
+
+        for (T element : elements) {
             drawElement(lanternaGUI, element, viewer);
+        }
     }
+
 
     private <T extends Element> void drawElement(LanternaGUI lanternaGUI, T element, ElementViewer<T> viewer) {
         viewer.draw(element, lanternaGUI);

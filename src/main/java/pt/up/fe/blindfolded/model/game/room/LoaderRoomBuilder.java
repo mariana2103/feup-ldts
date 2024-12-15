@@ -1,9 +1,6 @@
 package pt.up.fe.blindfolded.model.game.room;
 
-import pt.up.fe.blindfolded.model.game.elements.NPC;
-import pt.up.fe.blindfolded.model.game.elements.Tile;
-import pt.up.fe.blindfolded.model.game.elements.Winston;
-import pt.up.fe.blindfolded.model.game.elements.Object;
+import pt.up.fe.blindfolded.model.game.elements.*;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -19,6 +16,7 @@ public class LoaderRoomBuilder extends RoomBuilder {
     public LoaderRoomBuilder(String name) throws IOException {
         this.name = name;
         URL resource = LoaderRoomBuilder.class.getResource("/rooms/" + this.name + ".lvl");
+        assert resource != null;
         BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
         lines = readLines(br);
     }
@@ -43,46 +41,108 @@ public class LoaderRoomBuilder extends RoomBuilder {
         return lines.size();
     }
 
-
     @Override
-    protected List<Object> createObjects() {
-        List<Object> objects = new ArrayList<>();
+    protected List<InfoObject> createInfoObjects() {
+        List<InfoObject> infoObjects = new ArrayList<>();
 
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
-            for (int x = 0; x < line.length(); x++) {
-                if (line.charAt(x) == 'O') {
 
-                    objects.add(new Object(x, y));
+            for (int x = 0; x < line.length(); x += 2) {
+                if (line.charAt(x) == 'I') {
+                    // Ensure x + 1 is within bounds
+                    if (x + 1 < line.length()) {
+                        infoObjects.add(new InfoObject(x / 2, y, line.charAt(x + 1)));
+                    } else {
+                        infoObjects.add(new InfoObject(x / 2, y, ' '));
+                    }
                 }
             }
         }
-        return objects;
+
+        return infoObjects;
     }
+
+    @Override
+    protected List<Lock> createLocks() {
+        List<Lock> locks = new ArrayList<>();
+
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+
+            for (int x = 0; x < line.length(); x += 2) {
+                if (line.charAt(x) == 'L') {
+                    // Ensure x + 1 is within bounds
+                    if (x + 1 < line.length()) {
+                        locks.add(new Lock(x / 2, y, line.charAt(x + 1)));
+                    } else {
+                        locks.add(new Lock(x / 2, y, ' '));
+                    }
+                }
+            }
+        }
+
+        return locks;
+    }
+
+    @Override
+    protected List<Key> createKeys() {
+        List<Key> keys = new ArrayList<>();
+
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+
+            for (int x = 0; x < line.length(); x += 2) {
+                if (line.charAt(x) == 'K') {
+                    // Ensure x + 1 is within bounds
+                    if (x + 1 < line.length()) {
+                        keys.add(new Key(x / 2, y, line.charAt(x + 1)));
+                    } else {
+                        keys.add(new Key(x / 2, y, ' '));
+                    }
+                }
+            }
+        }
+
+        return keys;
+    }
+
+
+
     @Override
     protected List<NPC> createNPCs() {
         List<NPC> npcs = new ArrayList<>();
 
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
-            for (int x = 0; x < line.length(); x++) {
+
+            for (int x = 0; x < line.length(); x += 2) {
                 if (line.charAt(x) == 'N') {
-                    npcs.add(new NPC(x, y)); // Assuming NPC class exists
+                    // Ensure x + 1 is within bounds
+                    npcs.add(new NPC(x / 2, y));
                 }
             }
         }
 
         return npcs;
     }
+
+
     @Override
     protected List<Tile> createTiles() {
         List<Tile> tiles = new ArrayList<>();
 
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
-            for (int x = 0; x < line.length(); x++) {
+
+            for (int x = 0; x < line.length(); x += 2) {
                 if (line.charAt(x) == 'X') {
-                    tiles.add(new Tile(x, y,'X')); // Assuming Tile class exists
+                    // Ensure x + 1 is within bounds
+                    if (x + 1 < line.length()) {
+                        tiles.add(new Tile(x / 2, y, line.charAt(x + 1)));
+                    } else {
+                        tiles.add(new Tile(x / 2, y, ' '));;
+                    }
                 }
             }
         }
@@ -91,17 +151,17 @@ public class LoaderRoomBuilder extends RoomBuilder {
     }
 
 
+
     @Override
     protected Winston createWinston() {
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
-            for (int x = 0; x < line.length(); x++) {
+            for (int x = 0; x < line.length(); x = x+2) {
                 if (line.charAt(x) == 'H') {
-                    return new Winston(x, y); // Assuming Winston class exists
+                    return new Winston(x / 2, y); // Assuming Winston class exists
                 }
             }
         }
         return null;
     }
-
 }

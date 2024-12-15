@@ -1,10 +1,7 @@
 package pt.up.fe.blindfolded.model.game.room;
 
 import pt.up.fe.blindfolded.model.Position;
-import pt.up.fe.blindfolded.model.game.elements.NPC;
-import pt.up.fe.blindfolded.model.game.elements.Tile;
-import pt.up.fe.blindfolded.model.game.elements.Winston;
-import pt.up.fe.blindfolded.model.game.elements.Object;
+import pt.up.fe.blindfolded.model.game.elements.*;
 
 import java.util.List;
 
@@ -16,7 +13,9 @@ public class Room {
 
     private List<NPC> nPCs;
     private List<Tile> tiles;
-    private List<Object> objects;
+    private List<Key> keys;
+    private List<Lock> locks;
+    private List<InfoObject> infoObjects;
 
 
     public Room(int width, int height) {
@@ -39,12 +38,15 @@ public class Room {
     public void setWinston(Winston winston) {
         this.winston = winston;
     }
+
     public void setNPCs(List<NPC> nPCs) {
         this.nPCs = nPCs;
     }
+
     public List<NPC> getNPCs() {
         return nPCs;
     }
+
     public List<Tile> getTiles() {
         return tiles;
     }
@@ -53,12 +55,30 @@ public class Room {
         this.tiles= tiles;
     }
 
-    public void setObjects(List<Object> objects) {
-        this.objects = objects;
+    public void setInfoObjects(List<InfoObject> infoObjects) {
+        this.infoObjects = infoObjects;
     }
-    public List<Object> getObjects() {
-        return objects;
+
+    public List<InfoObject> getInfoObjects() {
+        return infoObjects;
     }
+
+    public List<Key> getKeys() {
+        return keys;
+    }
+
+    public void setKeys(List<Key> keys) {
+        this.keys= keys;
+    }
+
+    public List<Lock> getLocks() {
+        return locks;
+    }
+
+    public void setLocks(List<Lock> locks) {
+        this.locks= locks;
+    }
+
 
     public boolean isEmpty(Position position) {
         for (Tile tile : tiles)
@@ -79,4 +99,5 @@ public class Room {
                 return true;
         return false;
     }
+
 }

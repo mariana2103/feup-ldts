@@ -1,8 +1,6 @@
 package pt.up.fe.blindfolded.model.questionaire;
 
 import java.util.List;
-import java.io.*;
-import java.util.*;
 
 public class Questionaire {
     private static int lives = 3;
@@ -30,6 +28,14 @@ public class Questionaire {
 
     public static int getlives() {
         return lives;
+    }
+
+    public static void resetCurrentquestion() {
+        currentquestion = 0;
+    }
+
+    public static void resetlives() {
+        lives = 3;
     }
 
     public void nextAnswer() {

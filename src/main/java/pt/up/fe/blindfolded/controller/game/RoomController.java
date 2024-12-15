@@ -8,6 +8,7 @@ import pt.up.fe.blindfolded.states.MenuState;
 
 
 import java.io.IOException;
+import java.util.Arrays;
 
 public class RoomController extends GameController {
     private final WinstonController winstonController;
@@ -23,7 +24,7 @@ public class RoomController extends GameController {
 
     public void step(Game game, LanternaGUI.ACTION action, long time) throws IOException {
         if (action == LanternaGUI.ACTION.QUIT)
-            game.setState(new MenuState(new Menu()));
+            game.setState(new MenuState(new Menu("Menu", Arrays.asList("Restart", "Exit"))));
         else {
             winstonController.step(game, action, time);
             npcObjectController.step(game, action, time);
