@@ -3,6 +3,7 @@ package pt.up.fe.blindfolded.viewer.element;
 
 import pt.up.fe.blindfolded.gui.LanternaGUI;
 import pt.up.fe.blindfolded.model.Position;
+import pt.up.fe.blindfolded.model.game.elements.Element;
 import pt.up.fe.blindfolded.model.game.room.Room;
 import pt.up.fe.blindfolded.viewer.Viewer;
 
