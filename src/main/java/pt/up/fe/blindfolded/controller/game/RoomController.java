@@ -12,14 +12,14 @@ import java.util.Arrays;
 
 public class RoomController extends GameController {
     private final WinstonController winstonController;
-    private final NPCObjectController npcObjectController;
+    private final NPCController npcObjectController;
 
 
     public RoomController(Room room) {
         super(room);
 
         this.winstonController = new WinstonController(room);
-        this.npcObjectController = new NPCObjectController(room);
+        this.npcObjectController = new NPCController(room);
     }
 
     public void step(Game game, LanternaGUI.ACTION action, long time) throws IOException {

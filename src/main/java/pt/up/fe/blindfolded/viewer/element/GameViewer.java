@@ -22,7 +22,6 @@ public class GameViewer extends Viewer<Room> {
         drawElements(lanternaGUI, getModel().getNPCs(), new NPCViewer());
         drawElements(lanternaGUI, getModel().getKeys(), new KeyViewer());
         drawElements(lanternaGUI, getModel().getLocks(), new LockViewer());
-        drawElements(lanternaGUI, getModel().getInfoObjects(), new InfoObjectsViewer());
         drawElement(lanternaGUI, getModel().getWinston(), new WinstonViewer());
         lanternaGUI.drawText(new Position(0, 0), getModel().getWinston().isInteractable() ? "Press 'E' to interact" : "", "#FFD700","#eef5ed");
     }
