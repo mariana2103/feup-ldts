@@ -1,5 +1,6 @@
 package pt.up.fe.blindfolded.gui;
 
+import com.googlecode.lanterna.TextColor;
 import pt.up.fe.blindfolded.model.Position;
 
 import java.io.IOException;
@@ -18,6 +19,8 @@ public interface GUI {
     void close() throws IOException;
 
     void paintBackground(String color);
+
+    void drawPixel(double v, double v1, TextColor color);
 
     enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT,INTERACT}
 
