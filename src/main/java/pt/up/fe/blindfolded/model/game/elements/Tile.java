@@ -1,5 +1,4 @@
 package pt.up.fe.blindfolded.model.game.elements;
-//Necessary for future visual stuff
 
 public class Tile extends Element {
     private final char character;

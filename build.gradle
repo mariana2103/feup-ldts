@@ -12,11 +12,16 @@ repositories {
     mavenCentral()
 }
 
-
 application {
-    mainClass = 'pt.up.fe.blindfolded.Game'
+
+    mainClass = 'pt.up.fe.blindfolded.Main'
 }
 
+pitest {
+    targetClasses = ['main/**']  // Specify the classes to mutate
+    targetTests = ['test/**']    // Specify the tests to run
+    mutators = ['DEFAULTS']                  // Specify mutators
+}
 
 dependencies {
     testImplementation platform('org.junit:junit-bom:5.10.0')
@@ -27,6 +32,10 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.6.0'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
     pitest 'org.pitest:pitest-junit5-plugin:1.0.0'
+}
+
+test {
+    useJUnitPlatform()
 }
 
 java {
