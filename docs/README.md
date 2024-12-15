@@ -27,12 +27,12 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 
 **Scenery**
 
-<img src="mocks/garden_mockup.png" style="width: 70%; height: auto;" alt="abstract_factory"/>
+<img src="mockups/garden_mockup.png" style="width: 70%; height: auto;" alt="abstract_factory"/>
 
 
 **Winston: pt.up.fe.blindfolded.Main character**
 
-<img src="mocks/winston_showcase.gif" style="width: 35%; height: auto;" alt="abstract_factory"/>
+<img src="mockups/winston_showcase.gif" style="width: 35%; height: auto;" alt="abstract_factory"/>
 
 ## CONTROLS
 
