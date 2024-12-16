@@ -130,7 +130,7 @@ public class RoomLoader extends RoomBuilder {
     }
 
 
-    @Override
+    /*@Override
     protected List<Tile> createTiles() {
         List<Tile> tiles = new ArrayList<>();
 
@@ -145,6 +145,28 @@ public class RoomLoader extends RoomBuilder {
                     } else {
                         tiles.add(new Tile(x / 2, y, ' '));;
                     }
+                }
+            }
+        }
+
+        return tiles;
+    }*/
+    @Override
+    protected List<Tile> createTiles() {
+        List<Tile> tiles = new ArrayList<>();
+
+        // Read file line by line
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);  // Get each line from the list of lines
+
+            // Loop through each character in the line
+            for (int x = 0; x < line.length(); x++) {
+                char tileChar = line.charAt(x);  // Get the character at position x
+
+                // Check if the character is not a space
+                if (tileChar != ' ') {
+                    // Add a new tile for each character that represents a tile
+                    tiles.add(new Tile(x, y, tileChar));
                 }
             }
         }
