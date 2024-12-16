@@ -8,6 +8,7 @@ import pt.up.fe.blindfolded.model.game.room.Room;
 import pt.up.fe.blindfolded.viewer.Viewer;
 
 
+import java.io.IOException;
 import java.util.List;
 
 public class GameViewer extends Viewer<Room> {
@@ -16,7 +17,7 @@ public class GameViewer extends Viewer<Room> {
     }
 
     @Override
-    public void drawElements(LanternaGUI lanternaGUI) {
+    public void drawElements(LanternaGUI lanternaGUI) throws IOException {
         lanternaGUI.paintBackground("#eef5ed");
         drawElements(lanternaGUI, getModel().getTiles(), new TileViewer());
         drawElements(lanternaGUI, getModel().getNPCs(), new NPCViewer());

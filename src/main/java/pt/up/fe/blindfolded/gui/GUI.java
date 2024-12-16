@@ -20,7 +20,7 @@ public interface GUI {
 
     void paintBackground(String color);
 
-    void drawPixel(double v, double v1, TextColor color);
+    void drawPixel(double x, double y, TextColor color);
 
     enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT,INTERACT}
 

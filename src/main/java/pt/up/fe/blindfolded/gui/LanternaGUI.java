@@ -90,8 +90,7 @@ public class LanternaGUI implements GUI {
     public void drawWinston(Position position) {
         drawCharacter(position.getX(), position.getY(), 'H', "#FFD700","#eef5ed");
     }
-
-
+    
     public void drawInfoObject(Position position) {
         drawCharacter(position.getX(), position.getY(), 'I', "#CC0000","#eef5ed");
     }
@@ -104,17 +103,6 @@ public class LanternaGUI implements GUI {
 
     public void drawLock(Position position) {drawCharacter(position.getX(), position.getY(), 'L', "#9dbf9d","#eef5ed");}
 
-    @Override
-    public void drawText(Position position, String text, String color, String backgroundColor) {
-        TextGraphics tg = screen.newTextGraphics();
-        tg.setForegroundColor(TextColor.Factory.fromString(color));  // Set the text (foreground) color
-        tg.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));  // Set the background color
-
-        // Put the text at the specified position
-        tg.putString(position.getX(), position.getY(), text);
-    }
-
-
     private void drawCharacter(int x, int y, char c, String color, String backgroundColor) {
         TextGraphics tg = screen.newTextGraphics();
         tg.setForegroundColor(TextColor.Factory.fromString(color));  // Set the text color
@@ -122,22 +110,6 @@ public class LanternaGUI implements GUI {
 
         // Draw the character at the specified position
         tg.putString(x, y, "" + c);  // Place the character at the position
-    }
-
-
-    @Override
-    public void clear() {
-        screen.clear();
-    }
-
-    @Override
-    public void refresh() throws IOException {
-        screen.refresh();
-    }
-
-    @Override
-    public void close() throws IOException {
-        screen.close();
     }
 
     public void paintBackground(String color) {
@@ -156,8 +128,37 @@ public class LanternaGUI implements GUI {
         }
     }
 
+    @Override
+    public void clear() {
+        screen.clear();
+    }
 
+    @Override
+    public void refresh() throws IOException {
+        screen.refresh();
+    }
 
+    @Override
+    public void close() throws IOException {
+        screen.close();
+    }
+
+    @Override
+    public void drawPixel(double x, double y, TextColor color) {
+        TextGraphics tg = screen.newTextGraphics();
+        tg.setBackgroundColor(color);
+        tg.setCharacter((int) x, (int) y, ' ');
+    }
+
+    @Override
+    public void drawText(Position position, String text, String color, String backgroundColor) {
+        TextGraphics tg = screen.newTextGraphics();
+        tg.setForegroundColor(TextColor.Factory.fromString(color));  // Set the text (foreground) color
+        tg.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));  // Set the background color
+
+        // Put the text at the specified position
+        tg.putString(position.getX(), position.getY(), text);
+    }
 }
 
 

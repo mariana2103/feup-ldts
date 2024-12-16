@@ -21,5 +21,5 @@ public abstract class Viewer<T> {
         lanternaGUI.refresh();
     }
 
-    protected abstract void drawElements(LanternaGUI lanternaGUI);
+    protected abstract void drawElements(LanternaGUI lanternaGUI) throws IOException;
 }
