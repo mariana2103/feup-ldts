@@ -5,13 +5,10 @@ import pt.up.fe.blindfolded.Game;
 import pt.up.fe.blindfolded.controller.Controller;
 import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.gui.LanternaGUI;
-import pt.up.fe.blindfolded.model.game.room.LoaderRoomBuilder;
-import pt.up.fe.blindfolded.model.game.room.Room;
+import pt.up.fe.blindfolded.model.game.room.RoomLoader;
 import pt.up.fe.blindfolded.model.lore.Info;
-import pt.up.fe.blindfolded.model.menu.Menu;
 import pt.up.fe.blindfolded.model.questionaire.Questionaire;
 import pt.up.fe.blindfolded.states.GamePlayState;
-import pt.up.fe.blindfolded.states.InfoState;
 import pt.up.fe.blindfolded.states.QuestionaireState;
 
 import java.io.IOException;
@@ -23,7 +20,7 @@ public class InfoController extends Controller<Info> {
 
     @Override
     public void step(Game game, LanternaGUI.ACTION action, long time) throws IOException {
-        if (action == GUI.ACTION.SELECT) game.setState(new GamePlayState(new LoaderRoomBuilder("kitchen").createRoom()));
+        if (action == GUI.ACTION.SELECT) game.setState(new GamePlayState(new RoomLoader("kitchen").createRoom()));
         else if (action == GUI.ACTION.INTERACT) game.setState(new QuestionaireState(new Questionaire()));
     }
 }

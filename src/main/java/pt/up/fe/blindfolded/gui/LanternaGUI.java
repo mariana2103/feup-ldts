@@ -90,7 +90,7 @@ public class LanternaGUI implements GUI {
     public void drawWinston(Position position) {
         drawCharacter(position.getX(), position.getY(), 'H', "#FFD700","#eef5ed");
     }
-    
+
     public void drawInfoObject(Position position) {
         drawCharacter(position.getX(), position.getY(), 'I', "#CC0000","#eef5ed");
     }

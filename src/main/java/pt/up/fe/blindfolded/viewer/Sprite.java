@@ -21,7 +21,10 @@ public class Sprite {
     // Static method to load a sprite
     public static Sprite load(String filepath) throws IOException {
         URL resource = Sprite.class.getClassLoader().getResource(filepath);
-        BufferedImage image = ImageIO.read(Objects.requireNonNull(resource));
+        if (resource == null) {
+            throw new IOException("Resource not found: " + filepath);
+        }
+        BufferedImage image = ImageIO.read(resource);
         return new Sprite(image);
     }
 

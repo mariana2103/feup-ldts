@@ -9,18 +9,20 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LoaderRoomBuilder extends RoomBuilder {
+public class RoomLoader extends RoomBuilder {
     private final String name;
     private final List<String> lines;
 
-    public LoaderRoomBuilder(String name) throws IOException {
+    //RoomLoader() gets the room txt file to be read
+    public RoomLoader(String name) throws IOException {
         this.name = name;
-        URL resource = LoaderRoomBuilder.class.getResource("/rooms/" + this.name + ".lvl");
+        URL resource = RoomLoader.class.getResource("/rooms/" + this.name + ".lvl");
         assert resource != null;
         BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
         lines = readLines(br);
     }
 
+    //readLines() reads all the lines in the level
     private List<String> readLines(BufferedReader br) throws IOException {
         List<String> lines = new ArrayList<>();
         for (String line; (line = br.readLine()) != null; )
@@ -149,8 +151,6 @@ public class LoaderRoomBuilder extends RoomBuilder {
 
         return tiles;
     }
-
-
 
     @Override
     protected Winston createWinston() {

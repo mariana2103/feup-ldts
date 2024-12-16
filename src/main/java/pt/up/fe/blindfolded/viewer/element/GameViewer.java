@@ -31,7 +31,6 @@ public class GameViewer extends Viewer<Room> {
         if (elements == null || viewer == null || lanternaGUI == null) {
             return;
         }
-
         for (T element : elements) {
             drawElement(lanternaGUI, element, viewer);
         }
