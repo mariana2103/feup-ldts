@@ -8,6 +8,7 @@ import pt.up.fe.blindfolded.model.game.elements.winston.WinstonDirection;
 import pt.up.fe.blindfolded.viewer.Sprite;
 import pt.up.fe.blindfolded.viewer.SpriteLoader;
 
+import java.awt.*;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -55,8 +56,32 @@ public class WinstonViewer implements ElementViewer<Winston> {
         spriteMap.put(WalkingState.class, walkingSprites);
     }
 
-    @Override
-    public void draw(Winston element, LanternaGUI gui) {
+    private Sprite getSprite(Winston element, long frameCount){
+        Class<?> stateClass = element.getState().getClass(); //getting state (walking or idle)
+        WinstonDirection direction = element.getCurrentDirection(); //getting direction of that state
 
+        //Finding the right sprites map through the state
+        Map<WinstonDirection, Sprite[]> stateSprites = spriteMap.get(stateClass);
+        if (stateSprites == null) {
+            return null;
+        }
+        //and through the direction
+        Sprite[] spriteSequence = stateSprites.get(direction);
+        if (spriteSequence == null) {
+            return null;
+        }
+        return spriteSequence[(int)(frameCount % spriteSequence.length)];
+        //Uses the frameCount to cycle through the sprites in the sequence
+        //The modulo operator (%) ensures it loops back to the start when reaching the end
+        //For walking animations with 2 frames, it alternates between frames 0 and 1
+        //For idle animations with 1 frame, it always returns that frame
+    }
+
+    @Override
+    public void draw(Winston element, LanternaGUI gui, long frameCount) {
+        Sprite sprite = getSprite(element, frameCount);
+        if (sprite != null) {
+            sprite.draw(gui, element.getPosition().getX(), element.getPosition().getY());
+        }
     }
 }

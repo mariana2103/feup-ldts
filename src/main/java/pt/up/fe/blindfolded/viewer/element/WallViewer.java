@@ -3,6 +3,7 @@ package pt.up.fe.blindfolded.viewer.element;
 import pt.up.fe.blindfolded.gui.LanternaGUI;
 import pt.up.fe.blindfolded.model.game.elements.Tile;
 import pt.up.fe.blindfolded.model.game.elements.Wall;
+import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 import pt.up.fe.blindfolded.viewer.Sprite;
 import pt.up.fe.blindfolded.viewer.SpriteLoader;
 
@@ -38,7 +39,7 @@ public class WallViewer implements ElementViewer<Wall> {
     }
 
     @Override
-    public void draw(Wall element, LanternaGUI gui) {
+    public void draw(Wall element, LanternaGUI gui, long FrameCount) {
         Sprite sprite = wallMap.get(element.getCharacter());
         if (sprite != null) {
             sprite.draw(gui, element.getPosition().getX(), element.getPosition().getY());
