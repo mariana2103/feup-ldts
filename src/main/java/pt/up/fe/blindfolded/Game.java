@@ -4,6 +4,7 @@ import pt.up.fe.blindfolded.gui.LanternaGUI;
 import pt.up.fe.blindfolded.states.MenuState;
 import pt.up.fe.blindfolded.states.State;
 import pt.up.fe.blindfolded.model.menu.Menu;
+import pt.up.fe.blindfolded.viewer.SpriteLoader;
 
 import java.awt.*;
 import java.io.IOException;
@@ -13,14 +14,20 @@ import java.util.Arrays;
 public class Game {
     private final LanternaGUI gui;
     private State state;
+    private final SpriteLoader spriteLoader;
 
     public Game() throws FontFormatException, IOException, URISyntaxException {
         this.gui = new LanternaGUI(15, 10);
-        this.state = new MenuState(new Menu("Menu", Arrays.asList("Start", "Exit")));
+        this.spriteLoader = new SpriteLoader();
+        this.state = new MenuState(new Menu("Menu", Arrays.asList("Start", "Exit")),spriteLoader);
     }
 
     public static void main(String[] args) throws IOException, FontFormatException, URISyntaxException {
         new Game().start();
+    }
+
+    public SpriteLoader getSpriteLoader() {
+        return spriteLoader;
     }
 
     public void setState(State state) {

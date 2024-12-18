@@ -27,11 +27,11 @@ public class QuestionaireController extends Controller<Questionaire> {
                 getModel().nextAnswer();
                 break;
             case SELECT:
-                if (getModel().isCorrect()) game.setState(new QuestionaireState(new Questionaire()));
+                if (getModel().isCorrect()) game.setState(new QuestionaireState(new Questionaire(),game.getSpriteLoader()));
                 else{
                     Questionaire.decreaselives();
-                    if (Questionaire.nolives()) game.setState(new MenuState(new Menu("YOU LOST", Arrays.asList("Restart", "Exit"))));
-                    else game.setState(new QuestionaireState(new Questionaire()));
+                    if (Questionaire.nolives()) game.setState(new MenuState(new Menu("YOU LOST", Arrays.asList("Restart", "Exit")),game.getSpriteLoader()));
+                    else game.setState(new QuestionaireState(new Questionaire(),game.getSpriteLoader()));
                 }
         }
     }

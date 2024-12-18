@@ -4,22 +4,28 @@ package pt.up.fe.blindfolded.viewer.element;
 import pt.up.fe.blindfolded.gui.LanternaGUI;
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.Element;
+import pt.up.fe.blindfolded.model.game.elements.Tile;
 import pt.up.fe.blindfolded.model.game.room.Room;
 import pt.up.fe.blindfolded.viewer.Viewer;
+import pt.up.fe.blindfolded.viewer.ViewerManager;
 
 
 import java.io.IOException;
 import java.util.List;
 
 public class GameViewer extends Viewer<Room> {
-    public GameViewer(Room room) {
+    private final TileViewer tileViewer;
+
+    //constructor
+    public GameViewer(Room room, ViewerManager viewerManager) {
         super(room);
+        this.tileViewer = ViewerManager.getTileViewer();
     }
 
     @Override
     public void drawElements(LanternaGUI lanternaGUI) throws IOException {
         lanternaGUI.paintBackground("#eef5ed");
-        drawElements(lanternaGUI, getModel().getTiles(), new TileViewer());
+        drawElements(lanternaGUI, getModel().getTiles(), new TileViewer(Sprite sprite));
         drawElements(lanternaGUI, getModel().getNPCs(), new NPCViewer());
         drawElements(lanternaGUI, getModel().getKeys(), new KeyViewer());
         drawElements(lanternaGUI, getModel().getLocks(), new LockViewer());

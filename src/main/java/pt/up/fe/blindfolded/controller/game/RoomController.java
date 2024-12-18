@@ -24,7 +24,7 @@ public class RoomController extends GameController {
 
     public void step(Game game, LanternaGUI.ACTION action, long time) throws IOException {
         if (action == LanternaGUI.ACTION.QUIT)
-            game.setState(new MenuState(new Menu("Menu", Arrays.asList("Restart", "Exit"))));
+            game.setState(new MenuState(new Menu("Menu", Arrays.asList("Restart", "Exit")),game.getSpriteLoader()));
         else {
             winstonController.step(game, action, time);
             npcObjectController.step(game, action, time);

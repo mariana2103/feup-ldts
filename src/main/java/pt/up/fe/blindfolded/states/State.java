@@ -3,7 +3,9 @@ package pt.up.fe.blindfolded.states;
 import pt.up.fe.blindfolded.Game;
 import pt.up.fe.blindfolded.controller.Controller;
 import pt.up.fe.blindfolded.gui.LanternaGUI;
+import pt.up.fe.blindfolded.viewer.SpriteLoader;
 import pt.up.fe.blindfolded.viewer.Viewer;
+import pt.up.fe.blindfolded.viewer.ViewerManager;
 
 import java.io.IOException;
 
@@ -12,13 +14,13 @@ public abstract class State<T> {
     private final Controller<T> controller;
     private final Viewer<T> viewer;
 
-    public State(T model) throws IOException {
+    public State(T model, SpriteLoader spriteLoader) throws IOException {
         this.model = model;
-        this.viewer = getViewer();
+        this.viewer = getViewer(new ViewerManager(spriteLoader));
         this.controller = getController();
     }
 
-    protected abstract Viewer<T> getViewer() throws IOException;
+    protected abstract Viewer<T> getViewer(ViewerManager viewerManager) throws IOException;
 
     protected abstract Controller<T> getController();
 
