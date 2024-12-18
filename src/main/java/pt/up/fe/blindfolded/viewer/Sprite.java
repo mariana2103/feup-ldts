@@ -44,7 +44,7 @@ public class Sprite {
             for (int dy = 0; dy < image.getHeight(); dy++) {
                 int ARGB = image.getRGB(dx, dy);
                 if (getTransparency(ARGB) == 0) continue;
-                gui.drawPixel((x + dx) , (y + dy) , getRGB(ARGB));
+                gui.drawPixel(x * 16 + dx , y*16 + dy , getRGB(ARGB));
             }
         }
     }

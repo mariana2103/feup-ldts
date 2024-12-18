@@ -32,6 +32,9 @@ public class TileViewer implements ElementViewer<Tile> {
         tileMap.put('Q', spriteLoader.getSprite("sprites/interior/black_outline.png"));
         tileMap.put('Y', spriteLoader.getSprite("sprites/interior/ground1.png"));
         tileMap.put('Z', spriteLoader.getSprite("sprites/interior/ground2.png"));
+        //test
+        tileMap.put('@', spriteLoader.getSprite("sprites/interior/rabeta.png"));
+
     }
 
     @Override

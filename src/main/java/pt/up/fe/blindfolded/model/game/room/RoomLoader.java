@@ -12,6 +12,7 @@ import java.util.List;
 public class RoomLoader extends RoomBuilder {
     private final String name;
     private final List<String> lines;
+    private int width, height;
 
     //RoomLoader() gets the room txt file to be read
     public RoomLoader(String name) throws IOException {
@@ -128,29 +129,7 @@ public class RoomLoader extends RoomBuilder {
 
         return npcs;
     }
-
-
-    /*@Override
-    protected List<Tile> createTiles() {
-        List<Tile> tiles = new ArrayList<>();
-
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);
-
-            for (int x = 0; x < line.length(); x += 2) {
-                if (line.charAt(x) == 'X') {
-                    // Ensure x + 1 is within bounds
-                    if (x + 1 < line.length()) {
-                        tiles.add(new Tile(x / 2, y, line.charAt(x + 1)));
-                    } else {
-                        tiles.add(new Tile(x / 2, y, ' '));;
-                    }
-                }
-            }
-        }
-
-        return tiles;
-    }*/
+    
     @Override
     protected List<Tile> createTiles() {
         List<Tile> tiles = new ArrayList<>();

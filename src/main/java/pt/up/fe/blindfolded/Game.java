@@ -17,7 +17,7 @@ public class Game {
     private final SpriteLoader spriteLoader;
 
     public Game() throws FontFormatException, IOException, URISyntaxException {
-        this.gui = new LanternaGUI(15, 10);
+        this.gui = new LanternaGUI(272, 304); //15 10
         this.spriteLoader = new SpriteLoader();
         this.state = new MenuState(new Menu("Menu", Arrays.asList("Start", "Exit")),spriteLoader);
     }
