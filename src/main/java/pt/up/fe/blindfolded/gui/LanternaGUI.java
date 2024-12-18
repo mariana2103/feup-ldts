@@ -78,7 +78,11 @@ public class LanternaGUI implements GUI {
                 case 's': return ACTION.DOWN;
                 case 'a': return ACTION.LEFT;
                 case 'e': return ACTION.INTERACT;
-                
+                case 'W': return ACTION.UP;
+                case 'D': return ACTION.RIGHT;
+                case 'S': return ACTION.DOWN;
+                case 'A': return ACTION.LEFT;
+                case 'E': return ACTION.INTERACT;
             }
         }
 
