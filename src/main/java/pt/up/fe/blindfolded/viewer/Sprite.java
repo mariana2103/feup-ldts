@@ -13,21 +13,6 @@ import java.util.Objects;
 public class Sprite {
     private final BufferedImage image;
 
-    // Constructor
-    /*public Sprite(BufferedImage image) {
-        this.image = image;
-    }*/
-
-    // Static method to load a sprite
-    /*public static Sprite load(String filepath) throws IOException {
-        URL resource = Sprite.class.getClassLoader().getResource(filepath);
-
-        if (resource == null) {
-            throw new IOException("Resource not found: " + filepath);
-        }
-        BufferedImage image = ImageIO.read(resource);
-        return new Sprite(image);
-    }*/
     public Sprite (String Location) throws IOException {
         URL reference = getClass().getClassLoader().getResource(Location);
         this.image = ImageIO.read(Objects.requireNonNull(reference));

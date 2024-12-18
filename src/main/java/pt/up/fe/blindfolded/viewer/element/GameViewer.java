@@ -15,17 +15,20 @@ import java.util.List;
 
 public class GameViewer extends Viewer<Room> {
     private final TileViewer tileViewer;
+    private final WallViewer wallViewer;
 
     //constructor
     public GameViewer(Room room, ViewerManager viewerManager) {
         super(room);
         this.tileViewer = viewerManager.getTileViewer();
+        this.wallViewer = viewerManager.getWallViewer();
     }
 
     @Override
     public void drawElements(LanternaGUI lanternaGUI) throws IOException {
         lanternaGUI.paintBackground("#eef5ed");
         drawElements(lanternaGUI, getModel().getTiles(), tileViewer);
+        drawElements(lanternaGUI, getModel().getWalls(), wallViewer);
         drawElements(lanternaGUI, getModel().getNPCs(), new NPCViewer());
         drawElements(lanternaGUI, getModel().getKeys(), new KeyViewer());
         drawElements(lanternaGUI, getModel().getLocks(), new LockViewer());

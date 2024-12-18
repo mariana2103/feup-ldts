@@ -154,6 +154,29 @@ public class RoomLoader extends RoomBuilder {
     }
 
     @Override
+    protected List<Wall> createWalls() {
+        List<Wall> walls = new ArrayList<>();
+
+        // Read file line by line
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);  // Get each line from the list of lines
+
+            // Loop through each character in the line
+            for (int x = 0; x < line.length(); x++) {
+                char wallChar = line.charAt(x);  // Get the character at position x
+
+                // Check if the character is not a space
+                if (wallChar != ' ') {
+                    // Add a new tile for each character that represents a tile
+                    walls.add(new Wall(x, y, wallChar));
+                }
+            }
+        }
+
+        return walls;
+    }
+
+    @Override
     protected Winston createWinston() {
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);

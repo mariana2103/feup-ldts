@@ -11,6 +11,7 @@ public abstract class RoomBuilder {
         room.setWinston(createWinston());
         room.setNPCs(createNPCs());
         room.setTiles(createTiles());
+        room.setWalls(createWalls());
         room.setKeys(createKeys());
         room.setLocks(createLocks());
         room.setInfoObjects(createInfoObjects());
@@ -25,6 +26,8 @@ public abstract class RoomBuilder {
     protected abstract Winston createWinston();
 
     protected abstract List<Tile> createTiles();
+
+    protected abstract List<Wall> createWalls();
 
     protected abstract List<InfoObject> createInfoObjects();
 

@@ -25,8 +25,8 @@ public class TileViewer implements ElementViewer<Tile> {
         tileMap.put('K', spriteLoader.getSprite("sprites/garden/garden_path_right.png"));
         tileMap.put('L', spriteLoader.getSprite("sprites/garden/path_middle.png"));
         //these should not be totally walkable on but it is what it is
-        tileMap.put('O', spriteLoader.getSprite("sprites/garden/fence_end_left"));
-        tileMap.put('P', spriteLoader.getSprite("sprites/garden/fence_end_right"));
+        tileMap.put('O', spriteLoader.getSprite("sprites/garden/fence_end_left.png"));
+        tileMap.put('P', spriteLoader.getSprite("sprites/garden/fence_end_right.png"));
 
         //test
         tileMap.put('@', spriteLoader.getSprite("sprites/rabeta.png"));

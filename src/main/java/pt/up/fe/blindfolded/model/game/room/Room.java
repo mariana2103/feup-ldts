@@ -16,6 +16,7 @@ public class Room {
     private List<Key> keys;
     private List<Lock> locks;
     private List<InfoObject> infoObjects;
+    private List<Wall> walls;
 
 
     public Room(int width, int height) {
@@ -51,8 +52,16 @@ public class Room {
         return tiles;
     }
 
+    public List<Wall> getWalls() {
+        return walls;
+    }
+
     public void setTiles(List<Tile> tiles) {
         this.tiles= tiles;
+    }
+
+    public void setWalls(List<Wall> walls) {
+        this.walls=walls;
     }
 
     public void setInfoObjects(List<InfoObject> infoObjects) {
