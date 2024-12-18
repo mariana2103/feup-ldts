@@ -8,6 +8,7 @@ public class Winston extends Element {
     private WinstonState currentState;
     private WinstonDirection currentDirection;
 
+
     //creates/constructs an idle winston
     public Winston(int x, int y) {
         super(x, y);
