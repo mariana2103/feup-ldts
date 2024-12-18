@@ -14,18 +14,23 @@ public class Sprite {
     private final BufferedImage image;
 
     // Constructor
-    public Sprite(BufferedImage image) {
+    /*public Sprite(BufferedImage image) {
         this.image = image;
-    }
+    }*/
 
     // Static method to load a sprite
-    public static Sprite load(String filepath) throws IOException {
+    /*public static Sprite load(String filepath) throws IOException {
         URL resource = Sprite.class.getClassLoader().getResource(filepath);
+
         if (resource == null) {
             throw new IOException("Resource not found: " + filepath);
         }
         BufferedImage image = ImageIO.read(resource);
         return new Sprite(image);
+    }*/
+    public Sprite (String Location) throws IOException {
+        URL reference = getClass().getClassLoader().getResource(Location);
+        this.image = ImageIO.read(Objects.requireNonNull(reference));
     }
 
     // Getter for the image
@@ -39,7 +44,7 @@ public class Sprite {
             for (int dy = 0; dy < image.getHeight(); dy++) {
                 int ARGB = image.getRGB(dx, dy);
                 if (getTransparency(ARGB) == 0) continue;
-                gui.drawPixel(x + dx, y + dy, getRGB(ARGB));
+                gui.drawPixel((x + dx) * 16, (y + dy) * 16, getRGB(ARGB));
             }
         }
     }
