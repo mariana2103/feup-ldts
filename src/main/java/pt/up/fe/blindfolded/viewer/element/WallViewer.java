@@ -1,0 +1,44 @@
+package pt.up.fe.blindfolded.viewer.element;
+
+import pt.up.fe.blindfolded.gui.LanternaGUI;
+import pt.up.fe.blindfolded.model.game.elements.Tile;
+import pt.up.fe.blindfolded.viewer.Sprite;
+import pt.up.fe.blindfolded.viewer.SpriteLoader;
+
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+
+
+public class WallViewer implements ElementViewer<Tile> {
+    private final Map<Character, Sprite> wallMap;
+
+    public WallViewer(SpriteLoader spriteLoader) throws IOException {
+        wallMap = new HashMap<>();
+        wallMap.put('R', spriteLoader.getSprite("sprites/interior/bottom_left_corner.png"));
+        wallMap.put('S', spriteLoader.getSprite("sprites/interior/bottom_middle.png"));
+        wallMap.put('T', spriteLoader.getSprite("sprites/interior/bottom_right_corner.png"));
+        wallMap.put('U', spriteLoader.getSprite("sprites/interior/floor_left_corner.png"));
+        wallMap.put('V', spriteLoader.getSprite("sprites/interior/floor_right_corner.png"));
+        wallMap.put('W', spriteLoader.getSprite("sprites/interior/floor_wall.png"));
+        wallMap.put('X', spriteLoader.getSprite("sprites/interior/green_wall.png"));
+        wallMap.put('A', spriteLoader.getSprite("sprites/interior/left_transition.png"));
+        wallMap.put('B', spriteLoader.getSprite("sprites/interior/left_wall.png"));
+        wallMap.put('C', spriteLoader.getSprite("sprites/interior/right_transition.png"));
+        wallMap.put('D', spriteLoader.getSprite("sprites/interior/right_wall.png"));
+        wallMap.put('E', spriteLoader.getSprite("sprites/interior/top_left_corner.png"));
+        wallMap.put('F', spriteLoader.getSprite("sprites/interior/top_middle.png"));
+        wallMap.put('G', spriteLoader.getSprite("sprites/interior/top_right_corner.png"));
+        //garden
+        wallMap.put('M', spriteLoader.getSprite("sprites/garden/garden_fence_left.png"));
+        wallMap.put('N', spriteLoader.getSprite("sprites/garden/garden_fence_left.png"));
+    }
+
+    @Override
+    public void draw(Tile element, LanternaGUI gui) {
+        Sprite sprite = wallMap.get(element.getCharacter());
+        if (sprite != null) {
+            sprite.draw(gui, element.getPosition().getX(), element.getPosition().getY());
+        }
+    }
+}

@@ -14,26 +14,22 @@ public class TileViewer implements ElementViewer<Tile> {
 
     public TileViewer(SpriteLoader spriteLoader) throws IOException {
         tileMap = new HashMap<>();
-        tileMap.put('R', spriteLoader.getSprite("sprites/interior/bottom_left_corner.png"));
-        tileMap.put('S', spriteLoader.getSprite("sprites/interior/bottom_middle.png"));
-        tileMap.put('T', spriteLoader.getSprite("sprites/interior/bottom_right_corner.png"));
-        tileMap.put('U', spriteLoader.getSprite("sprites/interior/floor_left_corner.png"));
-        tileMap.put('V', spriteLoader.getSprite("sprites/interior/floor_right_corner.png"));
-        tileMap.put('W', spriteLoader.getSprite("sprites/interior/floor_wall.png"));
-        tileMap.put('X', spriteLoader.getSprite("sprites/interior/green_wall.png"));
-        tileMap.put('A', spriteLoader.getSprite("sprites/interior/left_transition.png"));
-        tileMap.put('B', spriteLoader.getSprite("sprites/interior/left_wall.png"));
-        tileMap.put('C', spriteLoader.getSprite("sprites/interior/right_transition.png"));
-        tileMap.put('D', spriteLoader.getSprite("sprites/interior/right_wall.png"));
-        tileMap.put('E', spriteLoader.getSprite("sprites/interior/top_left_corner.png"));
-        tileMap.put('F', spriteLoader.getSprite("sprites/interior/top_middle.png"));
-        tileMap.put('G', spriteLoader.getSprite("sprites/interior/top_right_corner.png"));
-        //not walls
+        //interior
         tileMap.put('Q', spriteLoader.getSprite("sprites/interior/black_outline.png"));
         tileMap.put('Y', spriteLoader.getSprite("sprites/interior/ground1.png"));
         tileMap.put('Z', spriteLoader.getSprite("sprites/interior/ground2.png"));
+        //garden
+        tileMap.put('H', spriteLoader.getSprite("sprites/garden/garden_ground_base.png"));
+        tileMap.put('I', spriteLoader.getSprite("sprites/garden/garden_ground_grass.png"));
+        tileMap.put('J', spriteLoader.getSprite("sprites/garden/garden_path_left.png"));
+        tileMap.put('K', spriteLoader.getSprite("sprites/garden/garden_path_right.png"));
+        tileMap.put('L', spriteLoader.getSprite("sprites/garden/path_middle.png"));
+        //these should not be totally walkable on but it is what it is
+        tileMap.put('O', spriteLoader.getSprite("sprites/garden/fence_end_left"));
+        tileMap.put('P', spriteLoader.getSprite("sprites/garden/fence_end_right"));
+
         //test
-        tileMap.put('@', spriteLoader.getSprite("sprites/interior/rabeta.png"));
+        tileMap.put('@', spriteLoader.getSprite("sprites/rabeta.png"));
 
     }
 
