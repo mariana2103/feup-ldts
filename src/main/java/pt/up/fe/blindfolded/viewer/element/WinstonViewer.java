@@ -37,12 +37,12 @@ public class WinstonViewer implements ElementViewer<Winston> {
         //Map for WALKING SPRITES
         Map<WinstonDirection, Sprite[]> walkingSprites = new HashMap<>();
         walkingSprites.put(WinstonDirection.LEFT, new Sprite[] {
-                spriteLoader.getSprite("sprites/winston/winston_walk_sideL.png")
-                //MISSING SPRITE
+                spriteLoader.getSprite("sprites/winston/winston_walk_sideL.png"),
+                spriteLoader.getSprite("sprites/winston/winston_walk_sideL-2.png"),
         });
         walkingSprites.put(WinstonDirection.RIGHT, new Sprite[] {
-                spriteLoader.getSprite("sprites/winston/winston_walk_sideR.png")
-                //MISSING SPRITE
+                spriteLoader.getSprite("sprites/winston/winston_walk_sideR.png"),
+                spriteLoader.getSprite("sprites/winston/winston_walk_sideR-2.png")
         });
         walkingSprites.put(WinstonDirection.UP, new Sprite[] {
                 spriteLoader.getSprite("sprites/winston/winston_walk_backL.png"),

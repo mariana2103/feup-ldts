@@ -111,8 +111,6 @@ public class RoomLoader extends RoomBuilder {
         return keys;
     }
 
-
-
     @Override
     protected List<NPC> createNPCs() {
         List<NPC> npcs = new ArrayList<>();
@@ -127,7 +125,6 @@ public class RoomLoader extends RoomBuilder {
                 }
             }
         }
-
         return npcs;
     }
 
@@ -150,7 +147,6 @@ public class RoomLoader extends RoomBuilder {
                 }
             }
         }
-
         return tiles;
     }
 
