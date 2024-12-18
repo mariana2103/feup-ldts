@@ -37,7 +37,9 @@ public class TileViewer implements ElementViewer<Tile> {
     @Override
     public void draw(Tile element, LanternaGUI gui) {
         Sprite sprite = tileMap.get(element.getCharacter());
-        sprite.draw(gui, element.getPosition().getX(), element.getPosition().getY());
+        if (sprite != null) {
+            sprite.draw(gui, element.getPosition().getX(), element.getPosition().getY());
         }
     }
+}
 

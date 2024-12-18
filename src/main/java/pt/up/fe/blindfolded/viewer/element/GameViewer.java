@@ -19,13 +19,13 @@ public class GameViewer extends Viewer<Room> {
     //constructor
     public GameViewer(Room room, ViewerManager viewerManager) {
         super(room);
-        this.tileViewer = ViewerManager.getTileViewer();
+        this.tileViewer = viewerManager.getTileViewer();
     }
 
     @Override
     public void drawElements(LanternaGUI lanternaGUI) throws IOException {
         lanternaGUI.paintBackground("#eef5ed");
-        drawElements(lanternaGUI, getModel().getTiles(), new TileViewer(Sprite sprite));
+        drawElements(lanternaGUI, getModel().getTiles(), tileViewer);
         drawElements(lanternaGUI, getModel().getNPCs(), new NPCViewer());
         drawElements(lanternaGUI, getModel().getKeys(), new KeyViewer());
         drawElements(lanternaGUI, getModel().getLocks(), new LockViewer());
