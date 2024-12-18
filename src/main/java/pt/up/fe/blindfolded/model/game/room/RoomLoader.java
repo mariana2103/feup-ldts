@@ -129,7 +129,7 @@ public class RoomLoader extends RoomBuilder {
 
         return npcs;
     }
-    
+
     @Override
     protected List<Tile> createTiles() {
         List<Tile> tiles = new ArrayList<>();
