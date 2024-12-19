@@ -7,6 +7,11 @@ import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.room.Room;
 
 public class WinstonController extends GameController {
+
+    private static final int MOVE_DELAY_MS = 300; // Delay between Winston movements
+    private boolean isSlowedDown = false; // Flag to check if Winston is slowed down
+    private long lastMoveTime = 0; // Time of the last Winston movement
+
     public WinstonController(Room room) {
         super(room);
     }
@@ -30,9 +35,12 @@ public class WinstonController extends GameController {
     private void moveWinston(Position position) {
         if (getModel().isEmpty(position)) {
             getModel().getWinston().setPosition(position);
+            // If there is an NPC in the position, slow Winston down
             if (getModel().isNPC(position)) {
-                getModel().getWinston().decreasevelocity();
-                startVelocityRestoreTimer();
+                if (!isSlowedDown) {
+                    isSlowedDown = true; // Set the slowness flag
+                    startSlownessTimer();
+                }
             }
         }
     }
@@ -66,11 +74,11 @@ public class WinstonController extends GameController {
         }
         return 0;
     }
-    private void startVelocityRestoreTimer() {
+    private void startSlownessTimer() {
         new Thread(() -> {
             try {
-                Thread.sleep(60000); // Wait for 1 minute (60,000 milliseconds)
-                getModel().getWinston().increasevelocity(); // Restore velocity
+                Thread.sleep(6000); // Wait for 1 minute (60,000 milliseconds)
+                isSlowedDown = false; // Restore velocity
             } catch (InterruptedException e) {
                 e.printStackTrace(); // Handle interrupted exception
             }
@@ -80,9 +88,23 @@ public class WinstonController extends GameController {
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) {
+        // Get current time
+        long currentTime = System.currentTimeMillis();
+
+        // Check if enough time has passed since the last movement, and if Winston is slowed down
+        if (isSlowedDown) {
+            // If not enough time has passed since last move, don't process the input
+            if (currentTime - lastMoveTime < MOVE_DELAY_MS) {
+                return; // Prevent the action from proceeding until the delay is over
+            }
+        }
+
+
         if (action == GUI.ACTION.UP) moveWinstonUp();
         if (action == GUI.ACTION.RIGHT) moveWinstonRight();
         if (action == GUI.ACTION.DOWN) moveWinstonDown();
         if (action == GUI.ACTION.LEFT) moveWinstonLeft();
+
+        lastMoveTime = currentTime;
     }
 }
