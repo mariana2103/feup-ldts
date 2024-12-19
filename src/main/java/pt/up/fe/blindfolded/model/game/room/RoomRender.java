@@ -10,15 +10,15 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RoomLoader extends RoomBuilder {
+public class RoomRender extends RoomBuilder {
     private final String name;
     private final List<String> lines;
     private int width, height;
 
     //RoomLoader() gets the room txt file to be read
-    public RoomLoader(String name) throws IOException {
+    public RoomRender(String name) throws IOException {
         this.name = name;
-        URL resource = RoomLoader.class.getResource("/rooms/" + this.name + ".lvl");
+        URL resource = RoomRender.class.getResource("/rooms/" + this.name + ".lvl");
         assert resource != null;
         BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
         lines = readLines(br);

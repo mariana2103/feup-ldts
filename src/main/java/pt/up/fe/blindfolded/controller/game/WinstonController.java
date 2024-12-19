@@ -61,7 +61,7 @@ public class WinstonController extends GameController {
             case DOWN -> moveWinstonDown();
             case LEFT -> moveWinstonLeft();
             case RIGHT -> moveWinstonRight();
-            default -> {} 
+            default -> {}
         }
     }
 
