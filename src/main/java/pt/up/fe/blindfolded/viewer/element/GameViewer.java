@@ -4,7 +4,6 @@ package pt.up.fe.blindfolded.viewer.element;
 import pt.up.fe.blindfolded.gui.LanternaGUI;
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.Element;
-import pt.up.fe.blindfolded.model.game.elements.Tile;
 import pt.up.fe.blindfolded.model.game.room.Room;
 import pt.up.fe.blindfolded.viewer.Viewer;
 import pt.up.fe.blindfolded.viewer.ViewerManager;
@@ -25,16 +24,20 @@ public class GameViewer extends Viewer<Room> {
     }
 
     @Override
-    public void drawElements(LanternaGUI lanternaGUI) throws IOException {
+    public void drawElements(LanternaGUI lanternaGUI){
         lanternaGUI.paintBackground("#eef5ed");
         drawElements(lanternaGUI, getModel().getTiles(), tileViewer);
         drawElements(lanternaGUI, getModel().getWalls(), wallViewer);
         drawElements(lanternaGUI, getModel().getNPCs(), new NPCViewer());
         drawElements(lanternaGUI, getModel().getKeys(), new KeyViewer());
         drawElements(lanternaGUI, getModel().getLocks(), new LockViewer());
+        drawElements(lanternaGUI, getModel().getDoors(), new DoorViewer());
+        drawElements(lanternaGUI, getModel().getInfoObjects(), new InfoObjectViewer());
         drawElement(lanternaGUI, getModel().getWinston(), new WinstonViewer());
-        lanternaGUI.drawText(new Position(0, 0), getModel().getWinston().isInteractable() ? "Press 'E' to interact" : "", "#FFD700","#eef5ed");
+
+        lanternaGUI.drawText(new Position(0,getModel().getHeight()), getModel().getWinston().isInteractable() ? "Press 'E' to interact" : "                     ", "#FFD700","#eef5ed");
     }
+
 
     private <T extends Element> void drawElements(LanternaGUI lanternaGUI, List<T> elements, ElementViewer<T> viewer) {
         if (elements == null || viewer == null || lanternaGUI == null) {

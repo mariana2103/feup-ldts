@@ -26,7 +26,7 @@ public class LanternaGUI implements GUI {
     }
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException {
-        AWTTerminalFontConfiguration fontConfig = loadSquareFont(); // manter ?
+        AWTTerminalFontConfiguration fontConfig = loadFont();
         Terminal terminal = createTerminal(width, height, fontConfig);
         this.screen = createScreen(terminal);
     }
@@ -49,7 +49,7 @@ public class LanternaGUI implements GUI {
         return terminalFactory.createTerminal();
     }
 
-    private AWTTerminalFontConfiguration loadSquareFont() throws IOException, FontFormatException {
+    private AWTTerminalFontConfiguration loadFont() throws IOException, FontFormatException {
         InputStream fontStream = getClass().getClassLoader().getResourceAsStream("fonts/font.otf");
         if (fontStream == null) {
             throw new FileNotFoundException("Font file 'fonts/cutefont.ttf' not found!");
@@ -102,11 +102,11 @@ public class LanternaGUI implements GUI {
 
     public void drawNPC(Position position) {drawCharacter(position.getX(), position.getY(), 'N', "#FFFFFF","#eef5ed");}
 
-    public void drawTile(Position position) {drawCharacter(position.getX(), position.getY(), 'X', "#9dbf9d","#eef5ed");}
-
     public void drawKey(Position position) {drawCharacter(position.getX(), position.getY(), 'K', "#9dbf9d","#eef5ed");}
 
     public void drawLock(Position position) {drawCharacter(position.getX(), position.getY(), 'L', "#9dbf9d","#eef5ed");}
+
+    public void drawDoor(Position position) {drawCharacter(position.getX(), position.getY(), 'D', "#9dbf9d","#eef5ed");}
 
     private void drawCharacter(int x, int y, char c, String color, String backgroundColor) {
         TextGraphics tg = screen.newTextGraphics();

@@ -1,43 +1,58 @@
 package pt.up.fe.blindfolded.controller.game;
 
 import pt.up.fe.blindfolded.Game;
-import pt.up.fe.blindfolded.controller.Controller;
 import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.model.Position;
+import pt.up.fe.blindfolded.model.game.elements.*;
+import pt.up.fe.blindfolded.model.game.elements.Object;
 import pt.up.fe.blindfolded.model.game.room.Room;
+import pt.up.fe.blindfolded.model.game.room.RoomLoader;
+import pt.up.fe.blindfolded.states.GamePlayState;
+
+import java.io.IOException;
 
 public class WinstonController extends GameController {
     public WinstonController(Room room) {
         super(room);
     }
 
-    public void moveWinstonLeft() {
-        moveWinston(getModel().getWinston().getPosition().getLeft());
+    public void moveWinstonLeft(Game game,GUI.ACTION action) throws IOException {
+        moveWinston(getModel().getWinston().getPosition().getLeft(),game,action);
     }
 
-    public void moveWinstonRight() {
-        moveWinston(getModel().getWinston().getPosition().getRight());
+    public void moveWinstonRight(Game game,GUI.ACTION action) throws IOException {
+        moveWinston(getModel().getWinston().getPosition().getRight(),game, action);
     }
 
-    public void moveWinstonUp() {
-        moveWinston(getModel().getWinston().getPosition().getUp());
+    public void moveWinstonUp(Game game,GUI.ACTION action) throws IOException {
+        moveWinston(getModel().getWinston().getPosition().getUp(),game,action);
     }
 
-    public void moveWinstonDown() {
-        moveWinston(getModel().getWinston().getPosition().getDown());
+    public void moveWinstonDown(Game game,GUI.ACTION action) throws IOException {
+        moveWinston(getModel().getWinston().getPosition().getDown(),game,action);
     }
 
-    private void moveWinston(Position position) {
+    private void moveWinston(Position position,Game game,GUI.ACTION action) throws IOException {
         if (getModel().isEmpty(position)) {
             getModel().getWinston().setPosition(position);
             if (getModel().isNPC(position)) {
                 getModel().getWinston().decreasevelocity();
                 startVelocityRestoreTimer();
             }
+            else if (getModel().getDoor(position) != null) { // Check for a Door
+                Door door = getModel().getDoor(position);   // Retrieve the Door object
+                // Dynamically load the room based on the Door's associated file
+                game.setState(new GamePlayState(new RoomLoader(door.getFileName()).createRoom(),game.getSpriteLoader()));
+                getModel().getWinston().reversePosition(action,getModel().getHeight(),getModel().getWidth());
+            }
+            }
         }
-    }
 
-    private int checkObjects(Position position) {
+
+
+
+    private Object checkObjects(Position position) {
+        boolean interactable = false;
         // Array of relative directions for all 8 surrounding positions
         int[][] directions = {
 
@@ -52,20 +67,26 @@ public class WinstonController extends GameController {
                     position.getY() + direction[1]
             );
 
-            // Check if the adjacent position is empty
-            if (getModel().isEmpty(adjacentPosition)) {
-                getModel().getWinston().setPosition(adjacentPosition);
-            }
-
-
             // Check if there is a Object at the adjacent position
             if (getModel().isObject(adjacentPosition)) {
-                getModel().getWinston().setPosition(adjacentPosition);
                 getModel().getWinston().setInteractable();
+                return getModel().getObject(adjacentPosition);
+
             }
         }
-        return 0;
+        getModel().getWinston().setNotInteractable();
+        return null;
     }
+    private void interactobject(Object object) {
+        if (object instanceof Key) {
+            getModel().getWinston().addInventory((Key) object);
+            ((Key) object).setUsed();
+        }
+        else if (object instanceof InfoObject) {
+            ((InfoObject) object).setReadable();
+        }
+        }
+
     private void startVelocityRestoreTimer() {
         new Thread(() -> {
             try {
@@ -78,11 +99,17 @@ public class WinstonController extends GameController {
     }
 
 
+
     @Override
-    public void step(Game game, GUI.ACTION action, long time) {
-        if (action == GUI.ACTION.UP) moveWinstonUp();
-        if (action == GUI.ACTION.RIGHT) moveWinstonRight();
-        if (action == GUI.ACTION.DOWN) moveWinstonDown();
-        if (action == GUI.ACTION.LEFT) moveWinstonLeft();
+    public void step(Game game, GUI.ACTION action, long time) throws IOException {
+        Object object = checkObjects(getModel().getWinston().getPosition());
+        if (action == GUI.ACTION.UP) moveWinstonUp(game,action);
+        if (action == GUI.ACTION.RIGHT) moveWinstonRight(game,action);
+        if (action == GUI.ACTION.DOWN) moveWinstonDown(game,action);
+        if (action == GUI.ACTION.LEFT) moveWinstonLeft(game,action);
+        if (action == GUI.ACTION.INTERACT) interactobject(object);
+
+
     }
+
 }

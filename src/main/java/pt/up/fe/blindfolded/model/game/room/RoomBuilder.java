@@ -15,6 +15,7 @@ public abstract class RoomBuilder {
         room.setKeys(createKeys());
         room.setLocks(createLocks());
         room.setInfoObjects(createInfoObjects());
+        room.setDoors(createDoors());
 
         return room;
     }
@@ -22,6 +23,8 @@ public abstract class RoomBuilder {
     protected abstract int getHeight();
 
     protected abstract int getWidth();
+
+    protected abstract List<Door> createDoors();
 
     protected abstract Winston createWinston();
 

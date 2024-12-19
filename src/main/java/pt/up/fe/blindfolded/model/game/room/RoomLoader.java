@@ -130,6 +130,7 @@ public class RoomLoader extends RoomBuilder {
         return npcs;
     }
 
+
     @Override
     protected List<Tile> createTiles() {
         List<Tile> tiles = new ArrayList<>();
@@ -174,6 +175,27 @@ public class RoomLoader extends RoomBuilder {
         }
 
         return walls;
+    }
+    @Override
+    protected List<Door> createDoors() {
+        List<Door> doors = new ArrayList<>();
+
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+
+            for (int x = 0; x < line.length(); x += 2) {
+                if (line.charAt(x) == 'D') {
+                    // Ensure x + 1 is within bounds
+                    if (x + 1 < line.length()) {
+                        doors.add(new Door(x / 2, y, line.charAt(x + 1)));
+                    } else {
+                        doors.add(new Door(x / 2, y, ' '));
+                    }
+                }
+            }
+        }
+
+        return doors;
     }
 
     @Override
