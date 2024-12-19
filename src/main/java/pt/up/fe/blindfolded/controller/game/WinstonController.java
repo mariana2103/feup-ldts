@@ -49,6 +49,7 @@ public class WinstonController extends GameController {
     }
 
     private void moveWinston(WinstonDirection direction) {
+        //moveWinston() is only responsible for updating state and direction, no Position is managed here
         System.out.println("Move command received: " + direction);
         winston.setDirection(direction);
         winston.setState(new WalkingState(direction));
@@ -65,11 +66,12 @@ public class WinstonController extends GameController {
     }
 
     private void updateWinstonPosition(int deltaX, int deltaY) {
+        //First get new position
         Position newPosition = new Position(
                 winston.getPosition().getX() + deltaX,
                 winston.getPosition().getY() + deltaY
         );
-
+        //Is winston able to go to that position ? - through isValid Position()
         if (isValidPosition(newPosition)) {
             winston.setPosition(newPosition);
         }

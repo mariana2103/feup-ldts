@@ -7,6 +7,7 @@ import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 import java.util.List;
 
 public class Room {
+    //private final Room room;
     private final int width;
     private final int height;
 
@@ -19,15 +20,20 @@ public class Room {
     private List<Wall> walls;
 
     public Room(int width, int height) {
+        //this.room = room;
         this.width = width;
         this.height = height;
     }
 
+    /*public getRoom(){
+        return room;
+    }*/
+
     public boolean isEmpty(Position position) {
         for (Tile tile : tiles)
             if (tile.getPosition().equals(position))
-                return false;
-        return true;
+                return true;
+        return false;
     }
     public boolean isObject(Position position) {
         for (Tile tile : tiles)
