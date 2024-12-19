@@ -9,18 +9,26 @@ import pt.up.fe.blindfolded.viewer.Viewer;
 import pt.up.fe.blindfolded.viewer.ViewerManager;
 
 
-import java.io.IOException;
 import java.util.List;
 
 public class GameViewer extends Viewer<Room> {
     private final TileViewer tileViewer;
     private final WallViewer wallViewer;
+    private final NPCViewer npcViewer;
+    private final WinstonViewer winstonViewer;
+    private final LockViewer lockViewer;
+    private final KeyViewer keyViewer;
+
 
     //constructor
     public GameViewer(Room room, ViewerManager viewerManager) {
         super(room);
         this.tileViewer = viewerManager.getTileViewer();
         this.wallViewer = viewerManager.getWallViewer();
+        this.npcViewer = viewerManager.getNpcViewer();
+        this.winstonViewer = viewerManager.getWinstonViewer();
+        this.lockViewer = viewerManager.getLockViewer();
+        this.keyViewer = viewerManager.getKeyViewer();
     }
 
     @Override
@@ -28,14 +36,11 @@ public class GameViewer extends Viewer<Room> {
         lanternaGUI.paintBackground("#eef5ed");
         drawElements(lanternaGUI, getModel().getTiles(), tileViewer);
         drawElements(lanternaGUI, getModel().getWalls(), wallViewer);
-        drawElements(lanternaGUI, getModel().getNPCs(), new NPCViewer());
-        drawElements(lanternaGUI, getModel().getKeys(), new KeyViewer());
-        drawElements(lanternaGUI, getModel().getLocks(), new LockViewer());
-        drawElements(lanternaGUI, getModel().getDoors(), new DoorViewer());
-        drawElements(lanternaGUI, getModel().getInfoObjects(), new InfoObjectViewer());
-        drawElement(lanternaGUI, getModel().getWinston(), new WinstonViewer());
-
-        lanternaGUI.drawText(new Position(0,getModel().getHeight()), getModel().getWinston().isInteractable() ? "Press 'E' to interact" : "                     ", "#FFD700","#eef5ed");
+        drawElements(lanternaGUI, getModel().getNPCs(), npcViewer);
+        drawElements(lanternaGUI, getModel().getKeys(), keyViewer);
+        drawElements(lanternaGUI, getModel().getLocks(), lockViewer);
+        drawElement(lanternaGUI, getModel().getWinston(), winstonViewer);
+        lanternaGUI.drawText(new Position(0, 0), getModel().getWinston().isInteractable() ? "Press 'E' to interact" : "", "#FFD700","#eef5ed");
     }
 
 

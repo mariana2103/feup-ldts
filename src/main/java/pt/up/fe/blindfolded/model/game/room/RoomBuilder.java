@@ -8,7 +8,6 @@ public abstract class RoomBuilder {
     public Room createRoom() {
         Room room = new Room(getWidth(), getHeight());
 
-        room.setWinston(createWinston());
         room.setNPCs(createNPCs());
         room.setTiles(createTiles());
         room.setWalls(createWalls());
@@ -25,8 +24,6 @@ public abstract class RoomBuilder {
     protected abstract int getWidth();
 
     protected abstract List<Door> createDoors();
-
-    protected abstract Winston createWinston();
 
     protected abstract List<Tile> createTiles();
 

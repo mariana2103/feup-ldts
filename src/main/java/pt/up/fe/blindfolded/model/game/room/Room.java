@@ -10,7 +10,7 @@ public class Room {
     private final int width;
     private final int height;
 
-    private Winston winston;
+    private static Winston winston = null;
 
     private List<NPC> nPCs;
     private List<Tile> tiles;
@@ -24,6 +24,10 @@ public class Room {
     public Room(int width, int height) {
         this.width = width;
         this.height = height;
+        if (winston == null){
+            winston = new  Winston(5,5);
+        }
+
     }
 
     public int getWidth() {
@@ -37,11 +41,6 @@ public class Room {
     public Winston getWinston() {
         return winston;
     }
-
-    public void setWinston(Winston winston) {
-        this.winston = winston;
-    }
-
     public void setNPCs(List<NPC> nPCs) {
         this.nPCs = nPCs;
     }
@@ -99,8 +98,8 @@ public class Room {
 
 
     public boolean isEmpty(Position position) {
-        for (Tile tile : tiles)
-            if (tile.getPosition().equals(position))
+        for (Wall wall: walls)
+            if (wall.getPosition().equals(position))
                 return false;
         return true;
     }

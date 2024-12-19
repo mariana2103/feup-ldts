@@ -71,6 +71,9 @@ public class Winston extends Element {
     public void addInventory(Key key) {
         inventory.add(key);
     }
+    public Character getCharacter() {
+        return 'W';
+    }
 }
 
 
