@@ -1,0 +1,17 @@
+I 4 8 1 "It's a key"
+I 9 0 2 "Fuck all that"
+D 2 2
+D 3 3
+D 4 4
+D 5 5
+D 6 6
+T 1 1
+T 7 7
+H 5 4
+H 7 8
+H 9 0
+K 8 9 1
+L 1 9
+L 1 10
+D 1 9
+D 1 10
