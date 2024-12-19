@@ -11,7 +11,6 @@ public class Room {
     private final int height;
 
     private Winston winston;
-
     private List<NPC> nPCs;
     private List<Tile> tiles;
     private List<Key> keys;
@@ -19,76 +18,10 @@ public class Room {
     private List<InfoObject> infoObjects;
     private List<Wall> walls;
 
-
     public Room(int width, int height) {
         this.width = width;
         this.height = height;
     }
-
-    public int getWidth() {
-        return width;
-    }
-
-    public int getHeight() {
-        return height;
-    }
-
-    public Winston getWinston() {
-        return winston;
-    }
-
-    public void setWinston(Winston winston) {
-        this.winston = winston;
-    }
-
-    public void setNPCs(List<NPC> nPCs) {
-        this.nPCs = nPCs;
-    }
-
-    public List<NPC> getNPCs() {
-        return nPCs;
-    }
-
-    public List<Tile> getTiles() {
-        return tiles;
-    }
-
-    public List<Wall> getWalls() {
-        return walls;
-    }
-
-    public void setTiles(List<Tile> tiles) {
-        this.tiles= tiles;
-    }
-
-    public void setWalls(List<Wall> walls) {
-        this.walls=walls;
-    }
-
-    public void setInfoObjects(List<InfoObject> infoObjects) {
-        this.infoObjects = infoObjects;
-    }
-
-    public List<InfoObject> getInfoObjects() {
-        return infoObjects;
-    }
-
-    public List<Key> getKeys() {
-        return keys;
-    }
-
-    public void setKeys(List<Key> keys) {
-        this.keys= keys;
-    }
-
-    public List<Lock> getLocks() {
-        return locks;
-    }
-
-    public void setLocks(List<Lock> locks) {
-        this.locks= locks;
-    }
-
 
     public boolean isEmpty(Position position) {
         for (Tile tile : tiles)
@@ -110,4 +43,65 @@ public class Room {
         return false;
     }
 
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    //WINSTON
+    public Winston getWinston() {return winston;}
+    public void setWinston(Winston winston) {
+        this.winston = winston;
+    }
+
+    //NPCS
+    public void setNPCs(List<NPC> nPCs) {
+        this.nPCs = nPCs;
+    }
+    public List<NPC> getNPCs() {
+        return nPCs;
+    }
+
+    //TILES
+    public List<Tile> getTiles() {
+        return tiles;
+    }
+    public void setTiles(List<Tile> tiles) {
+        this.tiles= tiles;
+    }
+
+    //WALLS
+    public List<Wall> getWalls() {
+        return walls;
+    }
+    public void setWalls(List<Wall> walls) {
+        this.walls=walls;
+    }
+
+    //INFOOBJECTS
+    public void setInfoObjects(List<InfoObject> infoObjects) {
+        this.infoObjects = infoObjects;
+    }
+    public List<InfoObject> getInfoObjects() {
+        return infoObjects;
+    }
+
+    //KEYS
+    public List<Key> getKeys() {
+        return keys;
+    }
+    public void setKeys(List<Key> keys) {
+        this.keys= keys;
+    }
+
+    //LOCKS
+    public List<Lock> getLocks() {
+        return locks;
+    }
+    public void setLocks(List<Lock> locks) {
+        this.locks= locks;
+    }
 }

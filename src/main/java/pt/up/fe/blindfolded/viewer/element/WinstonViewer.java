@@ -71,7 +71,7 @@ public class WinstonViewer implements ElementViewer<Winston> {
             return null;
         }
         return spriteSequence[(int)(frameCount % spriteSequence.length)];
-        //Uses the frameCount to cycle through the sprites in the sequence
+        //uses frameCount to cycle through the sprites in the sequence
         //The modulo operator (%) ensures it loops back to the start when reaching the end
         //For walking animations with 2 frames, it alternates between frames 0 and 1
         //For idle animations with 1 frame, it always returns that frame

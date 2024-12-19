@@ -4,36 +4,64 @@ import pt.up.fe.blindfolded.Game;
 import pt.up.fe.blindfolded.controller.Controller;
 import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.model.Position;
+import pt.up.fe.blindfolded.model.game.elements.winston.IdleState;
+import pt.up.fe.blindfolded.model.game.elements.winston.WalkingState;
+import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
+import pt.up.fe.blindfolded.model.game.elements.winston.WinstonDirection;
 import pt.up.fe.blindfolded.model.game.room.Room;
 
+import java.io.IOException;
+
 public class WinstonController extends GameController {
+    private final Winston winston;
+    private static final int MOVEMENT_SPEED = 1;
+    //Movement speed determines how far winston moves per step
+
     public WinstonController(Room room) {
         super(room);
+        this.winston = room.getWinston();
     }
 
-    public void moveWinstonLeft() {
-        moveWinston(getModel().getWinston().getPosition().getLeft());
+    //Regarding State and direction
+    private void moveWinston(WinstonDirection direction) {
+        winston.setDirection(direction);
+        winston.setState(new WalkingState(direction));
     }
 
-    public void moveWinstonRight() {
-        moveWinston(getModel().getWinston().getPosition().getRight());
+    public void stopWinston(WinstonDirection direction) {
+        winston.setState(new IdleState(direction));
     }
 
-    public void moveWinstonUp() {
-        moveWinston(getModel().getWinston().getPosition().getUp());
+    private void updateWinstonPosition(int deltaX, int deltaY) {
+        Winston winston = getModel().getWinston();
+        int newX = winston.getPosition().getX() + deltaX;
+        int newY = winston.getPosition().getY() + deltaY;
+        winston.setPosition(new Position(newX, newY));
     }
 
-    public void moveWinstonDown() {
-        moveWinston(getModel().getWinston().getPosition().getDown());
+    private void moveWinstonUp() {
+        updateWinstonPosition(0, -MOVEMENT_SPEED);
     }
 
-    private void moveWinston(Position position) {
-        if (getModel().isEmpty(position)) {
-            getModel().getWinston().setPosition(position);
-            if (getModel().isNPC(position)) {
-                getModel().getWinston().decreasevelocity();
-                startVelocityRestoreTimer();
-            }
+    private void moveWinstonDown() {
+        updateWinstonPosition(0, MOVEMENT_SPEED);
+    }
+
+    private void moveWinstonLeft() {
+        updateWinstonPosition(-MOVEMENT_SPEED, 0);
+    }
+
+    private void moveWinstonRight() {
+        updateWinstonPosition(MOVEMENT_SPEED, 0);
+    }
+    @Override
+    public void step(Game game, GUI.ACTION action, long time) throws IOException {
+        switch (action) {
+            case UP -> moveWinstonUp();
+            case DOWN -> moveWinstonDown();
+            case LEFT -> moveWinstonLeft();
+            case RIGHT -> moveWinstonRight();
+            default -> {} 
         }
     }
 
@@ -77,12 +105,17 @@ public class WinstonController extends GameController {
         }).start();
     }
 
-
-    @Override
-    public void step(Game game, GUI.ACTION action, long time) {
-        if (action == GUI.ACTION.UP) moveWinstonUp();
-        if (action == GUI.ACTION.RIGHT) moveWinstonRight();
-        if (action == GUI.ACTION.DOWN) moveWinstonDown();
-        if (action == GUI.ACTION.LEFT) moveWinstonLeft();
-    }
 }
+
+/*private void updateWinstonState(){
+        Position currentPosition = winston.getPosition();
+        WinstonDirection direction = winston.getCurrentDirection();
+
+        Position newPosition = switch (direction) {
+            case UP -> new Position(currentPosition.getX(), currentPosition.getY() - MOVEMENT_SPEED);
+            case DOWN -> new Position(currentPosition.getX(), currentPosition.getY() + MOVEMENT_SPEED);
+            case LEFT -> new Position(currentPosition.getX() - MOVEMENT_SPEED, currentPosition.getY());
+            case RIGHT -> new Position(currentPosition.getX() + MOVEMENT_SPEED, currentPosition.getY());
+            case IDLE -> null; //should i do something else here?? hurmm >:/
+        };
+    }*/

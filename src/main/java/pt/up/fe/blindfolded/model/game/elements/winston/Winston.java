@@ -5,11 +5,10 @@ import pt.up.fe.blindfolded.model.game.elements.Element;
 public class Winston extends Element {
     private  int velocity;
     private boolean interactable;
-    private WinstonState currentState;
-    private WinstonDirection currentDirection;
+    private WinstonState currentState; //State is IDLE or WALKING
+    private WinstonDirection currentDirection; //Direction is RIGHT, LEFT, UP OR DOWN
 
-
-    //creates/constructs an idle winston
+    //Constructs an idle winston
     public Winston(int x, int y) {
         super(x, y);
         velocity = 2;
@@ -17,10 +16,14 @@ public class Winston extends Element {
         currentState = new IdleState(currentDirection);
     }
 
-    //setters and getters for STATE AND DIRECTION
+    //setters and getters
     public void setState(WinstonState state) {
         this.currentState = state;
         this.currentDirection = state.getDirection();
+    }
+
+    public void setDirection(WinstonDirection direction) {
+        this.currentDirection = direction;
     }
 
     public WinstonState getState() {
