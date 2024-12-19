@@ -46,15 +46,15 @@ public class GameViewer extends Viewer<Room> {
         iterateAndDraw(lanternaGUI, getModel().getKeys(), new KeyViewer());
         iterateAndDraw(lanternaGUI, getModel().getLocks(), new LockViewer());
 
-        //Draw a single Winston (not list like elements on top)
-        Winston winston = getModel().getWinston();
-            if (winston != null) {
-                drawElement(lanternaGUI, winston, winstonViewer);
-            }
 
         //Drawing interaction text (kinda random)
         lanternaGUI.drawText(new Position(0, 0),
                 getModel().getWinston().isInteractable() ? "Press 'E' to interact" : "", "#FFD700","#eef5ed");
+
+        Winston winston = getModel().getWinston();
+        if (winston != null) {
+            drawElement(lanternaGUI, winston, winstonViewer);
+        }
 
         frameCount++;
     }

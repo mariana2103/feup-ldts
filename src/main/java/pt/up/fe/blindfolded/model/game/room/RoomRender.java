@@ -49,22 +49,6 @@ public class RoomRender extends RoomBuilder {
         return lines.size();
     }
 
-    protected Winston createWinston() {
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);
-            for (int x = 0; x < line.length(); x = x + 2) {
-                if (line.charAt(x) == 'W') {
-                    Winston winston = new Winston(x / 2, y);
-                    // Explicitly set initial state and direction if needed
-                    winston.setState(new IdleState(WinstonDirection.DOWN));
-                    winston.setDirection(WinstonDirection.DOWN);
-                    return winston;
-                }
-            }
-        }
-        return null;
-    }
-
 
     @Override
     protected List<InfoObject> createInfoObjects() {
@@ -193,6 +177,20 @@ public class RoomRender extends RoomBuilder {
 
         return walls;
     }
-
+    protected Winston createWinston() {
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+            for (int x = 0; x < line.length(); x = x + 2) {
+                if (line.charAt(x) == 'W') {
+                    Winston winston = new Winston(x , y);
+                    // Explicitly set initial state and direction if needed
+                    winston.setState(new IdleState(WinstonDirection.DOWN));
+                    winston.setDirection(WinstonDirection.DOWN);
+                    return winston;
+                }
+            }
+        }
+        return null;
+    }
 
 }

@@ -24,11 +24,11 @@ public class Winston extends Element {
 
     public void setDirection(WinstonDirection direction) {
         this.currentDirection = direction;
-        if (this.currentState instanceof IdleState) {
+        /*if (this.currentState instanceof IdleState) {
             this.currentState = new IdleState(direction);
         } else if (this.currentState instanceof WalkingState) {
             this.currentState = new WalkingState(direction);
-        }
+        }*/
     }
 
     public WinstonState getState() {
