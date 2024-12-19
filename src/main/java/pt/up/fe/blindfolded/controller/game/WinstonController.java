@@ -1,13 +1,9 @@
 package pt.up.fe.blindfolded.controller.game;
 
 import pt.up.fe.blindfolded.Game;
-import pt.up.fe.blindfolded.controller.Controller;
 import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.model.Position;
-import pt.up.fe.blindfolded.model.game.elements.winston.IdleState;
-import pt.up.fe.blindfolded.model.game.elements.winston.WalkingState;
-import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
-import pt.up.fe.blindfolded.model.game.elements.winston.WinstonDirection;
+import pt.up.fe.blindfolded.model.game.elements.winston.*;
 import pt.up.fe.blindfolded.model.game.room.Room;
 
 import java.io.IOException;
@@ -15,63 +11,85 @@ import java.io.IOException;
 public class WinstonController extends GameController {
     private final Winston winston;
     private static final int MOVEMENT_SPEED = 1;
-    //Movement speed determines how far winston moves per step
 
     public WinstonController(Room room) {
         super(room);
         this.winston = room.getWinston();
     }
 
-    //Regarding State and direction
-    private void moveWinston(WinstonDirection direction) {
-        winston.setDirection(direction);
-        winston.setState(new WalkingState(direction));
+    @Override
+    public void step(Game game, GUI.ACTION action, long time) throws IOException {
+        System.out.println("Action received: " + action); // Debug print
+
+        switch (action) {
+            case UP -> {
+                moveWinston(WinstonDirection.UP);
+                updateWinstonPosition(0, -MOVEMENT_SPEED);
+            }
+            case DOWN -> {
+                moveWinston(WinstonDirection.DOWN);
+                updateWinstonPosition(0, MOVEMENT_SPEED);
+            }
+            case LEFT -> {
+                moveWinston(WinstonDirection.LEFT);
+                updateWinstonPosition(-MOVEMENT_SPEED, 0);
+            }
+            case RIGHT -> {
+                moveWinston(WinstonDirection.RIGHT);
+                updateWinstonPosition(MOVEMENT_SPEED, 0);
+            }
+            case NONE -> {
+                if (winston.getState() instanceof WalkingState) {
+                    stopWinston();
+                }
+            }
+        }
+
+        checkObjects(winston.getPosition());
     }
 
-    public void stopWinston(WinstonDirection direction) {
-        winston.setState(new IdleState(direction));
+    private void moveWinston(WinstonDirection direction) {
+        System.out.println("Move command received: " + direction);
+        winston.setDirection(direction);
+        winston.setState(new WalkingState(direction));
+        System.out.println("After move - Direction: " + winston.getCurrentDirection()
+                + ", State: " + winston.getState().getClass().getSimpleName());
+    }
+
+    private void stopWinston() {
+        System.out.println("Stop command received");
+        WinstonDirection currentDir = winston.getCurrentDirection();
+        winston.setState(new IdleState(currentDir));
+        System.out.println("After stop - Direction: " + winston.getCurrentDirection()
+                + ", State: " + winston.getState().getClass().getSimpleName());
     }
 
     private void updateWinstonPosition(int deltaX, int deltaY) {
-        Winston winston = getModel().getWinston();
-        int newX = winston.getPosition().getX() + deltaX;
-        int newY = winston.getPosition().getY() + deltaY;
-        winston.setPosition(new Position(newX, newY));
-    }
+        Position newPosition = new Position(
+                winston.getPosition().getX() + deltaX,
+                winston.getPosition().getY() + deltaY
+        );
 
-    private void moveWinstonUp() {
-        updateWinstonPosition(0, -MOVEMENT_SPEED);
-    }
-
-    private void moveWinstonDown() {
-        updateWinstonPosition(0, MOVEMENT_SPEED);
-    }
-
-    private void moveWinstonLeft() {
-        updateWinstonPosition(-MOVEMENT_SPEED, 0);
-    }
-
-    private void moveWinstonRight() {
-        updateWinstonPosition(MOVEMENT_SPEED, 0);
-    }
-    @Override
-    public void step(Game game, GUI.ACTION action, long time) throws IOException {
-        switch (action) {
-            case UP -> moveWinstonUp();
-            case DOWN -> moveWinstonDown();
-            case LEFT -> moveWinstonLeft();
-            case RIGHT -> moveWinstonRight();
-            default -> {}
+        if (isValidPosition(newPosition)) {
+            winston.setPosition(newPosition);
         }
     }
 
-    private int checkObjects(Position position) {
-        // Array of relative directions for all 8 surrounding positions
-        int[][] directions = {
+    private boolean isValidPosition(Position position) {
+        // Check room boundaries
+        if (position.getX() < 0 || position.getY() < 0) return false;
+        if (position.getX() >= getModel().getWidth() ||
+                position.getY() >= getModel().getHeight()) return false;
 
+        // Check if position is empty or has interactable object
+        return getModel().isEmpty(position) || getModel().isObject(position);
+    }
+
+    private int checkObjects(Position position) {
+        int[][] directions = {
                 {-1, -1}, {0, -1}, {1, -1}, // Upper row
-                {1, 0}, {-1, 0},  // Sides
-                {1, 1}, {0, 1}, {-1, 1}   // Lower row
+                {1, 0}, {-1, 0},           // Sides
+                {1, 1}, {0, 1}, {-1, 1}    // Lower row
         };
 
         for (int[] direction : directions) {
@@ -80,31 +98,26 @@ public class WinstonController extends GameController {
                     position.getY() + direction[1]
             );
 
-            // Check if the adjacent position is empty
-            if (getModel().isEmpty(adjacentPosition)) {
-                getModel().getWinston().setPosition(adjacentPosition);
-            }
-
-
-            // Check if there is a Object at the adjacent position
             if (getModel().isObject(adjacentPosition)) {
-                getModel().getWinston().setPosition(adjacentPosition);
-                getModel().getWinston().setInteractable();
+                winston.setInteractable();
+                return 1;
             }
         }
+
+        winston.setNotInteractable();
         return 0;
     }
+
     private void startVelocityRestoreTimer() {
         new Thread(() -> {
             try {
-                Thread.sleep(60000); // Wait for 1 minute (60,000 milliseconds)
-                getModel().getWinston().increasevelocity(); // Restore velocity
+                Thread.sleep(60000); // Wait for 1 minute
+                winston.increasevelocity();
             } catch (InterruptedException e) {
-                e.printStackTrace(); // Handle interrupted exception
+                e.printStackTrace();
             }
         }).start();
     }
-
 }
 
 /*private void updateWinstonState(){
