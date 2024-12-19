@@ -9,13 +9,13 @@ public abstract class RoomBuilder {
     public Room createRoom() {
         Room room = new Room(getWidth(), getHeight());
 
-        room.setWinston(createWinston());
-        room.setNPCs(createNPCs());
+        //room.setNPCs(createNPCs());
         room.setTiles(createTiles());
         room.setWalls(createWalls());
-        room.setKeys(createKeys());
-        room.setLocks(createLocks());
-        room.setInfoObjects(createInfoObjects());
+        //room.setKeys(createKeys());
+        //room.setLocks(createLocks());
+        //room.setInfoObjects(createInfoObjects());
+        room.setWinston(createWinston());
 
         return room;
     }
@@ -30,11 +30,12 @@ public abstract class RoomBuilder {
 
     protected abstract List<Wall> createWalls();
 
-    protected abstract List<InfoObject> createInfoObjects();
+    /*protected abstract List<InfoObject> createInfoObjects();
 
     protected abstract List<Lock> createLocks();
 
     protected abstract List<Key> createKeys();
 
     protected abstract List<NPC> createNPCs();
+     */
 }

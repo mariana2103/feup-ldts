@@ -38,24 +38,71 @@ public class Room {
         // If no tile is found at the given position, return null
         return null;
     }
-
+    /*
     public boolean isEmpty(Position position) {
         //isEmpty manages collisions in a way, since it determines what elements winston can step on
-        for (Tile tile : tiles)
-            if (tile.getPosition().equals(position))
-                return true;
-        for (Wall wall : walls)
-            if (wall.getPosition().equals(position))
+        for (Tile tile : tiles){
+            if (tile.getPosition().equals(position)){
+                return true;}
+        }
+        for (Wall wall : walls){
+            if (wall.getPosition().equals(position)){
                 return false;
+            }
+        }
         return false;
+    }*/
+
+    public boolean isEmpty(Position position) {
+        // Check walls
+        if (walls != null) {
+            for (Wall wall : walls) {
+                if (wall.getPosition().equals(position)) {
+                    return false;
+                }
+            }
+        }
+
+        // Check NPCs
+        if (nPCs != null) {
+            for (NPC npc : nPCs) {
+                if (npc.getPosition().equals(position)) {
+                    return false;
+                }
+            }
+        }
+
+        // Check locks
+        if (locks != null) {
+            for (Lock lock : locks) {
+                if (lock.getPosition().equals(position)) {
+                    return false;
+                }
+            }
+        }
+
+        // A position is empty if it has a tile (walkable) and no other objects
+        if (tiles != null) {
+            for (Tile tile : tiles) {
+                if (tile.getPosition().equals(position)) {
+                    return true;  // Changed from false to true since tiles are walkable
+                }
+            }
+        }
+
+        return false;  // If no tile exists at this position, it's not walkable
     }
 
+    /*
     public boolean isObject(Position position) {
-        for (Tile tile : tiles)
-            if (tile.getPosition().equals(position))
+        for (Tile tile : tiles){
+            if (tile.getPosition().equals(position)){
                 return false;
+            }
+        }
         return true;
     }
+    */
 
     public boolean isNPC(Position position) {
         for (NPC npc : nPCs)

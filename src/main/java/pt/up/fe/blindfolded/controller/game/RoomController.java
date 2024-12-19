@@ -14,14 +14,14 @@ import java.util.Arrays;
 
 public class RoomController extends GameController {
     private final WinstonController winstonController;
-    private final NPCController npcObjectController;
+    //private final NPCController npcObjectController;
 
 
     public RoomController(Room room) {
         super(room);
 
         this.winstonController = new WinstonController(room);
-        this.npcObjectController = new NPCController(room);
+        //this.npcObjectController = new NPCController(room);
     }
 
     public void step(Game game, LanternaGUI.ACTION action, long time) throws IOException {
@@ -29,7 +29,7 @@ public class RoomController extends GameController {
             game.setState(new MenuState(new Menu("Menu", Arrays.asList("Restart", "Exit")),game.getSpriteLoader()));
         else {
             winstonController.step(game, action, time);
-            npcObjectController.step(game, action, time);
+            //npcObjectController.step(game, action, time);
         }
     }
 }

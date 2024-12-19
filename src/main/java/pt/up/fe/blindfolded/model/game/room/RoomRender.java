@@ -49,8 +49,71 @@ public class RoomRender extends RoomBuilder {
         return lines.size();
     }
 
+    @Override
+    protected List<Tile> createTiles() {
+        List<Tile> tiles = new ArrayList<>();
+
+        // Read file line by line
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);  // Get each line from the list of lines
+
+            // Loop through each character in the line
+            for (int x = 0; x < line.length(); x++) {
+                char tileChar = line.charAt(x);  // Get the character at position x
+
+                // Check if the character is not a space
+                if (tileChar != ' ') {
+                    if (Tile.allTileChars.contains(tileChar)){
+                        Tile tile = new Tile(x, y, tileChar);
+                        tiles.add(tile);
+                    };
+                }
+            }
+        }
+        return tiles;
+    }
 
     @Override
+    protected List<Wall> createWalls() {
+        List<Wall> walls = new ArrayList<>();
+
+        // Read file line by line
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);  // Get each line from the list of lines
+
+            // Loop through each character in the line
+            for (int x = 0; x < line.length(); x++) {
+                char lineChar = line.charAt(x);  // Get the character at position x
+
+                if (lineChar != ' ') {
+                    if (Wall.allWallChars.contains(lineChar)){
+                        Wall wall = new Wall(x, y, lineChar);
+                        walls.add(wall);
+                    }
+                }
+
+
+            }
+        }
+        return walls;
+    }
+
+    protected Winston createWinston() {
+        //WORKING - CREATES AN INITIAL WINSTON
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+            for (int x = 0; x < line.length(); x = x + 2) {//pq dois ?
+                if (line.charAt(x) == 'W') {
+                    Winston winston = new Winston(x , y);
+                    return winston;
+                }
+            }
+        }
+        return null;
+    }
+
+
+    /*@Override
     protected List<InfoObject> createInfoObjects() {
         List<InfoObject> infoObjects = new ArrayList<>();
 
@@ -72,6 +135,8 @@ public class RoomRender extends RoomBuilder {
         return infoObjects;
     }
 
+     */
+    /*
     @Override
     protected List<Lock> createLocks() {
         List<Lock> locks = new ArrayList<>();
@@ -94,6 +159,8 @@ public class RoomRender extends RoomBuilder {
         return locks;
     }
 
+     */
+    /*
     @Override
     protected List<Key> createKeys() {
         List<Key> keys = new ArrayList<>();
@@ -115,8 +182,9 @@ public class RoomRender extends RoomBuilder {
 
         return keys;
     }
+     */
 
-    @Override
+    /*@Override
     protected List<NPC> createNPCs() {
         List<NPC> npcs = new ArrayList<>();
 
@@ -133,30 +201,10 @@ public class RoomRender extends RoomBuilder {
         return npcs;
     }
 
-    @Override
-    protected List<Tile> createTiles() {
-        List<Tile> tiles = new ArrayList<>();
+     */
 
-        // Read file line by line
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);  // Get each line from the list of lines
 
-            // Loop through each character in the line
-            for (int x = 0; x < line.length(); x++) {
-                char tileChar = line.charAt(x);  // Get the character at position x
-
-                // Check if the character is not a space
-                if (tileChar != ' ') {
-                    // Add a new tile for each character that represents a tile
-                    tiles.add(new Tile(x, y, tileChar));
-                }
-            }
-        }
-        return tiles;
-    }
-
-    @Override
-    protected List<Wall> createWalls() {
+        /*
         List<Wall> walls = new ArrayList<>();
 
         // Read file line by line
@@ -176,19 +224,30 @@ public class RoomRender extends RoomBuilder {
         }
 
         return walls;
-    }
-    protected Winston createWinston() {
-        //WORKING - CREATES AN INITIAL WINSTON
+    }*/
+    /*
+    protected List<Wall> renderRoom() {
+        List<Wall> walls = new ArrayList<>();
+
+        // Read file line by line
         for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);
-            for (int x = 0; x < line.length(); x = x + 2) {//pq dois ?
-                if (line.charAt(x) == 'W') {
-                    Winston winston = new Winston(x , y);
-                    return winston;
+            String line = lines.get(y);  // Get each line from the list of lines
+
+            // Loop through each character in the line
+            for (int x = 0; x < line.length(); x++) {
+                char lineChar = line.charAt(x);  // Get the character at position x
+
+                if (lineChar != ' ') {
+                    if (lineChar == 'Q') {
+                        Wall wall = new Wall(x, y, lineChar);
+                        walls.add(wall);
+                    }
                 }
+
+
             }
         }
-        return null;
-    }
+        return walls;
+    }*/
 
 }

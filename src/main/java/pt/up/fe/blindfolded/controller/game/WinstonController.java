@@ -84,7 +84,7 @@ public class WinstonController extends GameController {
                 position.getY() >= getModel().getHeight()) return false;
 
         // Check if position is empty or has interactable object
-        return getModel().isEmpty(position) || getModel().isObject(position);
+        return getModel().isEmpty(position);//|| getModel().isObject(position);
     }
 
     private int checkObjects(Position position) {
@@ -100,10 +100,11 @@ public class WinstonController extends GameController {
                     position.getY() + direction[1]
             );
 
-            if (getModel().isObject(adjacentPosition)) {
+            /*if (getModel().isObject(adjacentPosition)) {
                 winston.setInteractable();
                 return 1;
             }
+            */
         }
 
         winston.setNotInteractable();
