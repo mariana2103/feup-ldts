@@ -13,18 +13,22 @@ public class Winston extends Element {
         super(x, y);
         velocity = 2;
         currentDirection = WinstonDirection.DOWN;
-        currentState = new IdleState(WinstonDirection.DOWN);
+        currentState = new IdleState(getCurrentDirection());
     }
 
 
     //setters and getters
     public void setState(WinstonState state) {
         this.currentState = state;
-        this.currentDirection = state.getDirection();
     }
 
     public void setDirection(WinstonDirection direction) {
         this.currentDirection = direction;
+        if (this.currentState instanceof IdleState) {
+            this.currentState = new IdleState(direction);
+        } else if (this.currentState instanceof WalkingState) {
+            this.currentState = new WalkingState(direction);
+        }
     }
 
     public WinstonState getState() {
