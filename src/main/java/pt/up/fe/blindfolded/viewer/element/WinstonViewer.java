@@ -92,17 +92,7 @@ public class WinstonViewer implements ElementViewer<Winston> {
     public void draw(Winston element, LanternaGUI gui, long frameCount) {
         Sprite sprite = getSprite(element, frameCount);
 
-        if (sprite == null) {
-            System.out.println("No sprite found for Winston's state: " + element.getState().getClass().getSimpleName());
-            try {
-                // Load and draw the fallback "rabeta" sprite
-                Sprite rabetaSprite = spriteLoader.getSprite("sprites/rabeta.png"); // Ensure the path is correct
-                rabetaSprite.draw(gui, element.getPosition().getX(), element.getPosition().getY());
-            } catch (IOException e) {
-                System.out.println("Error loading rabeta sprite: " + e.getMessage());
-            }
-        } else {
-            // If the sprite is found for Winston's state, draw it
+        if (sprite != null) {
             sprite.draw(gui, element.getPosition().getX(), element.getPosition().getY());
         }
         }

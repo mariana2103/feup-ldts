@@ -28,13 +28,28 @@ public class Room {
     /*public getRoom(){
         return room;
     }*/
+    public Tile getTileAt(Position position) {
+        // Iterate through all tiles to find the one at the given position
+        for (Tile tile : tiles) { // Assuming `tiles` is a List<Tile>
+            if (tile.getPosition().equals(position)) {
+                return tile;
+            }
+        }
+        // If no tile is found at the given position, return null
+        return null;
+    }
 
     public boolean isEmpty(Position position) {
+        //isEmpty manages collisions in a way, since it determines what elements winston can step on
         for (Tile tile : tiles)
             if (tile.getPosition().equals(position))
                 return true;
+        for (Wall wall : walls)
+            if (wall.getPosition().equals(position))
+                return false;
         return false;
     }
+
     public boolean isObject(Position position) {
         for (Tile tile : tiles)
             if (tile.getPosition().equals(position))

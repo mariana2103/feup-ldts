@@ -1,21 +1,22 @@
 package pt.up.fe.blindfolded.model.game.elements.winston;
 
 import pt.up.fe.blindfolded.model.game.elements.Element;
+import pt.up.fe.blindfolded.model.game.elements.Tile;
 
 public class Winston extends Element {
     private  int velocity;
     private boolean interactable;
     private WinstonState currentState; //State is IDLE or WALKING
-    private WinstonDirection currentDirection; //Direction is RIGHT, LEFT, UP OR DOWN
+    private WinstonDirection currentDirection;//Direction is RIGHT, LEFT, UP OR DOWN
+    private Tile underneathTile;
 
-    //Constructs an idle winston
+    //Constructs an initial idle winston
     public Winston(int x, int y) {
         super(x, y);
         velocity = 2;
         currentDirection = WinstonDirection.DOWN;
         currentState = new IdleState(getCurrentDirection());
     }
-
 
     //setters and getters
     public void setState(WinstonState state) {

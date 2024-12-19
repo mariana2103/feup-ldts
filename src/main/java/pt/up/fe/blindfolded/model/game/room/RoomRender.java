@@ -181,11 +181,9 @@ public class RoomRender extends RoomBuilder {
         //WORKING - CREATES AN INITIAL WINSTON
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
-            for (int x = 0; x < line.length(); x = x + 2) {
+            for (int x = 0; x < line.length(); x = x + 2) {//pq dois ?
                 if (line.charAt(x) == 'W') {
                     Winston winston = new Winston(x , y);
-                    winston.setState(new IdleState(WinstonDirection.DOWN));
-                    winston.setDirection(WinstonDirection.DOWN);
                     return winston;
                 }
             }

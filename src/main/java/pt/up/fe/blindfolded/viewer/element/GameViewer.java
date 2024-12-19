@@ -39,7 +39,6 @@ public class GameViewer extends Viewer<Room> {
 
     @Override
     public void drawElements(LanternaGUI lanternaGUI) throws IOException {
-        lanternaGUI.paintBackground("#eef5ed");
         iterateAndDraw(lanternaGUI, getModel().getTiles(), tileViewer);
         iterateAndDraw(lanternaGUI, getModel().getWalls(), wallViewer);
         iterateAndDraw(lanternaGUI, getModel().getNPCs(), new NPCViewer());
@@ -53,7 +52,13 @@ public class GameViewer extends Viewer<Room> {
 
         Winston winston = getModel().getWinston();
         if (winston != null) {
+            Position winstonPosition = winston.getPosition();
+            Tile tileUnderWinston = getModel().getTileAt(winstonPosition);
+            if (tileUnderWinston != null) {
+                drawElement(lanternaGUI, tileUnderWinston, tileViewer);
+            }
             drawElement(lanternaGUI, winston, winstonViewer);
+
         }
 
         frameCount++;

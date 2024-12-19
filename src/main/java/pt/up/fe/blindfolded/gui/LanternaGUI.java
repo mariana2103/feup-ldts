@@ -104,10 +104,6 @@ public class LanternaGUI implements GUI {
         return ACTION.NONE;
     }
 
-    @Override
-    public void drawWinston(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'H', "#FFD700", "#eef5ed");
-    }
 
     public void drawInfoObject(Position position) {
         drawCharacter(position.getX(), position.getY(), 'I', "#CC0000", "#eef5ed");
@@ -130,6 +126,7 @@ public class LanternaGUI implements GUI {
     }
 
     private void drawCharacter(int x, int y, char c, String color, String backgroundColor) {
+        //for elements with no viewer yet
         TextGraphics tg = screen.newTextGraphics();
         tg.setForegroundColor(TextColor.Factory.fromString(color));  // Set the text color
         tg.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));  // Set the background color
@@ -137,6 +134,7 @@ public class LanternaGUI implements GUI {
         // Draw the character at the specified position
         tg.putString(x, y, "" + c);  // Place the character at the position
     }
+
 
     public void paintBackground(String color) {
         TextGraphics tg = screen.newTextGraphics();
