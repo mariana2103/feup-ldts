@@ -22,7 +22,7 @@ public class WallViewer implements ElementViewer<Wall> {
         wallMap.put('T', spriteLoader.getSprite("sprites/interior/bottom_right_corner.png"));
         wallMap.put('U', spriteLoader.getSprite("sprites/interior/floor_left_corner.png"));
         wallMap.put('V', spriteLoader.getSprite("sprites/interior/floor_right_corner.png"));
-        wallMap.put('W', spriteLoader.getSprite("sprites/interior/floor_wall.png"));
+        wallMap.put('d', spriteLoader.getSprite("sprites/interior/floor_wall.png"));
         wallMap.put('X', spriteLoader.getSprite("sprites/interior/green_wall.png"));
         wallMap.put('A', spriteLoader.getSprite("sprites/interior/left_transition.png"));
         wallMap.put('B', spriteLoader.getSprite("sprites/interior/left_wall.png"));

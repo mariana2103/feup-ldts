@@ -13,10 +13,14 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
+
 public class WinstonViewer implements ElementViewer<Winston> {
     private final Map<Class<?>, Map<WinstonDirection, Sprite[]>> spriteMap;
+    private final SpriteLoader spriteLoader; //for rabeta testing
+
 
     public WinstonViewer(SpriteLoader spriteLoader) throws IOException {
+        this.spriteLoader = spriteLoader;
         spriteMap = new HashMap<>();
 
         //Map for IDLE SPRITES
@@ -71,17 +75,25 @@ public class WinstonViewer implements ElementViewer<Winston> {
             return null;
         }
         return spriteSequence[(int)(frameCount % spriteSequence.length)];
-        //uses frameCount to cycle through the sprites in the sequence
-        //The modulo operator (%) ensures it loops back to the start when reaching the end
-        //For walking animations with 2 frames, it alternates between frames 0 and 1
-        //For idle animations with 1 frame, it always returns that frame
+        //framecount alternates between 0 and 1 for animations (stays in 0 if only one sprite)
     }
 
     @Override
     public void draw(Winston element, LanternaGUI gui, long frameCount) {
         Sprite sprite = getSprite(element, frameCount);
-        if (sprite != null) {
+
+        if (sprite == null) {
+            System.out.println("No sprite found for Winston's state: " + element.getState().getClass().getSimpleName());
+            try {
+                // Load and draw the fallback "rabeta" sprite
+                Sprite rabetaSprite = spriteLoader.getSprite("sprites/rabeta.png"); // Ensure the path is correct
+                rabetaSprite.draw(gui, element.getPosition().getX(), element.getPosition().getY());
+            } catch (IOException e) {
+                System.out.println("Error loading rabeta sprite: " + e.getMessage());
+            }
+        } else {
+            // If the sprite is found for Winston's state, draw it
             sprite.draw(gui, element.getPosition().getX(), element.getPosition().getY());
         }
+        }
     }
-}

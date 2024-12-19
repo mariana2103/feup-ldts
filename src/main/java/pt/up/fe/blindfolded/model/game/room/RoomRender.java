@@ -1,5 +1,6 @@
 package pt.up.fe.blindfolded.model.game.room;
 
+import pt.up.fe.blindfolded.controller.game.WinstonController;
 import pt.up.fe.blindfolded.model.game.elements.*;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 
@@ -15,6 +16,7 @@ public class RoomRender extends RoomBuilder {
     private final List<String> lines;
     private int width, height;
 
+    //Regarding the iteration of the lvl's
     //RoomLoader() gets the room txt file to be read
     public RoomRender(String name) throws IOException {
         this.name = name;
@@ -43,6 +45,19 @@ public class RoomRender extends RoomBuilder {
     @Override
     protected int getHeight() {
         return lines.size();
+    }
+
+    @Override
+    protected Winston createWinston() {
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+            for (int x = 0; x < line.length(); x = x+2) {
+                if (line.charAt(x) == 'W') {
+                    return new Winston(x / 2, y);
+                }
+            }
+        }
+        return null;
     }
 
     @Override
@@ -173,16 +188,5 @@ public class RoomRender extends RoomBuilder {
         return walls;
     }
 
-    @Override
-    protected Winston createWinston() {
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);
-            for (int x = 0; x < line.length(); x = x+2) {
-                if (line.charAt(x) == 'H') {
-                    return new Winston(x / 2, y); // Assuming Winston class exists
-                }
-            }
-        }
-        return null;
-    }
+
 }

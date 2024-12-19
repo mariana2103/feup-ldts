@@ -12,5 +12,7 @@ public abstract class WinstonState {
     public WinstonDirection getDirection() {
         return direction;
     }
+
+
 }
 
