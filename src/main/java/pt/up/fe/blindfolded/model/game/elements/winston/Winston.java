@@ -12,8 +12,8 @@ public class Winston extends Element {
     public Winston(int x, int y) {
         super(x, y);
         velocity = 2;
-        currentDirection = WinstonDirection.IDLE;
-        currentState = new IdleState(WinstonDirection.UP);
+        currentDirection = WinstonDirection.DOWN;
+        currentState = new IdleState(WinstonDirection.DOWN);
     }
 
 

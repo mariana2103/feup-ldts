@@ -18,7 +18,6 @@ public class ViewerManager {
     }
 
     public TileViewer getTileViewer() {
-
         return tileViewer;
     }
 

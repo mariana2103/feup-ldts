@@ -2,7 +2,9 @@ package pt.up.fe.blindfolded.model.game.room;
 
 import pt.up.fe.blindfolded.controller.game.WinstonController;
 import pt.up.fe.blindfolded.model.game.elements.*;
+import pt.up.fe.blindfolded.model.game.elements.winston.IdleState;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
+import pt.up.fe.blindfolded.model.game.elements.winston.WinstonDirection;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -47,18 +49,22 @@ public class RoomRender extends RoomBuilder {
         return lines.size();
     }
 
-    @Override
     protected Winston createWinston() {
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
-            for (int x = 0; x < line.length(); x = x+2) {
+            for (int x = 0; x < line.length(); x = x + 2) {
                 if (line.charAt(x) == 'W') {
-                    return new Winston(x / 2, y);
+                    Winston winston = new Winston(x / 2, y);
+                    // Explicitly set initial state and direction if needed
+                    winston.setState(new IdleState(WinstonDirection.DOWN));
+                    winston.setDirection(WinstonDirection.DOWN);
+                    return winston;
                 }
             }
         }
         return null;
     }
+
 
     @Override
     protected List<InfoObject> createInfoObjects() {
