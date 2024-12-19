@@ -5,7 +5,7 @@ import pt.up.fe.blindfolded.model.game.elements.Key;
 
 public class KeyViewer implements ElementViewer<Key> {
     @Override
-    public void draw(Key key, LanternaGUI gui) {
+    public void draw(Key key, LanternaGUI gui, long FrameCount) {
         gui.drawKey(key.getPosition());
     }
 }

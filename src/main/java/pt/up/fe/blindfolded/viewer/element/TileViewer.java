@@ -26,6 +26,7 @@ public class TileViewer implements ElementViewer<Tile> {
         tileMap.put('L', spriteLoader.getSprite("sprites/garden/path_middle.png"));
         tileMap.put('O', spriteLoader.getSprite("sprites/garden/fence_end_left.png"));
         tileMap.put('P', spriteLoader.getSprite("sprites/garden/fence_end_right.png"));
+        tileMap.put('c', spriteLoader.getSprite("sprites/garden/hole.png"));
 
         //test
         tileMap.put('@', spriteLoader.getSprite("sprites/rabeta.png"));
@@ -33,7 +34,7 @@ public class TileViewer implements ElementViewer<Tile> {
     }
 
     @Override
-    public void draw(Tile element, LanternaGUI gui) {
+    public void draw(Tile element, LanternaGUI gui, long FrameCount) {
         Sprite sprite = tileMap.get(element.getCharacter());
         if (sprite != null) {
             sprite.draw(gui, element.getPosition().getX(), element.getPosition().getY());

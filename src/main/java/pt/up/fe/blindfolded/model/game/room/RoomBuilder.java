@@ -1,6 +1,7 @@
 package pt.up.fe.blindfolded.model.game.room;
 
 import pt.up.fe.blindfolded.model.game.elements.*;
+import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 
 import java.util.List;
 

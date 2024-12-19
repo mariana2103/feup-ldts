@@ -5,7 +5,7 @@ import pt.up.fe.blindfolded.model.game.elements.Lock;
 
 public class LockViewer implements ElementViewer<Lock>  {
     @Override
-    public void draw(Lock lock, LanternaGUI gui) {
+    public void draw(Lock lock, LanternaGUI gui, long frameCount) {
         gui.drawLock(lock.getPosition());
     }
 }

@@ -1,6 +1,10 @@
 package pt.up.fe.blindfolded.model.game.room;
 
+import pt.up.fe.blindfolded.controller.game.WinstonController;
 import pt.up.fe.blindfolded.model.game.elements.*;
+import pt.up.fe.blindfolded.model.game.elements.winston.IdleState;
+import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
+import pt.up.fe.blindfolded.model.game.elements.winston.WinstonDirection;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -9,15 +13,16 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RoomLoader extends RoomBuilder {
+public class RoomRender extends RoomBuilder {
     private final String name;
     private final List<String> lines;
     private int width, height;
 
+    //Regarding the iteration of the lvl's
     //RoomLoader() gets the room txt file to be read
-    public RoomLoader(String name) throws IOException {
+    public RoomRender(String name) throws IOException {
         this.name = name;
-        URL resource = RoomLoader.class.getResource("/rooms/" + this.name + ".lvl");
+        URL resource = RoomRender.class.getResource("/rooms/" + this.name + ".lvl");
         assert resource != null;
         BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
         lines = readLines(br);
@@ -43,6 +48,7 @@ public class RoomLoader extends RoomBuilder {
     protected int getHeight() {
         return lines.size();
     }
+
 
     @Override
     protected List<InfoObject> createInfoObjects() {
@@ -110,8 +116,6 @@ public class RoomLoader extends RoomBuilder {
         return keys;
     }
 
-
-
     @Override
     protected List<NPC> createNPCs() {
         List<NPC> npcs = new ArrayList<>();
@@ -126,7 +130,6 @@ public class RoomLoader extends RoomBuilder {
                 }
             }
         }
-
         return npcs;
     }
 
@@ -149,7 +152,6 @@ public class RoomLoader extends RoomBuilder {
                 }
             }
         }
-
         return tiles;
     }
 
@@ -175,17 +177,18 @@ public class RoomLoader extends RoomBuilder {
 
         return walls;
     }
-
-    @Override
     protected Winston createWinston() {
+        //WORKING - CREATES AN INITIAL WINSTON
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
-            for (int x = 0; x < line.length(); x = x+2) {
-                if (line.charAt(x) == 'H') {
-                    return new Winston(x / 2, y); // Assuming Winston class exists
+            for (int x = 0; x < line.length(); x = x + 2) {//pq dois ?
+                if (line.charAt(x) == 'W') {
+                    Winston winston = new Winston(x , y);
+                    return winston;
                 }
             }
         }
         return null;
     }
+
 }

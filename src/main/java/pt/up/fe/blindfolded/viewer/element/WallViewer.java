@@ -3,6 +3,7 @@ package pt.up.fe.blindfolded.viewer.element;
 import pt.up.fe.blindfolded.gui.LanternaGUI;
 import pt.up.fe.blindfolded.model.game.elements.Tile;
 import pt.up.fe.blindfolded.model.game.elements.Wall;
+import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 import pt.up.fe.blindfolded.viewer.Sprite;
 import pt.up.fe.blindfolded.viewer.SpriteLoader;
 
@@ -21,7 +22,7 @@ public class WallViewer implements ElementViewer<Wall> {
         wallMap.put('T', spriteLoader.getSprite("sprites/interior/bottom_right_corner.png"));
         wallMap.put('U', spriteLoader.getSprite("sprites/interior/floor_left_corner.png"));
         wallMap.put('V', spriteLoader.getSprite("sprites/interior/floor_right_corner.png"));
-        wallMap.put('W', spriteLoader.getSprite("sprites/interior/floor_wall.png"));
+        wallMap.put('d', spriteLoader.getSprite("sprites/interior/floor_wall.png"));
         wallMap.put('X', spriteLoader.getSprite("sprites/interior/green_wall.png"));
         wallMap.put('A', spriteLoader.getSprite("sprites/interior/left_transition.png"));
         wallMap.put('B', spriteLoader.getSprite("sprites/interior/left_wall.png"));
@@ -38,7 +39,7 @@ public class WallViewer implements ElementViewer<Wall> {
     }
 
     @Override
-    public void draw(Wall element, LanternaGUI gui) {
+    public void draw(Wall element, LanternaGUI gui, long FrameCount) {
         Sprite sprite = wallMap.get(element.getCharacter());
         if (sprite != null) {
             sprite.draw(gui, element.getPosition().getX(), element.getPosition().getY());

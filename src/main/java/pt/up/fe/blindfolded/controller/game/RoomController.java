@@ -5,6 +5,8 @@ import pt.up.fe.blindfolded.gui.LanternaGUI;
 import pt.up.fe.blindfolded.model.menu.Menu;
 import pt.up.fe.blindfolded.model.game.room.Room;
 import pt.up.fe.blindfolded.states.MenuState;
+import pt.up.fe.blindfolded.viewer.SpriteLoader;
+import pt.up.fe.blindfolded.viewer.element.WinstonViewer;
 
 
 import java.io.IOException;
