@@ -5,8 +5,6 @@ import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
 import pt.up.fe.blindfolded.model.game.elements.dog.DogDirection;
 import pt.up.fe.blindfolded.model.game.elements.dog.IdleState;
 import pt.up.fe.blindfolded.model.game.elements.dog.WalkingState;
-import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
-import pt.up.fe.blindfolded.model.game.elements.winston.WinstonDirection;
 import pt.up.fe.blindfolded.viewer.Sprite;
 import pt.up.fe.blindfolded.viewer.SpriteLoader;
 

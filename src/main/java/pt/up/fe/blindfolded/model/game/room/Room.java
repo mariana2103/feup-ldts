@@ -2,6 +2,7 @@ package pt.up.fe.blindfolded.model.game.room;
 
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.*;
+import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 
 import java.util.List;
@@ -12,6 +13,7 @@ public class Room {
     private final int height;
 
     private Winston winston;
+    private Dog dog;
     private List<NPC> nPCs;
     private List<Tile> tiles;
     private List<Key> keys;
@@ -25,19 +27,6 @@ public class Room {
         this.height = height;
     }
 
-    /*public getRoom(){
-        return room;
-    }*/
-    public Tile getTileAt(Position position) {
-        // Iterate through all tiles to find the one at the given position
-        for (Tile tile : tiles) { // Assuming `tiles` is a List<Tile>
-            if (tile.getPosition().equals(position)) {
-                return tile;
-            }
-        }
-        // If no tile is found at the given position, return null
-        return null;
-    }
     /*
     public boolean isEmpty(Position position) {
         //isEmpty manages collisions in a way, since it determines what elements winston can step on
@@ -121,8 +110,15 @@ public class Room {
 
     //WINSTON
     public Winston getWinston() {return winston;}
+
     public void setWinston(Winston winston) {
         this.winston = winston;
+    }
+
+    //DOG
+    public Dog getDog() {return dog;}
+    public void setDog(Dog dog) {
+        this.dog = dog;
     }
 
     //NPCS

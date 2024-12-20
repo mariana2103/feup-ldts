@@ -2,6 +2,7 @@ package pt.up.fe.blindfolded.model.game.room;
 
 import pt.up.fe.blindfolded.controller.game.WinstonController;
 import pt.up.fe.blindfolded.model.game.elements.*;
+import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
 import pt.up.fe.blindfolded.model.game.elements.winston.IdleState;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 import pt.up.fe.blindfolded.model.game.elements.winston.WinstonDirection;
@@ -104,8 +105,20 @@ public class RoomRender extends RoomBuilder {
             String line = lines.get(y);
             for (int x = 0; x < line.length(); x = x + 2) {//pq dois ?
                 if (line.charAt(x) == 'W') {
-                    Winston winston = new Winston(x , y);
-                    return winston;
+                    return new Winston(x , y);
+                }
+            }
+        }
+        return null;
+    }
+
+    protected Dog createDog() {
+        //WORKING - CREATES AN INITIAL WINSTON
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+            for (int x = 0; x < line.length(); x = x + 2) {//pq dois ?
+                if (line.charAt(x) == '1') {
+                    return new Dog(x , y);
                 }
             }
         }

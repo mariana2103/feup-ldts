@@ -5,6 +5,7 @@ import pt.up.fe.blindfolded.gui.LanternaGUI;
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.Element;
 import pt.up.fe.blindfolded.model.game.elements.Tile;
+import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 import pt.up.fe.blindfolded.model.game.room.Room;
 import pt.up.fe.blindfolded.viewer.Viewer;
@@ -18,6 +19,7 @@ public class GameViewer extends Viewer<Room> {
     private final TileViewer tileViewer;
     private final WallViewer wallViewer;
     private final WinstonViewer winstonViewer;
+    private final DogViewer dogViewer;
     private long frameCount = 0;
 
     //constructor
@@ -26,6 +28,7 @@ public class GameViewer extends Viewer<Room> {
         this.tileViewer = viewerManager.getTileViewer();
         this.wallViewer = viewerManager.getWallViewer();
         this.winstonViewer = viewerManager.getWinstonViewer();
+        this.dogViewer = viewerManager.getDogViewer();
     }
 
     private <T extends Element> void iterateAndDraw(LanternaGUI lanternaGUI, List<T> elements, ElementViewer<T> viewer) {
@@ -41,7 +44,6 @@ public class GameViewer extends Viewer<Room> {
     public void drawElements(LanternaGUI lanternaGUI) throws IOException {
         iterateAndDraw(lanternaGUI, getModel().getTiles(), tileViewer);
         iterateAndDraw(lanternaGUI, getModel().getWalls(), wallViewer);
-        iterateAndDraw(lanternaGUI, getModel().getNPCs(), new NPCViewer());
         iterateAndDraw(lanternaGUI, getModel().getKeys(), new KeyViewer());
         iterateAndDraw(lanternaGUI, getModel().getLocks(), new LockViewer());
 
@@ -50,17 +52,15 @@ public class GameViewer extends Viewer<Room> {
         lanternaGUI.drawText(new Position(0, 0),
                 getModel().getWinston().isInteractable() ? "Press 'E' to interact" : "", "#FFD700","#eef5ed");
 
-        Winston winston = getModel().getWinston();
-        if (winston != null) {
-            Position winstonPosition = winston.getPosition();
-            Tile tileUnderWinston = getModel().getTileAt(winstonPosition);
-            if (tileUnderWinston != null) {
-                drawElement(lanternaGUI, tileUnderWinston, tileViewer);
-            }
-            drawElement(lanternaGUI, winston, winstonViewer);
-
+        Dog dog = getModel().getDog();
+        if (dog != null) {
+            drawElement(lanternaGUI,dog,dogViewer);
         }
 
+        Winston winston = getModel().getWinston();
+        if (winston != null) {
+            drawElement(lanternaGUI, winston, winstonViewer);
+        }
         frameCount++;
     }
 
