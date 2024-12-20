@@ -44,6 +44,7 @@ public class GameViewer extends Viewer<Room> {
     public void drawElements(LanternaGUI lanternaGUI) throws IOException {
         iterateAndDraw(lanternaGUI, getModel().getTiles(), tileViewer);
         iterateAndDraw(lanternaGUI, getModel().getWalls(), wallViewer);
+        iterateAndDraw(lanternaGUI, getModel().getDog(), dogViewer);
         iterateAndDraw(lanternaGUI, getModel().getKeys(), new KeyViewer());
         iterateAndDraw(lanternaGUI, getModel().getLocks(), new LockViewer());
 
@@ -51,11 +52,6 @@ public class GameViewer extends Viewer<Room> {
         //Drawing interaction text (kinda random)
         lanternaGUI.drawText(new Position(0, 0),
                 getModel().getWinston().isInteractable() ? "Press 'E' to interact" : "", "#FFD700","#eef5ed");
-
-        Dog dog = getModel().getDog();
-        if (dog != null) {
-            drawElement(lanternaGUI,dog,dogViewer);
-        }
 
         Winston winston = getModel().getWinston();
         if (winston != null) {

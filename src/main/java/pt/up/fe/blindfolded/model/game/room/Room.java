@@ -13,7 +13,7 @@ public class Room {
     private final int height;
 
     private Winston winston;
-    private Dog dog;
+    private List <Dog> dog;
     private List<NPC> nPCs;
     private List<Tile> tiles;
     private List<Key> keys;
@@ -116,8 +116,10 @@ public class Room {
     }
 
     //DOG
-    public Dog getDog() {return dog;}
-    public void setDog(Dog dog) {
+    public List<Dog> getDog() {
+        return dog;}
+
+    public void setDog(List<Dog> dog) {
         this.dog = dog;
     }
 

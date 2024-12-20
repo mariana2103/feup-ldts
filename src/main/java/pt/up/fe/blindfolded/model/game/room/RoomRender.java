@@ -18,6 +18,7 @@ public class RoomRender extends RoomBuilder {
     private final String name;
     private final List<String> lines;
     private int width, height;
+    List<Tile> tiles = new ArrayList<>();
 
     //Regarding the iteration of the lvl's
     //RoomLoader() gets the room txt file to be read
@@ -52,7 +53,6 @@ public class RoomRender extends RoomBuilder {
 
     @Override
     protected List<Tile> createTiles() {
-        List<Tile> tiles = new ArrayList<>();
 
         // Read file line by line
         for (int y = 0; y < lines.size(); y++) {
@@ -99,12 +99,43 @@ public class RoomRender extends RoomBuilder {
         return walls;
     }
 
+    @Override
+    protected List<Dog> createDog() {
+        List<Dog> dogs = new ArrayList<>();
+
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+
+            for (int x = 0; x < line.length(); x ++) {
+                if (line.charAt(x) == '1') {
+                    // Ensure x + 1 is within bounds
+                    if (x + 1 < line.length()) {
+                        dogs.add(new Dog(x , y));
+                        //Temporary fix
+                        Tile tile = new Tile(x, y, 'I');
+                        tiles.add(tile);
+                    } else {
+                        dogs.add(new Dog(x, y));
+                        //Temporary fix
+                        Tile tile = new Tile(x, y, 'I');
+                        tiles.add(tile);
+                    }
+                }
+            }
+        }
+
+        return dogs;
+    }
+
     protected Winston createWinston() {
         //WORKING - CREATES AN INITIAL WINSTON
         for (int y = 0; y < lines.size(); y++) {
             String line = lines.get(y);
-            for (int x = 0; x < line.length(); x = x + 2) {//pq dois ?
+            for (int x = 0; x < line.length(); x ++) {//pq dois ?
                 if (line.charAt(x) == 'W') {
+                    //temporary fix
+                    Tile tile = new Tile(x, y, 'I');
+                    tiles.add(tile);
                     return new Winston(x , y);
                 }
             }
@@ -112,18 +143,9 @@ public class RoomRender extends RoomBuilder {
         return null;
     }
 
-    protected Dog createDog() {
-        //WORKING - CREATES AN INITIAL WINSTON
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);
-            for (int x = 0; x < line.length(); x = x + 2) {//pq dois ?
-                if (line.charAt(x) == '1') {
-                    return new Dog(x , y);
-                }
-            }
-        }
-        return null;
-    }
+
+
+
 
 
     /*@Override

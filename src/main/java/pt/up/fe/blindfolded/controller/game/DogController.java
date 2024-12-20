@@ -4,36 +4,88 @@ import pt.up.fe.blindfolded.Game;
 import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.NPC;
+import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
+import pt.up.fe.blindfolded.model.game.elements.dog.DogDirection;
+import pt.up.fe.blindfolded.model.game.elements.dog.IdleState;
+import pt.up.fe.blindfolded.model.game.elements.dog.WalkingState;
 import pt.up.fe.blindfolded.model.game.room.Room;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.Random;
 
-public class DogController extends GameController { //should make it extend NPController...
+public class DogController extends GameController {//this should extend NPCController .. but for now i dont care
     private long lastMovement;
-    private Random random;
+    private final List<Dog> dog;
 
     public DogController(Room room) {
         super(room);
-        this.lastMovement = 0;
-        this.random = new Random();
+        this.dog = room.getDog();
+
     }
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
         if (time - lastMovement > 250) {
-            for (NPC npcObject : getModel().getNPCs())
-                moveNPC(npcObject, npcObject.getPosition().getRandomNeighbour());
+            for (Dog dog : getModel().getDog()) {
+                Position nextPosition = calculateNextPosition(dog);
+                moveDog(dog, nextPosition);
+            }
             this.lastMovement = time;
         }
+
     }
 
-    private void moveNPC(NPC npcObject, Position position) {
-        if (getModel().isEmpty(position)) {
-            npcObject.setPosition(position);
-            if (getModel().getWinston().getPosition().equals(position))
-                getModel().getWinston().decreasevelocity();
-
+    private Position calculateNextPosition(Dog dog) {
+        Position currentPos = dog.getPosition();
+        if (dog.isMovingRight()) {
+            if (currentPos.getX() < dog.getRightBound()) {
+                return new Position(currentPos.getX() + 1, currentPos.getY());
+            } else {
+                dog.setMovingRight(false);
+                return new Position(currentPos.getX() - 1, currentPos.getY());
+            }
+        } else {
+            if (currentPos.getX() > dog.getLeftBound()) {
+                return new Position(currentPos.getX() - 1, currentPos.getY());
+            } else {
+                dog.setMovingRight(true);
+                return new Position(currentPos.getX() + 1, currentPos.getY());
+            }
         }
     }
+
+    private void moveDog(Dog dog, Position nextPosition) {
+        if (getModel().isEmpty(nextPosition)) {
+            // Determine direction first
+            DogDirection newDirection;
+            if (nextPosition.getX() > dog.getPosition().getX()) {
+                newDirection = DogDirection.RIGHT;
+            } else {
+                newDirection = DogDirection.LEFT;
+            }
+
+            // Set new state with the determined direction
+            dog.setState(new WalkingState(newDirection));
+            dog.setPosition(nextPosition);
+
+            if (getModel().getWinston().getPosition().equals(nextPosition)) {
+                getModel().getWinston().decreasevelocity();
+            }
+        } else {
+            // For idle state, maintain current direction
+            dog.setState(new IdleState(dog.getState().getDirection()));
+        }
+    }
+
+
+    private void updateDogDirection(Dog dog, Position nextPosition) {
+        if (nextPosition.getX() > dog.getPosition().getX()) {
+            dog.setDirection(DogDirection.RIGHT);
+        } else if (nextPosition.getX() < dog.getPosition().getX()) {
+            dog.setDirection(DogDirection.LEFT);
+        }
+    }
+
 }
+

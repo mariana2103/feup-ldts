@@ -17,32 +17,32 @@ public class DogViewer implements ElementViewer<Dog> {
     //IDLESTATE -> LEFT->SPRITE
     //WALKINGSTATE -> LEFT->SPRITE,RIGHT->SPRITE
 
-        public DogViewer(SpriteLoader spriteLoader) throws IOException {
-            spriteMap = new HashMap<>();
+    public DogViewer(SpriteLoader spriteLoader) throws IOException {
+        spriteMap = new HashMap<>();
 
-            //Map for IDLE SPRITES - only looks left once Idle, so only one direction
-            Map<DogDirection, Sprite[]> idleSprites = new HashMap<>();
-            idleSprites.put(DogDirection.LEFT, new Sprite[] {
-                    spriteLoader.getSprite("sprites/dog/dog1_idle_1.png"),
-                    spriteLoader.getSprite("sprites/dog/dog1_idle_2.png"),
-                    spriteLoader.getSprite("sprites/dog/dog1_idle_3.png")
-            });
-            spriteMap.put(IdleState.class, idleSprites);
+        //Map for IDLE SPRITES - only looks left once Idle, so only one direction
+        Map<DogDirection, Sprite[]> idleSprites = new HashMap<>();
+        idleSprites.put(DogDirection.LEFT, new Sprite[] {
+                spriteLoader.getSprite("sprites/dog/dog1_idle_1.png"),
+                spriteLoader.getSprite("sprites/dog/dog1_idle_2.png"),
+                spriteLoader.getSprite("sprites/dog/dog1_idle_3.png")
+        });
+        spriteMap.put(IdleState.class, idleSprites);
 
-            //Map for WALKING SPRITES - only goes LEFT and RIGHT
-            Map<DogDirection, Sprite[]> walkingSprites = new HashMap<>();
-            walkingSprites.put(DogDirection.LEFT, new Sprite[] {
-                    spriteLoader.getSprite("sprites/dog/dog1_move_1.png"),
-                    spriteLoader.getSprite("sprites/dog/dog1_move_2.png"),
-                    spriteLoader.getSprite("sprites/dog/dog1_move_3.png")
-            });
-            walkingSprites.put(DogDirection.RIGHT, new Sprite[] {
-                    spriteLoader.getSprite("sprites/dog/dog1_move_1_R.png"),
-                    spriteLoader.getSprite("sprites/dog/dog1_move_2_R.png"),
-                    spriteLoader.getSprite("sprites/dog/dog1_move_3_R.png")
-            });
-            spriteMap.put(WalkingState.class, walkingSprites);
-        }
+        //Map for WALKING SPRITES - only goes LEFT and RIGHT
+        Map<DogDirection, Sprite[]> walkingSprites = new HashMap<>();
+        walkingSprites.put(DogDirection.LEFT, new Sprite[] {
+                spriteLoader.getSprite("sprites/dog/dog1_move_1.png"),
+                spriteLoader.getSprite("sprites/dog/dog1_move_2.png"),
+                spriteLoader.getSprite("sprites/dog/dog1_move_3.png")
+        });
+        walkingSprites.put(DogDirection.RIGHT, new Sprite[] {
+                spriteLoader.getSprite("sprites/dog/dog1_move_1_R.png"),
+                spriteLoader.getSprite("sprites/dog/dog1_move_2_R.png"),
+                spriteLoader.getSprite("sprites/dog/dog1_move_3_R.png")
+        });
+        spriteMap.put(WalkingState.class, walkingSprites);
+    }
 
     private Sprite getSprite(Dog dog, long frameCount){
         Class<?> stateClass = dog.getState().getClass(); //getting state (walking or idle)
@@ -66,7 +66,6 @@ public class DogViewer implements ElementViewer<Dog> {
     @Override
     public void draw(Dog element, LanternaGUI gui, long frameCount) {
         Sprite sprite = getSprite(element, frameCount);
-
         if (sprite != null) {
             sprite.draw(gui, element.getPosition().getX(), element.getPosition().getY());
         }

@@ -32,7 +32,7 @@ public abstract class RoomBuilder {
 
     protected abstract List<Wall> createWalls();
 
-    protected abstract Dog createDog();
+    protected abstract List<Dog> createDog();
 
     /*protected abstract List<InfoObject> createInfoObjects();
 

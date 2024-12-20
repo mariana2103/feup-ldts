@@ -14,6 +14,7 @@ import java.util.Arrays;
 
 public class RoomController extends GameController {
     private final WinstonController winstonController;
+    private final DogController dogController;
     //private final NPCController npcObjectController;
 
 
@@ -21,6 +22,7 @@ public class RoomController extends GameController {
         super(room);
 
         this.winstonController = new WinstonController(room);
+        this.dogController = new DogController(room);
         //this.npcObjectController = new NPCController(room);
     }
 
@@ -29,6 +31,7 @@ public class RoomController extends GameController {
             game.setState(new MenuState(new Menu("Menu", Arrays.asList("Restart", "Exit")),game.getSpriteLoader()));
         else {
             winstonController.step(game, action, time);
+            dogController.step(game, action, time);
             //npcObjectController.step(game, action, time);
         }
     }
