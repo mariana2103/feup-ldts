@@ -28,14 +28,17 @@ public class Dog extends NPC {
     public void setState(DogState state) {
         currentDogState = state;
     }
+
     public DogDirection getDirection() {
         return currentDogDirection;
     }
     public void setDirection(DogDirection direction) {
         currentDogDirection = direction;
     }
+
     public int getLeftBound() { return leftBound; }
     public int getRightBound() { return rightBound; }
+
     public boolean isMovingRight() { return movingRight; }
     public void setMovingRight(boolean movingRight) { this.movingRight = movingRight; }
 }

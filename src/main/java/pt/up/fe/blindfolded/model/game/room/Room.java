@@ -3,6 +3,7 @@ package pt.up.fe.blindfolded.model.game.room;
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.*;
 import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
+import pt.up.fe.blindfolded.model.game.elements.ghost.Ghost;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 
 import java.util.List;
@@ -14,6 +15,7 @@ public class Room {
 
     private Winston winston;
     private List <Dog> dogs;
+    private List <Ghost> ghosts;
     private List<NPC> nPCs;
     private List<Tile> tiles;
     private List<Key> keys;
@@ -27,21 +29,7 @@ public class Room {
         this.height = height;
     }
 
-    /*
-    public boolean isEmpty(Position position) {
-        //isEmpty manages collisions in a way, since it determines what elements winston can step on
-        for (Tile tile : tiles){
-            if (tile.getPosition().equals(position)){
-                return true;}
-        }
-        for (Wall wall : walls){
-            if (wall.getPosition().equals(position)){
-                return false;
-            }
-        }
-        return false;
-    }*/
-
+    //Checks collisions
     public boolean isEmpty(Position position) {
         // Check walls
         if (walls != null) {
@@ -99,14 +87,14 @@ public class Room {
         }
         return true;
     }
-    */
+
 
     public boolean isNPC(Position position) {
         for (NPC npc : nPCs)
             if (npc.getPosition().equals(position))
                 return true;
         return false;
-    }
+    }*/
 
     public int getWidth() {
         return width;
@@ -129,6 +117,14 @@ public class Room {
 
     public void setDog(List<Dog> dog) {
         this.dogs = dog;
+    }
+
+    //GHOST
+    public List<Ghost> getGhost() {
+        return ghosts;}
+
+    public void setGhost(List<Ghost> ghost) {
+        this.ghosts = ghost;
     }
 
     //NPCS

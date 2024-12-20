@@ -4,6 +4,7 @@ import pt.up.fe.blindfolded.controller.game.DogController;
 import pt.up.fe.blindfolded.controller.game.WinstonController;
 import pt.up.fe.blindfolded.model.game.elements.*;
 import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
+import pt.up.fe.blindfolded.model.game.elements.ghost.Ghost;
 import pt.up.fe.blindfolded.model.game.elements.winston.IdleState;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 import pt.up.fe.blindfolded.model.game.elements.winston.WinstonDirection;
@@ -129,6 +130,38 @@ public class RoomRender extends RoomBuilder {
         }
 
         return dogs;
+    }
+
+    @Override
+    protected List<Ghost> createGhost() {
+        List<Ghost> ghosts = new ArrayList<>();
+
+        for (int y = 0; y < lines.size(); y++) {
+            String line = lines.get(y);
+
+            for (int x = 0; x < line.length(); x ++) {
+                if (line.charAt(x) == '2') {
+                    // Ensure x + 1 is within bounds
+                    if (x + 1 < line.length()) {
+                        Ghost ghost = new Ghost(x,y);
+                        ghosts.add(ghost);
+                        //set path here - controller
+                        //Temporary fix
+                        Tile tile = new Tile(x, y, 'I');
+                        tiles.add(tile);
+                    } else {
+                        Ghost ghost = new Ghost(x,y);
+                        ghosts.add(ghost);
+                        //Temporary fix
+                        Tile tile = new Tile(x, y, 'I');
+                        tiles.add(tile);
+                    }
+                }
+            }
+        }
+
+        return ghosts;
+
     }
 
     protected Winston createWinston() {

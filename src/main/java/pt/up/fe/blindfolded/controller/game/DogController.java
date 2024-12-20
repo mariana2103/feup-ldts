@@ -14,11 +14,11 @@ import java.util.List;
 
 public class DogController extends GameController {//this should extend NPCController .. but for now i dont care
     private long lastMovement;
-    private final List<Dog> dog;
+    private final List<Dog> dogs;
 
     public DogController(Room room) {
         super(room);
-        this.dog = room.getDog();
+        this.dogs = room.getDog();
 
     }
 

@@ -20,6 +20,7 @@ public class GameViewer extends Viewer<Room> {
     private final WallViewer wallViewer;
     private final WinstonViewer winstonViewer;
     private final DogViewer dogViewer;
+    private final GhostViewer ghostViewer;
     private long frameCount = 0;
 
     //constructor
@@ -29,6 +30,7 @@ public class GameViewer extends Viewer<Room> {
         this.wallViewer = viewerManager.getWallViewer();
         this.winstonViewer = viewerManager.getWinstonViewer();
         this.dogViewer = viewerManager.getDogViewer();
+        this.ghostViewer = viewerManager.getGhostViewer();
     }
 
     private <T extends Element> void iterateAndDraw(LanternaGUI lanternaGUI, List<T> elements, ElementViewer<T> viewer) {
@@ -45,6 +47,7 @@ public class GameViewer extends Viewer<Room> {
         iterateAndDraw(lanternaGUI, getModel().getTiles(), tileViewer);
         iterateAndDraw(lanternaGUI, getModel().getWalls(), wallViewer);
         iterateAndDraw(lanternaGUI, getModel().getDog(), dogViewer);
+        iterateAndDraw(lanternaGUI, getModel().getGhost(), ghostViewer);
         iterateAndDraw(lanternaGUI, getModel().getKeys(), new KeyViewer());
         iterateAndDraw(lanternaGUI, getModel().getLocks(), new LockViewer());
 

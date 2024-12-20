@@ -2,6 +2,7 @@ package pt.up.fe.blindfolded.model.game.room;
 
 import pt.up.fe.blindfolded.model.game.elements.*;
 import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
+import pt.up.fe.blindfolded.model.game.elements.ghost.Ghost;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 
 import java.util.List;
@@ -18,6 +19,7 @@ public abstract class RoomBuilder {
         //room.setInfoObjects(createInfoObjects());
         room.setWinston(createWinston());
         room.setDog(createDog());
+        room.setGhost(createGhost());
 
         return room;
     }
@@ -33,6 +35,8 @@ public abstract class RoomBuilder {
     protected abstract List<Wall> createWalls();
 
     protected abstract List<Dog> createDog();
+
+    protected abstract List<Ghost> createGhost();
 
     /*protected abstract List<InfoObject> createInfoObjects();
 
