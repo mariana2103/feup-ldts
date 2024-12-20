@@ -3,7 +3,6 @@ package pt.up.fe.blindfolded.controller.game;
 import pt.up.fe.blindfolded.Game;
 import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.model.Position;
-import pt.up.fe.blindfolded.model.game.elements.NPC;
 import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
 import pt.up.fe.blindfolded.model.game.elements.dog.DogDirection;
 import pt.up.fe.blindfolded.model.game.elements.dog.IdleState;
@@ -12,7 +11,6 @@ import pt.up.fe.blindfolded.model.game.room.Room;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Random;
 
 public class DogController extends GameController {//this should extend NPCController .. but for now i dont care
     private long lastMovement;
@@ -65,7 +63,7 @@ public class DogController extends GameController {//this should extend NPCContr
                 newDirection = DogDirection.LEFT;
             }
 
-            // Set new state with the determined direction
+            dog.setDirection(newDirection);  // This is crucial for sprite selection
             dog.setState(new WalkingState(newDirection));
             dog.setPosition(nextPosition);
 
@@ -74,6 +72,7 @@ public class DogController extends GameController {//this should extend NPCContr
             }
         } else {
             // For idle state, maintain current direction
+            DogDirection currentDirection = dog.getDirection();
             dog.setState(new IdleState(dog.getState().getDirection()));
         }
     }
@@ -85,6 +84,10 @@ public class DogController extends GameController {//this should extend NPCContr
         } else if (nextPosition.getX() < dog.getPosition().getX()) {
             dog.setDirection(DogDirection.LEFT);
         }
+    }
+
+    static public void setupDogPatrol(Dog dog, int leftBound, int rightBound) {
+        dog.setPatrolBounds(leftBound, rightBound);
     }
 
 }

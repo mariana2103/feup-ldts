@@ -1,5 +1,6 @@
 package pt.up.fe.blindfolded.model.game.room;
 
+import pt.up.fe.blindfolded.controller.game.DogController;
 import pt.up.fe.blindfolded.controller.game.WinstonController;
 import pt.up.fe.blindfolded.model.game.elements.*;
 import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
@@ -110,12 +111,15 @@ public class RoomRender extends RoomBuilder {
                 if (line.charAt(x) == '1') {
                     // Ensure x + 1 is within bounds
                     if (x + 1 < line.length()) {
-                        dogs.add(new Dog(x , y));
+                        Dog dog = new Dog(x,y);
+                        dogs.add(dog);
+                        DogController.setupDogPatrol(dog,5,15);
                         //Temporary fix
                         Tile tile = new Tile(x, y, 'I');
                         tiles.add(tile);
                     } else {
-                        dogs.add(new Dog(x, y));
+                        Dog dog = new Dog(x,y);
+                        dogs.add(dog);
                         //Temporary fix
                         Tile tile = new Tile(x, y, 'I');
                         tiles.add(tile);
