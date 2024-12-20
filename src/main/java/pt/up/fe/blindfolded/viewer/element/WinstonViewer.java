@@ -64,20 +64,11 @@ public class WinstonViewer implements ElementViewer<Winston> {
         Class<?> stateClass = element.getState().getClass(); //getting state (walking or idle)
         WinstonDirection direction = element.getCurrentDirection();//getting direction of that state
 
-        /*System.out.println("---Debug Info---");
-        System.out.println("State: " + stateClass.getName());
-        System.out.println("Direction: " + direction);
-        System.out.println("Sprite Map Keys: " + spriteMap.keySet());
-        */
-
         //Finding the right sprites map through the state
         Map<WinstonDirection, Sprite[]> stateSprites = spriteMap.get(stateClass);
         if (stateSprites == null) {
             return null;
         }
-        /*
-        System.out.println("Available directions for state: " + stateSprites.keySet());
-        */
 
         //and through the direction
         Sprite[] spriteSequence = stateSprites.get(direction);

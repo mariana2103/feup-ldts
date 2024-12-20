@@ -1,6 +1,4 @@
-package pt.up.fe.blindfolded.model.game.elements.Dog;
-
-import pt.up.fe.blindfolded.model.game.elements.winston.WinstonDirection;
+package pt.up.fe.blindfolded.model.game.elements.dog;
 
 public abstract class DogState {
     private DogDirection direction;

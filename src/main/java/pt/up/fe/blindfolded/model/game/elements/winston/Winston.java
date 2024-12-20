@@ -8,7 +8,6 @@ public class Winston extends Element {
     private boolean interactable;
     private WinstonState currentState; //State is IDLE or WALKING
     private WinstonDirection currentDirection;//Direction is RIGHT, LEFT, UP OR DOWN
-    private Tile underneathTile;
 
     //Constructs an initial idle winston
     public Winston(int x, int y) {
@@ -25,11 +24,6 @@ public class Winston extends Element {
 
     public void setDirection(WinstonDirection direction) {
         this.currentDirection = direction;
-        /*if (this.currentState instanceof IdleState) {
-            this.currentState = new IdleState(direction);
-        } else if (this.currentState instanceof WalkingState) {
-            this.currentState = new WalkingState(direction);
-        }*/
     }
 
     public WinstonState getState() {
