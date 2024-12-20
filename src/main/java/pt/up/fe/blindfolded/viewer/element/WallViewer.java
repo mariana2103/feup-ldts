@@ -38,6 +38,21 @@ public class WallViewer implements ElementViewer<Wall> {
         wallMap.put('N', spriteLoader.getSprite("sprites/garden/garden_fence_left.png"));
         wallMap.put('a', spriteLoader.getSprite("sprites/garden/tree_bottom.png"));
         wallMap.put('b', spriteLoader.getSprite("sprites/garden/tree_top.png"));
+        wallMap.put('e', spriteLoader.getSprite("sprites/garden/wall_outside_floor.png"));
+        //mansion door - a parte inferior terá que ser objecto interagivel
+        wallMap.put('i', spriteLoader.getSprite("sprites/garden/door_1"));
+        wallMap.put('j', spriteLoader.getSprite("sprites/garden/door_2"));
+        wallMap.put('k', spriteLoader.getSprite("sprites/garden/door_3"));
+        wallMap.put('l', spriteLoader.getSprite("sprites/garden/door_4"));
+        wallMap.put('m', spriteLoader.getSprite("sprites/garden/door_5"));
+        wallMap.put('n', spriteLoader.getSprite("sprites/garden/door_6")); //should be object
+        wallMap.put('o', spriteLoader.getSprite("sprites/garden/door_7"));
+        wallMap.put('p', spriteLoader.getSprite("sprites/garden/door_8"));
+        wallMap.put('q', spriteLoader.getSprite("sprites/garden/door_9")); //should be object
+        wallMap.put('r', spriteLoader.getSprite("sprites/garden/door_10"));
+        wallMap.put('s', spriteLoader.getSprite("sprites/garden/door_11"));
+        wallMap.put('t', spriteLoader.getSprite("sprites/garden/door_12"));
+
     }
 
     @Override

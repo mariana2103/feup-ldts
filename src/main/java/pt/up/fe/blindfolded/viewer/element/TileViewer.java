@@ -27,6 +27,9 @@ public class TileViewer implements ElementViewer<Tile> {
         tileMap.put('O', spriteLoader.getSprite("sprites/garden/fence_end_left.png"));
         tileMap.put('P', spriteLoader.getSprite("sprites/garden/fence_end_right.png"));
         tileMap.put('c', spriteLoader.getSprite("sprites/garden/hole.png"));
+        tileMap.put('f', spriteLoader.getSprite("sprites/garden/garden_stairs_left.png"));
+        tileMap.put('g', spriteLoader.getSprite("sprites/garden/garden_stairs_middle.png"));
+        tileMap.put('h', spriteLoader.getSprite("sprites/garden/garden_stairs_right.png"));
 
         //test
         tileMap.put('@', spriteLoader.getSprite("sprites/rabeta.png"));
