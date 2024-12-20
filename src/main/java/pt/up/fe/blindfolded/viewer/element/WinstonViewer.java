@@ -16,11 +16,11 @@ import java.util.Map;
 
 public class WinstonViewer implements ElementViewer<Winston> {
     private final Map<Class<?>, Map<WinstonDirection, Sprite[]>> spriteMap;
-    private final SpriteLoader spriteLoader; //for rabeta testing
+    //IDLESTATE -> LEFT->SPRITE,UP->SPRITE (...)
+    //WALKINGSTATE -> LEFT->SPRITE,UP->SPRITE (...)
 
 
     public WinstonViewer(SpriteLoader spriteLoader) throws IOException {
-        this.spriteLoader = spriteLoader;
         spriteMap = new HashMap<>();
 
         //Map for IDLE SPRITES
