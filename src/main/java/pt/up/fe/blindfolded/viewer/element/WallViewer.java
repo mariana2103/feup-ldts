@@ -18,6 +18,7 @@ public class WallViewer implements ElementViewer<Wall> {
     public WallViewer(SpriteLoader spriteLoader) throws IOException {
         wallMap = new HashMap<>();
         //interior
+        wallMap.put('Q', spriteLoader.getSprite("sprites/interior/black_outline.png"));
         wallMap.put('R', spriteLoader.getSprite("sprites/interior/bottom_left_corner.png"));
         wallMap.put('S', spriteLoader.getSprite("sprites/interior/bottom_middle.png"));
         wallMap.put('T', spriteLoader.getSprite("sprites/interior/bottom_right_corner.png"));

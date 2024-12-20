@@ -15,7 +15,7 @@ public class TileViewer implements ElementViewer<Tile> {
     public TileViewer(SpriteLoader spriteLoader) throws IOException {
         tileMap = new HashMap<>();
         //interior
-        tileMap.put('Q', spriteLoader.getSprite("sprites/interior/black_outline.png"));
+        tileMap.put('q', spriteLoader.getSprite("sprites/interior/black_outline.png"));
         tileMap.put('Y', spriteLoader.getSprite("sprites/interior/ground1.png"));
         tileMap.put('Z', spriteLoader.getSprite("sprites/interior/ground2.png"));
         //garden

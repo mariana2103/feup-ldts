@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Tile extends Element {
     private final char character;
-    public static List<Character> allTileChars = Arrays.asList('Q','Y','Z','H','I','J','K','L','O','P','c','@');
+    public static List<Character> allTileChars = Arrays.asList('q','Y','Z','H','I','J','K','L','O','P','c','@');
 
     public Tile(int x, int y, char character) {
         super(x, y);

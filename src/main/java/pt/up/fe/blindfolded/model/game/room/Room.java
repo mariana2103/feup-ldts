@@ -13,7 +13,7 @@ public class Room {
     private final int height;
 
     private Winston winston;
-    private List <Dog> dog;
+    private List <Dog> dogs;
     private List<NPC> nPCs;
     private List<Tile> tiles;
     private List<Key> keys;
@@ -47,6 +47,14 @@ public class Room {
         if (walls != null) {
             for (Wall wall : walls) {
                 if (wall.getPosition().equals(position)) {
+                    return false;
+                }
+            }
+        }
+
+        if (dogs != null) {
+            for (Dog dog : dogs) {
+                if (dog.getPosition().equals(position)) {
                     return false;
                 }
             }
@@ -117,10 +125,10 @@ public class Room {
 
     //DOG
     public List<Dog> getDog() {
-        return dog;}
+        return dogs;}
 
     public void setDog(List<Dog> dog) {
-        this.dog = dog;
+        this.dogs = dog;
     }
 
     //NPCS
