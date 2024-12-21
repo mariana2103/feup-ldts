@@ -11,14 +11,12 @@ public class Dog extends NPC {
 
     public Dog(int x, int y) {
         super(x, y);
-        currentDogDirection = DogDirection.LEFT;
-        currentDogState = new IdleState(currentDogDirection); // prob will be changed to walking
+        currentDogState = new WalkingState(currentDogDirection); // prob will be changed to walking
     }
 
     public void setPatrolBounds(int leftBound, int rightBound) {
         this.leftBound = leftBound;
         this.rightBound = rightBound;
-        this.movingRight = true;
     }
 
     //getters and setters

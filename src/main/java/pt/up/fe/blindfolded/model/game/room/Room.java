@@ -49,8 +49,8 @@ public class Room {
         }
 
         if (dogs != null) {
-            for (Dog dog : dogs) {
-                if (dog.getPosition().equals(position)) {
+            for (Dog doggo : dogs) {
+                if (doggo.getPosition().equals(position)) {
                     return false;
                 }
             }
@@ -62,6 +62,10 @@ public class Room {
                     return false;  // Changed from false to true since tiles are walkable
                 }
             }
+        }
+
+        if (winston.getPosition().equals(position)) { //dogs and other npcs cant clash with him
+            return false;
         }
 
 

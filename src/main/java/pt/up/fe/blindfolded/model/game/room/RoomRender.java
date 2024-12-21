@@ -230,8 +230,11 @@ public class RoomRender extends RoomBuilder {
                         int y = Integer.parseInt(parts[2]); // Parse y
 
                         // This case shouldn't be reached
-                        if (type == 'C') { // Dog NPC
-                            dogs.add(new Dog(x, y));
+                        if (type == 'C') {// Dog NPC
+                            Dog doggo = new Dog(x, y);
+                            doggo.setPatrolBounds(7,9); //dog guarding the door
+                            dogs.add(doggo);
+
                         }
                     } catch (NumberFormatException e) {
                         System.err.println("Error parsing integers for NPC: " + e.getMessage());

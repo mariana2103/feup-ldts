@@ -65,7 +65,12 @@ public class DogController extends GameController {//this should extend NPCContr
 
             dog.setDirection(newDirection);  // This is crucial for sprite selection
             dog.setState(new WalkingState(newDirection));
-            dog.setPosition(nextPosition);
+            if (isValidPosition(nextPosition)) {
+                dog.setPosition(nextPosition);
+            } else {
+                dog.getPosition().setX(dog.getPosition().getX());
+                dog.setState(new IdleState(dog.getState().getDirection()));
+            }
 
             if (getModel().getWinston().getPosition().equals(nextPosition)) {
                 getModel().getWinston().decreasevelocity();
@@ -75,6 +80,16 @@ public class DogController extends GameController {//this should extend NPCContr
             DogDirection currentDirection = dog.getDirection();
             dog.setState(new IdleState(dog.getState().getDirection()));
         }
+    }
+
+    private boolean isValidPosition(Position position) {
+        // Check room boundaries
+        if (position.getX() < 0 || position.getY() < 0) return false;
+        if (position.getX() >= getModel().getWidth() ||
+                position.getY() >= getModel().getHeight()) return false;
+
+        // Check if position is empty or has interactable object
+        return getModel().isEmpty(position);//|| getModel().isObject(position);
     }
 
 
