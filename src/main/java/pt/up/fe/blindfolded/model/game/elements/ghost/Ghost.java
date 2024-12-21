@@ -63,4 +63,8 @@ public class Ghost extends NPC {
         this.fullyVanished = fullyVanished;
     }
 
+    static public void setupGhostPath(Ghost ghost, int leftBound, int rightBound, int upperBound, int lowerBound) {
+        ghost.setPathBounds(leftBound, rightBound, upperBound, lowerBound);
+    }
+
 }

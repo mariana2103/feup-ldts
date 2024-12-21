@@ -291,8 +291,10 @@ public class RoomRender extends RoomBuilder {
                         int y = Integer.parseInt(parts[2]); // Parse y
 
                         // This case shouldn't be reached
-                        if (type == 'G') { // Ghost NPC
-                            ghosts.add(new Ghost(x, y));
+                        if (type == 'G') {// Ghost NPC
+                            Ghost ghostie = new Ghost(x, y);
+                            ghostie.setPathBounds(6,10,8,12);
+                            ghosts.add(ghostie);
                         }
                     } catch (NumberFormatException e) {
                         System.err.println("Error parsing integers for NPC: " + e.getMessage());

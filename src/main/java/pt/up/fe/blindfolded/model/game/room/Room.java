@@ -59,7 +59,7 @@ public class Room {
         if (ghosts != null) {
             for (Ghost ghost : ghosts) {
                 if (ghost.getPosition().equals(position)) {
-                    return false;  // Changed from false to true since tiles are walkable
+                    return false;  
                 }
             }
         }
