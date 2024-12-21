@@ -3,6 +3,7 @@ package pt.up.fe.blindfolded.model.game.room;
 import pt.up.fe.blindfolded.model.game.elements.*;
 import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
 import pt.up.fe.blindfolded.model.game.elements.ghost.Ghost;
+import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 
 import java.io.*;
 import java.net.URL;
@@ -11,6 +12,7 @@ import java.util.*;
 public class RoomRender extends RoomBuilder {
     private final List<String> map_lines;
     private final List<String> entities_lines;
+    private Winston winston;
     private int width, height;
     List<Tile> tiles = new ArrayList<>();
     /*
@@ -243,6 +245,35 @@ public class RoomRender extends RoomBuilder {
             }
         }
         return dogs;
+    }
+
+    @Override
+    protected Winston createWinston() {
+        for (String line : entities_lines) {
+            // Check if the line starts with 'D' (Dog) or 'G' (Ghost)
+            if (line.startsWith("W")) {
+                String[] parts = line.split(" ", 3); // Split into parts: type, x, y
+
+                if (parts.length == 3) { // Ensure we have exactly type, x, and y
+                    char type = parts[0].charAt(0); // Extract type
+                    try {
+                        int x = Integer.parseInt(parts[1]); // Parse x
+                        int y = Integer.parseInt(parts[2]); // Parse y
+
+                        // This case shouldn't be reached
+                        if (type == 'W') {// Dog NPC
+                            winston = new Winston(x, y);
+                        }
+                    } catch (NumberFormatException e) {
+                        System.err.println("Error parsing integers for NPC: " + e.getMessage());
+                    }
+                }
+            }
+        }
+        if (winston == null) {
+            winston = new Winston(5, 5);
+        }
+        return winston;
     }
     @Override
     protected List<Ghost> createGhosts() {

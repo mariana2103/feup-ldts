@@ -16,7 +16,7 @@ public class Room {
 
     private List <Dog> dogs;
     private List <Ghost> ghosts;
-    private static Winston winston = null;
+    private static Winston winston;
 
     private List<NPC> nPCs;
     private List<Tile> tiles;

@@ -79,5 +79,5 @@ public class DogController extends GameController {
                 position.getY() < getModel().getHeight() &&
                 getModel().isEmpty(position);
     }
-    
+
 }
