@@ -66,7 +66,6 @@ public class DogController extends GameController {
             DogDirection direction = dog.isMovingRight() ? DogDirection.RIGHT : DogDirection.LEFT;
             dog.setState(new WalkingState(direction));
 
-            // Check for Winston collision
             if (getModel().getWinston().getPosition().equals(nextPos)) {
                 getModel().getWinston().decreasevelocity();
             }
@@ -80,8 +79,5 @@ public class DogController extends GameController {
                 position.getY() < getModel().getHeight() &&
                 getModel().isEmpty(position);
     }
-
-    static public void setupDogPatrol(Dog dog, int leftBound, int rightBound) {
-        dog.setPatrolBounds(leftBound, rightBound);
-    }
+    
 }
