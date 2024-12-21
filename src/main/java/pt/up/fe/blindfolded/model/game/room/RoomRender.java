@@ -4,9 +4,7 @@ import pt.up.fe.blindfolded.model.game.elements.*;
 import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
 import pt.up.fe.blindfolded.model.game.elements.ghost.Ghost;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.net.URL;
 import java.util.*;
 
@@ -15,26 +13,78 @@ public class RoomRender extends RoomBuilder {
     private final List<String> entities_lines;
     private int width, height;
     List<Tile> tiles = new ArrayList<>();
-
+    /*
     //Regarding the iteration of the lvl's
     //RoomLoader() gets the room txt file to be read
     public RoomRender(String name) throws IOException {
+        //MAP
         URL resource = RoomRender.class.getResource("/rooms/" + name + ".lvl");
         assert resource != null;
         BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
         map_lines = readLines(br);
+        //LAYER
         resource = RoomRender.class.getResource("/rooms/" + name + "_entities.txt");
         assert resource != null;
         BufferedReader br2 = new BufferedReader(new FileReader(resource.getFile()));
         entities_lines = readLines(br2);
     }
 
-    //readLines() reads all the lines in the level
+    //readLines() reads all the lines in the file
     private List<String> readLines(BufferedReader br) throws IOException {
         List<String> lines = new ArrayList<>();
         for (String line; (line = br.readLine()) != null; )
             lines.add(line);
         return lines;
+    }*/
+    public RoomRender(String name) throws IOException {
+        System.out.println("Attempting to load room: " + name);
+
+        // Read map file
+        try (InputStream mapStream = RoomRender.class.getResourceAsStream("/rooms/" + name + ".lvl")) {
+            if (mapStream == null) {
+                System.err.println("ERROR: Map file not found: /rooms/" + name + ".lvl");
+                throw new FileNotFoundException("Map file not found: " + name + ".lvl");
+            }
+            System.out.println("Successfully opened map file: " + name + ".lvl");
+            try (BufferedReader br = new BufferedReader(new InputStreamReader(mapStream))) {
+                map_lines = readLines(br);
+                System.out.println("Successfully read " + map_lines.size() + " lines from map file");
+            }
+        }
+
+        // Read entities file
+        String entitiesPath = "/rooms/" + name + "_entities.txt";
+        System.out.println("Attempting to load entities file: " + entitiesPath);
+        try (InputStream entityStream = RoomRender.class.getResourceAsStream(entitiesPath)) {
+            if (entityStream == null) {
+                System.err.println("ERROR: Entities file not found: " + entitiesPath);
+                System.err.println("Current class loader: " + RoomRender.class.getClassLoader());
+                throw new FileNotFoundException("Entities file not found: " + entitiesPath);
+            }
+            System.out.println("Successfully opened entities file");
+            try (BufferedReader br = new BufferedReader(new InputStreamReader(entityStream))) {
+                entities_lines = readLines(br);
+                System.out.println("Successfully read " + entities_lines.size() + " lines from entities file");
+            }
+        }
+    }
+
+    private List<String> readLines(BufferedReader reader) throws IOException {
+        List<String> lines = new ArrayList<>();
+        String line;
+        while ((line = reader.readLine()) != null) {
+            lines.add(line);
+        }
+        return lines;
+    }
+
+    // Add getter methods to check if files were loaded
+    public boolean hasMapData() {
+        return map_lines != null && !map_lines.isEmpty();
+    }
+
+    public boolean hasEntityData() {
+        return entities_lines != null && !entities_lines.isEmpty();
     }
 
     @Override
@@ -75,10 +125,6 @@ public class RoomRender extends RoomBuilder {
         }
         return walls;
     }
-
-
-
-
 
 
     @Override
@@ -122,9 +168,6 @@ public class RoomRender extends RoomBuilder {
 
         return infoObjects;
     }
-
-
-
 
 
     @Override
@@ -231,9 +274,6 @@ public class RoomRender extends RoomBuilder {
     protected List<Tile> createTiles() {
         List<Tile> tiles = new ArrayList<>();
 
-        // Define valid tile characters
-        Set<Character> tileChars = new HashSet<>(Arrays.asList( 'Y', 'Z', 'H', 'I', 'J', 'K', 'L', 'O', 'P', '@'));
-
         // Read file line by line
         for (int y = 0; y < map_lines.size(); y++) {
             String line = map_lines.get(y);  // Get each line from the list of lines
@@ -243,7 +283,7 @@ public class RoomRender extends RoomBuilder {
                 char tileChar = line.charAt(x);  // Get the character at position x
 
                 // Check if the character is one of the valid tile characters
-                if (tileChars.contains(tileChar)) {
+                if (Tile.allTileChars.contains(tileChar)) {
                     // Add a new tile for each character that represents a tile
                     tiles.add(new Tile(x, y, tileChar));
                 }
@@ -253,15 +293,9 @@ public class RoomRender extends RoomBuilder {
         return tiles;
     }
 
-
+    /*
     protected List<Wall> renderRoom() {
         List<Wall> walls = new ArrayList<>();
-
-        // Define valid wall characters
-        Set<Character> wallChars = new HashSet<>(Arrays.asList(
-                'R', 'S', 'T', 'U', 'V', 'W', 'X', 'A', 'B', 'C', 'D', 'E', 'F', 'G',
-                'M', 'N', 'a', 'b','Q'
-        ));
 
         // Read file line by line
         for (int y = 0; y < map_lines.size(); y++) {
@@ -272,7 +306,7 @@ public class RoomRender extends RoomBuilder {
                 char wallChar = line.charAt(x);  // Get the character at position x
 
                 // Check if the character is one of the valid wall characters
-                if (wallChars.contains(wallChar)) {
+                if (Wall.allWallChars.contains(wallChar)) {
                     // Add a new wall for each character that represents a wall
                     walls.add(new Wall(x, y, wallChar));
                 }
@@ -281,6 +315,8 @@ public class RoomRender extends RoomBuilder {
 
         return walls;
     }
+
+     */
     @Override
     protected List<Door> createDoors() {
         List<Door> doors = new ArrayList<>();

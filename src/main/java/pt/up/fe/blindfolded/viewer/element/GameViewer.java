@@ -54,9 +54,7 @@ public class GameViewer extends Viewer<Room> {
         iterateAndDraw(lanternaGUI, getModel().getWalls(), wallViewer);
         iterateAndDraw(lanternaGUI, getModel().getDogs(), dogViewer);
         iterateAndDraw(lanternaGUI, getModel().getGhosts(), ghostViewer);
-        iterateAndDraw(lanternaGUI, getModel().getTiles(), tileViewer);
-        iterateAndDraw(lanternaGUI, getModel().getWalls(), wallViewer);
-        iterateAndDraw(lanternaGUI, getModel().getNPCs(), npcViewer);
+        //iterateAndDraw(lanternaGUI, getModel().getNPCs(), npcViewer);
         iterateAndDraw(lanternaGUI, getModel().getKeys(), keyViewer);
         iterateAndDraw(lanternaGUI, getModel().getLocks(), lockViewer);
         drawElement(lanternaGUI, getModel().getWinston(), winstonViewer);

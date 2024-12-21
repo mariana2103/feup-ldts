@@ -56,13 +56,6 @@ public class Room {
             }
         }
 
-        if (dogs != null) {
-            for (Dog dog : dogs) {
-                if (dog.getPosition().equals(position)) {
-                    return false;
-                }
-            }
-        }
 
         // Check NPCs
         if (nPCs != null) {

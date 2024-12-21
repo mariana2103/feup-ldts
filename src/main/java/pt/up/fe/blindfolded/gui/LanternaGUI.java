@@ -95,7 +95,7 @@ public class LanternaGUI implements GUI {
         drawCharacter(position.getX(), position.getY(), 'I', "#CC0000","#eef5ed");
     }
 
-    public void drawNPC(Position position) {drawCharacter(position.getX(), position.getY(), 'N', "#FFFFFF","#eef5ed");}
+    //public void drawNPC(Position position) {drawCharacter(position.getX(), position.getY(), 'N', "#FFFFFF","#eef5ed");}
 
     public void drawKey(Position position) {drawCharacter(position.getX(), position.getY(), 'K', "#9dbf9d","#eef5ed");}
 

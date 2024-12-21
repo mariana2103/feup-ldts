@@ -10,10 +10,10 @@ public abstract class RoomBuilder {
     public Room createRoom() {
         Room room = new Room(getWidth(), getHeight());
 
-        room.setDogs(createDogs());
-        room.setGhosts(createGhosts());
         room.setTiles(createTiles());
         room.setWalls(createWalls());
+        room.setDogs(createDogs());
+        room.setGhosts(createGhosts());
         room.setKeys(createKeys());
         room.setLocks(createLocks());
         room.setInfoObjects(createInfoObjects());

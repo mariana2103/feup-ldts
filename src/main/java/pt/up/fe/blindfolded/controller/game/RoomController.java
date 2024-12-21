@@ -15,6 +15,7 @@ import java.util.Arrays;
 public class RoomController extends GameController {
     private final WinstonController winstonController;
     private final DogController dogController;
+    private final GhostController ghostController;
     //private final NPCController npcObjectController;
 
 
@@ -23,6 +24,7 @@ public class RoomController extends GameController {
 
         this.winstonController = new WinstonController(room);
         this.dogController = new DogController(room);
+        this.ghostController = new GhostController(room);
         //this.npcObjectController = new NPCController(room);
     }
 
@@ -32,6 +34,7 @@ public class RoomController extends GameController {
         else {
             winstonController.step(game, action, time);
             dogController.step(game, action, time);
+            ghostController.step(game, action, time);
             //npcObjectController.step(game, action, time);
         }
     }
