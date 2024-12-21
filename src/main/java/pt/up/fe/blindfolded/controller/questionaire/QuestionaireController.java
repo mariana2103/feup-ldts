@@ -27,10 +27,15 @@ public class QuestionaireController extends Controller<Questionaire> {
                 getModel().nextAnswer();
                 break;
             case SELECT:
-                if (getModel().isCorrect()) game.setState(new QuestionaireState(new Questionaire(),game.getSpriteLoader()));
+                if (getModel().isCorrect()) {
+                    if (Questionaire.isfinished()) game.setState(new MenuState(new Menu("YOU WON", Arrays.asList("Redo", "Exit")),game.getSpriteLoader()));
+                    else game.setState(new QuestionaireState(new Questionaire(),game.getSpriteLoader()));
+                }
                 else{
                     Questionaire.decreaselives();
+                    //Depending on if the player has lives left or if he finished the questionaire it shows different things on the screen
                     if (Questionaire.nolives()) game.setState(new MenuState(new Menu("YOU LOST", Arrays.asList("Restart", "Exit")),game.getSpriteLoader()));
+                    else if (Questionaire.isfinished()) game.setState(new MenuState(new Menu("YOU WON", Arrays.asList("Redo", "Exit")),game.getSpriteLoader()));
                     else game.setState(new QuestionaireState(new Questionaire(),game.getSpriteLoader()));
                 }
         }

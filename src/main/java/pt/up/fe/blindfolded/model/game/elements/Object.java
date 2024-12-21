@@ -11,4 +11,5 @@ public class Object extends Element {
     public char getType(){
         return this.type;
     }
+
 }

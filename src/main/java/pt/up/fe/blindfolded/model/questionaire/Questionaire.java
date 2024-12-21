@@ -38,6 +38,10 @@ public class Questionaire {
         lives = 3;
     }
 
+    public static boolean isfinished() {
+        return (currentquestion >= 10);
+    }
+
     public void nextAnswer() {
         currentAnswer++;
         if (currentAnswer > this.answers.size() - 1)
