@@ -50,7 +50,7 @@ public class LanternaGUI implements GUI {
     }
 
     private AWTTerminalFontConfiguration loadFont() throws IOException, FontFormatException {
-        InputStream fontStream = getClass().getClassLoader().getResourceAsStream("fonts/font.otf");
+        InputStream fontStream = getClass().getClassLoader().getResourceAsStream("fonts/square.ttf");
         if (fontStream == null) {
             throw new FileNotFoundException("Font file 'fonts/cutefont.ttf' not found!");
         }
@@ -59,7 +59,7 @@ public class LanternaGUI implements GUI {
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         ge.registerFont(font);
 
-        Font loadedFont = font.deriveFont(Font.PLAIN, 2);
+        Font loadedFont = font.deriveFont(Font.PLAIN, 2); //25
         return AWTTerminalFontConfiguration.newInstance(loadedFont);
     }
 
