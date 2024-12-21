@@ -24,7 +24,7 @@ public class WallViewer implements ElementViewer<Wall> {
         wallMap.put('T', spriteLoader.getSprite("sprites/interior/bottom_right_corner.png"));
         wallMap.put('U', spriteLoader.getSprite("sprites/interior/floor_left_corner.png"));
         wallMap.put('V', spriteLoader.getSprite("sprites/interior/floor_right_corner.png"));
-        wallMap.put('d', spriteLoader.getSprite("sprites/interior/floor_wall.png"));
+        wallMap.put('n', spriteLoader.getSprite("sprites/interior/floor_wall.png"));
         wallMap.put('X', spriteLoader.getSprite("sprites/interior/green_wall.png"));
         wallMap.put('A', spriteLoader.getSprite("sprites/interior/left_transition.png"));
         wallMap.put('B', spriteLoader.getSprite("sprites/interior/left_wall.png"));
@@ -33,6 +33,13 @@ public class WallViewer implements ElementViewer<Wall> {
         wallMap.put('E', spriteLoader.getSprite("sprites/interior/top_left_corner.png"));
         wallMap.put('F', spriteLoader.getSprite("sprites/interior/top_middle.png"));
         wallMap.put('G', spriteLoader.getSprite("sprites/interior/top_right_corner.png"));
+        wallMap.put('W', spriteLoader.getSprite("sprites/interior/janela_bottom_left.png"));
+        wallMap.put('f', spriteLoader.getSprite("sprites/interior/janela_bottom_middle.png"));
+        wallMap.put('g', spriteLoader.getSprite("sprites/interior/janela_bottom_right.png"));
+        wallMap.put('i', spriteLoader.getSprite("sprites/interior/janela_top_left.png"));
+        wallMap.put('j', spriteLoader.getSprite("sprites/interior/janela_top_middle.png"));
+        wallMap.put('k', spriteLoader.getSprite("sprites/interior/janela_top_right.png"));
+
         //garden
         wallMap.put('M', spriteLoader.getSprite("sprites/garden/garden_fence_left.png"));
         wallMap.put('a', spriteLoader.getSprite("sprites/garden/tree_bottom.png"));

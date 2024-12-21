@@ -18,6 +18,12 @@ public class TileViewer implements ElementViewer<Tile> {
         tileMap.put('q', spriteLoader.getSprite("sprites/interior/black_outline.png"));
         tileMap.put('Y', spriteLoader.getSprite("sprites/interior/ground1.png"));
         tileMap.put('Z', spriteLoader.getSprite("sprites/interior/ground2.png"));
+        tileMap.put('l', spriteLoader.getSprite("sprites/interior/tapete_bottom_right_corner.png"));
+        tileMap.put('m', spriteLoader.getSprite("sprites/interior/tapete_corner_left.png"));
+        tileMap.put('n', spriteLoader.getSprite("sprites/interior/tapete_middle_bottom.png"));
+        tileMap.put('o', spriteLoader.getSprite("sprites/interior/tapete_top_left.png"));
+        tileMap.put('p', spriteLoader.getSprite("sprites/interior/tapete_top_middle.png"));
+        tileMap.put('r', spriteLoader.getSprite("sprites/interior/tapete_top_right.png"));
         //garden
         tileMap.put('H', spriteLoader.getSprite("sprites/garden/garden_ground_base.png"));
         tileMap.put('I', spriteLoader.getSprite("sprites/garden/garden_ground_grass.png"));
