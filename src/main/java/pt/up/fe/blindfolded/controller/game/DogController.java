@@ -12,98 +12,76 @@ import pt.up.fe.blindfolded.model.game.room.Room;
 import java.io.IOException;
 import java.util.List;
 
-public class DogController extends GameController {//this should extend NPCController .. but for now i dont care
+public class DogController extends GameController {
     private long lastMovement;
     private final List<Dog> dogs;
 
     public DogController(Room room) {
         super(room);
-        this.dogs = room.getDog();
-
+        this.dogs = room.getDogs();
     }
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
         if (time - lastMovement > 250) {
-            for (Dog dog : getModel().getDog()) {
-                Position nextPosition = calculateNextPosition(dog);
-                moveDog(dog, nextPosition);
+            for (Dog dog : getModel().getDogs()) {
+                moveDog(dog);
             }
             this.lastMovement = time;
         }
-
     }
 
-    private Position calculateNextPosition(Dog dog) {
+    private void moveDog(Dog dog) {
         Position currentPos = dog.getPosition();
+        Position nextPos;
+
+        // Check the position in front of the dog
         if (dog.isMovingRight()) {
-            if (currentPos.getX() < dog.getRightBound()) {
-                return new Position(currentPos.getX() + 1, currentPos.getY());
-            } else {
+            nextPos = new Position(currentPos.getX() + 1, currentPos.getY());
+            if (!getModel().isEmpty(nextPos) || currentPos.getX() >= dog.getRightBound()) {
+                // Hit obstacle or boundary while moving right - change direction
                 dog.setMovingRight(false);
-                return new Position(currentPos.getX() - 1, currentPos.getY());
+                dog.setDirection(DogDirection.LEFT);
+                dog.setState(new WalkingState(DogDirection.LEFT));
+                // Try moving left immediately
+                nextPos = new Position(currentPos.getX() - 1, currentPos.getY());
             }
         } else {
-            if (currentPos.getX() > dog.getLeftBound()) {
-                return new Position(currentPos.getX() - 1, currentPos.getY());
-            } else {
+            nextPos = new Position(currentPos.getX() - 1, currentPos.getY());
+            if (!getModel().isEmpty(nextPos) || currentPos.getX() <= dog.getLeftBound()) {
+                // Hit obstacle or boundary while moving left - change direction
                 dog.setMovingRight(true);
-                return new Position(currentPos.getX() + 1, currentPos.getY());
+                dog.setDirection(DogDirection.RIGHT);
+                dog.setState(new WalkingState(DogDirection.RIGHT));
+                // Try moving right immediately
+                nextPos = new Position(currentPos.getX() + 1, currentPos.getY());
             }
         }
-    }
 
-    private void moveDog(Dog dog, Position nextPosition) {
-        if (getModel().isEmpty(nextPosition)) {
-            // Determine direction first
-            DogDirection newDirection;
-            if (nextPosition.getX() > dog.getPosition().getX()) {
-                newDirection = DogDirection.RIGHT;
-            } else {
-                newDirection = DogDirection.LEFT;
-            }
+        // Move the dog if the new position is valid
+        if (isValidPosition(nextPos)) {
+            dog.setPosition(nextPos);
 
-            dog.setDirection(newDirection);  // This is crucial for sprite selection
-            dog.setState(new WalkingState(newDirection));
-            if (isValidPosition(nextPosition)) {
-                dog.setPosition(nextPosition);
-            } else {
-                dog.getPosition().setX(dog.getPosition().getX());
-                dog.setState(new IdleState(dog.getState().getDirection()));
-            }
+            // Update state to walking in current direction
+            DogDirection direction = dog.isMovingRight() ? DogDirection.RIGHT : DogDirection.LEFT;
+            dog.setState(new WalkingState(direction));
 
-            if (getModel().getWinston().getPosition().equals(nextPosition)) {
+            // Check for Winston collision
+            if (getModel().getWinston().getPosition().equals(nextPos)) {
                 getModel().getWinston().decreasevelocity();
             }
-        } else {
-            // For idle state, maintain current direction
-            DogDirection currentDirection = dog.getDirection();
-            dog.setState(new IdleState(dog.getState().getDirection()));
         }
     }
 
     private boolean isValidPosition(Position position) {
-        // Check room boundaries
-        if (position.getX() < 0 || position.getY() < 0) return false;
-        if (position.getX() >= getModel().getWidth() ||
-                position.getY() >= getModel().getHeight()) return false;
-
-        // Check if position is empty or has interactable object
-        return getModel().isEmpty(position);//|| getModel().isObject(position);
-    }
-
-
-    private void updateDogDirection(Dog dog, Position nextPosition) {
-        if (nextPosition.getX() > dog.getPosition().getX()) {
-            dog.setDirection(DogDirection.RIGHT);
-        } else if (nextPosition.getX() < dog.getPosition().getX()) {
-            dog.setDirection(DogDirection.LEFT);
-        }
+        return position.getX() >= 0 &&
+                position.getY() >= 0 &&
+                position.getX() < getModel().getWidth() &&
+                position.getY() < getModel().getHeight() &&
+                getModel().isEmpty(position);
     }
 
     static public void setupDogPatrol(Dog dog, int leftBound, int rightBound) {
         dog.setPatrolBounds(leftBound, rightBound);
     }
-
 }
-
