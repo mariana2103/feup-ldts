@@ -11,9 +11,6 @@ import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
-import pt.up.fe.blindfolded.model.game.elements.InfoObject;
-import pt.up.fe.blindfolded.model.game.elements.NPC;
-import pt.up.fe.blindfolded.model.game.elements.Tile;
 
 import java.awt.*;
 import java.io.FileNotFoundException;
@@ -29,7 +26,7 @@ public class LanternaGUI implements GUI {
     }
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException {
-        AWTTerminalFontConfiguration fontConfig = loadSquareFont(); // manter ?
+        AWTTerminalFontConfiguration fontConfig = loadFont();
         Terminal terminal = createTerminal(width, height, fontConfig);
         this.screen = createScreen(terminal);
     }
@@ -52,7 +49,7 @@ public class LanternaGUI implements GUI {
         return terminalFactory.createTerminal();
     }
 
-    private AWTTerminalFontConfiguration loadSquareFont() throws IOException, FontFormatException {
+    private AWTTerminalFontConfiguration loadFont() throws IOException, FontFormatException {
         InputStream fontStream = getClass().getClassLoader().getResourceAsStream("fonts/font.otf");
         if (fontStream == null) {
             throw new FileNotFoundException("Font file 'fonts/cutefont.ttf' not found!");
@@ -76,26 +73,16 @@ public class LanternaGUI implements GUI {
 
         if (keyStroke.getKeyType() == KeyType.Character) {
             switch (keyStroke.getCharacter()) {
-                case 'w':
-                    return ACTION.UP;
-                case 'd':
-                    return ACTION.RIGHT;
-                case 's':
-                    return ACTION.DOWN;
-                case 'a':
-                    return ACTION.LEFT;
-                case 'e':
-                    return ACTION.INTERACT;
-                case 'W':
-                    return ACTION.UP;
-                case 'D':
-                    return ACTION.RIGHT;
-                case 'S':
-                    return ACTION.DOWN;
-                case 'A':
-                    return ACTION.LEFT;
-                case 'E':
-                    return ACTION.INTERACT;
+                case 'w': return ACTION.UP;
+                case 'd': return ACTION.RIGHT;
+                case 's': return ACTION.DOWN;
+                case 'a': return ACTION.LEFT;
+                case 'e': return ACTION.INTERACT;
+                case 'W': return ACTION.UP;
+                case 'D': return ACTION.RIGHT;
+                case 'S': return ACTION.DOWN;
+                case 'A': return ACTION.LEFT;
+                case 'E': return ACTION.INTERACT;
             }
         }
 
@@ -104,26 +91,19 @@ public class LanternaGUI implements GUI {
         return ACTION.NONE;
     }
 
-
     public void drawInfoObject(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'I', "#CC0000", "#eef5ed");
+        drawCharacter(position.getX(), position.getY(), 'I', "#CC0000","#eef5ed");
     }
 
-    public void drawNPC(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'N', "#FFFFFF", "#eef5ed");
-    }
+    public void drawNPC(Position position) {drawCharacter(position.getX(), position.getY(), 'N', "#FFFFFF","#eef5ed");}
 
+    public void drawKey(Position position) {drawCharacter(position.getX(), position.getY(), 'K', "#9dbf9d","#eef5ed");}
 
-    public void drawKey(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'K', "#9dbf9d", "#eef5ed");
-    }
+    public void drawLock(Position position) {drawCharacter(position.getX(), position.getY(), 'L', "#9dbf9d","#eef5ed");}
 
-    public void drawLock(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'L', "#9dbf9d", "#eef5ed");
-    }
+    public void drawDoor(Position position) {drawCharacter(position.getX(), position.getY(), 'D', "#9dbf9d","#eef5ed");}
 
     private void drawCharacter(int x, int y, char c, String color, String backgroundColor) {
-        //for elements with no viewer yet
         TextGraphics tg = screen.newTextGraphics();
         tg.setForegroundColor(TextColor.Factory.fromString(color));  // Set the text color
         tg.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));  // Set the background color
@@ -131,7 +111,6 @@ public class LanternaGUI implements GUI {
         // Draw the character at the specified position
         tg.putString(x, y, "" + c);  // Place the character at the position
     }
-
 
     public void paintBackground(String color) {
         TextGraphics tg = screen.newTextGraphics();

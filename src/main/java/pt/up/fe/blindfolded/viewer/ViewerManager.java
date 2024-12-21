@@ -10,6 +10,10 @@ public class ViewerManager {
     private final WinstonViewer winstonViewer;
     private final DogViewer dogViewer;
     private final GhostViewer ghostViewer;
+    private final NPCViewer npcViewer;
+    private final KeyViewer KeyViewer;
+    private final LockViewer LockViewer;
+
 
     public ViewerManager(SpriteLoader spriteLoader) throws IOException {
         this.tileViewer = new TileViewer(spriteLoader);
@@ -17,6 +21,9 @@ public class ViewerManager {
         this.winstonViewer = new WinstonViewer(spriteLoader);
         this.dogViewer = new DogViewer(spriteLoader);
         this.ghostViewer = new GhostViewer(spriteLoader);
+        this.npcViewer = new NPCViewer();
+        this.KeyViewer = new KeyViewer();
+        this.LockViewer = new LockViewer();
     }
 
     public TileViewer getTileViewer() {
@@ -34,4 +41,12 @@ public class ViewerManager {
     public DogViewer getDogViewer() {return dogViewer;}
 
     public GhostViewer getGhostViewer() {return ghostViewer;}
+    public NPCViewer getNpcViewer() { return npcViewer;
+    }
+
+    public LockViewer getLockViewer() { return LockViewer;
+    }
+
+    public KeyViewer getKeyViewer() { return  KeyViewer;
+    }
 }

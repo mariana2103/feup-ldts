@@ -1,0 +1,5 @@
+I 4 8 1 "It's a key"
+I 9 0 2 "Fuck all that"
+D 1 1
+G 2 2
+W 1 3

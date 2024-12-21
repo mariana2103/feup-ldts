@@ -13,23 +13,25 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.net.URL;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class RoomRender extends RoomBuilder {
-    private final String name;
-    private final List<String> lines;
+    private final List<String> map_lines;
+    private final List<String> entities_lines;
     private int width, height;
     List<Tile> tiles = new ArrayList<>();
 
     //Regarding the iteration of the lvl's
     //RoomLoader() gets the room txt file to be read
     public RoomRender(String name) throws IOException {
-        this.name = name;
-        URL resource = RoomRender.class.getResource("/rooms/" + this.name + ".lvl");
+        URL resource = RoomRender.class.getResource("/rooms/" + name + ".lvl");
         assert resource != null;
         BufferedReader br = new BufferedReader(new FileReader(resource.getFile()));
-        lines = readLines(br);
+        map_lines = readLines(br);
+        resource = RoomRender.class.getResource("/rooms/" + name + "_entities.txt");
+        assert resource != null;
+        BufferedReader br2 = new BufferedReader(new FileReader(resource.getFile()));
+        entities_lines = readLines(br2);
     }
 
     //readLines() reads all the lines in the level
@@ -43,53 +45,31 @@ public class RoomRender extends RoomBuilder {
     @Override
     protected int getWidth() {
         int width = 0;
-        for (String line : lines)
+        for (String line : map_lines)
             width = Math.max(width, line.length());
         return width;
     }
 
     @Override
     protected int getHeight() {
-        return lines.size();
+        return map_lines.size();
     }
 
-    @Override
-    protected List<Tile> createTiles() {
-
-        // Read file line by line
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);  // Get each line from the list of lines
-
-            // Loop through each character in the line
-            for (int x = 0; x < line.length(); x++) {
-                char tileChar = line.charAt(x);  // Get the character at position x
-
-                // Check if the character is not a space
-                if (tileChar != ' ') {
-                    if (Tile.allTileChars.contains(tileChar)){
-                        Tile tile = new Tile(x, y, tileChar);
-                        tiles.add(tile);
-                    };
-                }
-            }
-        }
-        return tiles;
-    }
 
     @Override
     protected List<Wall> createWalls() {
         List<Wall> walls = new ArrayList<>();
 
         // Read file line by line
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);  // Get each line from the list of lines
+        for (int y = 0; y < map_lines.size(); y++) {
+            String line = map_lines.get(y);  // Get each line from the list of lines
 
             // Loop through each character in the line
             for (int x = 0; x < line.length(); x++) {
                 char lineChar = line.charAt(x);  // Get the character at position x
 
                 if (lineChar != ' ') {
-                    if (Wall.allWallChars.contains(lineChar)){
+                    if (Wall.allWallChars.contains(lineChar)) {
                         Wall wall = new Wall(x, y, lineChar);
                         walls.add(wall);
                     }
@@ -101,129 +81,71 @@ public class RoomRender extends RoomBuilder {
         return walls;
     }
 
-    @Override
-    protected List<Dog> createDog() {
-        List<Dog> dogs = new ArrayList<>();
 
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);
 
-            for (int x = 0; x < line.length(); x ++) {
-                if (line.charAt(x) == '1') {
-                    // Ensure x + 1 is within bounds
-                    if (x + 1 < line.length()) {
-                        Dog dog = new Dog(x,y);
-                        dogs.add(dog);
-                        DogController.setupDogPatrol(dog,5,15);
-                        //Temporary fix
-                        Tile tile = new Tile(x, y, 'I');
-                        tiles.add(tile);
-                    } else {
-                        Dog dog = new Dog(x,y);
-                        dogs.add(dog);
-                        //Temporary fix
-                        Tile tile = new Tile(x, y, 'I');
-                        tiles.add(tile);
-                    }
-                }
-            }
-        }
 
-        return dogs;
-    }
+
 
     @Override
-    protected List<Ghost> createGhost() {
-        List<Ghost> ghosts = new ArrayList<>();
-
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);
-
-            for (int x = 0; x < line.length(); x ++) {
-                if (line.charAt(x) == '2') {
-                    // Ensure x + 1 is within bounds
-                    if (x + 1 < line.length()) {
-                        Ghost ghost = new Ghost(x,y);
-                        ghosts.add(ghost);
-                        //set path here - controller
-                        //Temporary fix
-                        Tile tile = new Tile(x, y, 'I');
-                        tiles.add(tile);
-                    } else {
-                        Ghost ghost = new Ghost(x,y);
-                        ghosts.add(ghost);
-                        //Temporary fix
-                        Tile tile = new Tile(x, y, 'I');
-                        tiles.add(tile);
-                    }
-                }
-            }
-        }
-
-        return ghosts;
-
-    }
-
-    protected Winston createWinston() {
-        //WORKING - CREATES AN INITIAL WINSTON
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);
-            for (int x = 0; x < line.length(); x ++) {//pq dois ?
-                if (line.charAt(x) == 'W') {
-                    //temporary fix
-                    Tile tile = new Tile(x, y, 'I');
-                    tiles.add(tile);
-                    return new Winston(x , y);
-                }
-            }
-        }
-        return null;
-    }
-
-
-
-
-
-
-    /*@Override
     protected List<InfoObject> createInfoObjects() {
         List<InfoObject> infoObjects = new ArrayList<>();
+        String previousLine = null;
 
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);
+        for (String line : entities_lines) {
+            // Strip leading/trailing whitespace from the line
+            line = line.trim();
 
-            for (int x = 0; x < line.length(); x += 2) {
-                if (line.charAt(x) == 'I') {
-                    // Ensure x + 1 is within bounds
-                    if (x + 1 < line.length()) {
-                        infoObjects.add(new InfoObject(x / 2, y, line.charAt(x + 1)));
-                    } else {
-                        infoObjects.add(new InfoObject(x / 2, y, ' '));
+            // If the line contains a quoted string (it is the sentence part)
+            if (line.startsWith("\"") && line.endsWith("\"")) {
+                // Ensure previous line exists and is an info line (e.g., "I 4 8 1")
+                if (previousLine != null && previousLine.startsWith("I ")) {
+                    String[] parts = previousLine.split(" "); // Split into up to 4 parts
+                    if (parts.length == 4) {
+                        try {
+                            // Parse x and y as integers
+                            int x = Integer.parseInt(parts[1]);
+                            int y = Integer.parseInt(parts[2]);
+                            char objectType = parts[3].charAt(0); // Object type (e.g., '1')
+
+                            // Extract the sentence from the current line (remove quotes)
+                            String info = line.substring(1, line.length() - 1); // Remove surrounding quotes
+
+                            // Add to the list
+                            infoObjects.add(new InfoObject(x, y, objectType, info));
+                        } catch (NumberFormatException e) {
+                            System.err.println("Error parsing integers: " + e.getMessage());
+                        }
                     }
                 }
+                // Reset previousLine to null so it waits for the next info line
+                previousLine = null;
+            } else if (line.startsWith("I ")) {
+                // Store the info line for later when a sentence is found
+                previousLine = line;
             }
         }
 
         return infoObjects;
     }
 
-     */
-    /*
+
+
+
+
     @Override
     protected List<Lock> createLocks() {
         List<Lock> locks = new ArrayList<>();
 
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);
+        for (String line : entities_lines) {
+            if (line.startsWith("L")) {
+                String[] parts = line.split(" ", 4); // Split into parts: type, x, y, and character
 
-            for (int x = 0; x < line.length(); x += 2) {
-                if (line.charAt(x) == 'L') {
-                    // Ensure x + 1 is within bounds
-                    if (x + 1 < line.length()) {
-                        locks.add(new Lock(x / 2, y, line.charAt(x + 1)));
-                    } else {
-                        locks.add(new Lock(x / 2, y, ' '));
-                    }
+                if (parts.length >= 3) { // Ensure we have at least type, x, and y
+                    int x = Integer.parseInt(parts[1]);
+                    int y = Integer.parseInt(parts[2]);
+                    char character = parts[3].charAt(0); // Extract the character
+
+                    locks.add(new Lock(x, y, character));
                 }
             }
         }
@@ -231,95 +153,168 @@ public class RoomRender extends RoomBuilder {
         return locks;
     }
 
-     */
-    /*
+
     @Override
     protected List<Key> createKeys() {
         List<Key> keys = new ArrayList<>();
 
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);
+        for (String line : entities_lines) {
+            if (line.startsWith("K")) {
+                String[] parts = line.split(" ", 4); // Split into parts: type, x, y, and character
 
-            for (int x = 0; x < line.length(); x += 2) {
-                if (line.charAt(x) == 'K') {
-                    // Ensure x + 1 is within bounds
-                    if (x + 1 < line.length()) {
-                        keys.add(new Key(x / 2, y, line.charAt(x + 1)));
-                    } else {
-                        keys.add(new Key(x / 2, y, ' '));
-                    }
+                if (parts.length >= 3) { // Ensure we have at least type, x, and y
+                    int x = Integer.parseInt(parts[1]);
+                    int y = Integer.parseInt(parts[2]);
+                    char character = parts[3].charAt(0); // Extract the character
+
+                    keys.add(new Key(x, y, character));
                 }
             }
         }
 
         return keys;
     }
-     */
 
-    /*@Override
-    protected List<NPC> createNPCs() {
-        List<NPC> npcs = new ArrayList<>();
 
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);
+    @Override
+    protected List<Dog> createDogs() {
+        List<Dog> dogs = new ArrayList<>();
 
-            for (int x = 0; x < line.length(); x += 2) {
-                if (line.charAt(x) == 'N') {
-                    // Ensure x + 1 is within bounds
-                    npcs.add(new NPC(x / 2, y));
+        for (String line : entities_lines) {
+            // Check if the line starts with 'D' (Dog) or 'G' (Ghost)
+            if (line.startsWith("D")) {
+                String[] parts = line.split(" ", 3); // Split into parts: type, x, y
+
+                if (parts.length == 3) { // Ensure we have exactly type, x, and y
+                    char type = parts[0].charAt(0); // Extract type
+                    try {
+                        int x = Integer.parseInt(parts[1]); // Parse x
+                        int y = Integer.parseInt(parts[2]); // Parse y
+
+                        // This case shouldn't be reached
+                        if (type == 'D') { // Dog NPC
+                            dogs.add(new Dog(x, y));
+                        }
+                    } catch (NumberFormatException e) {
+                        System.err.println("Error parsing integers for NPC: " + e.getMessage());
+                    }
                 }
             }
         }
-        return npcs;
+        return dogs;
+    }
+    @Override
+    protected List<Ghost> createGhosts() {
+        List<Ghost> ghosts = new ArrayList<>();
+
+        for (String line : entities_lines) {
+            // Check if the line starts with 'D' (Dog) or 'G' (Ghost)
+            if (line.startsWith("G")) {
+                String[] parts = line.split(" ", 3); // Split into parts: type, x, y
+
+                if (parts.length == 3) { // Ensure we have exactly type, x, and y
+                    char type = parts[0].charAt(0); // Extract type
+                    try {
+                        int x = Integer.parseInt(parts[1]); // Parse x
+                        int y = Integer.parseInt(parts[2]); // Parse y
+
+                        // This case shouldn't be reached
+                        if (type == 'G') { // Ghost NPC
+                            ghosts.add(new Ghost(x, y));
+                        }
+                    } catch (NumberFormatException e) {
+                        System.err.println("Error parsing integers for NPC: " + e.getMessage());
+                    }
+                }
+            }
+        }
+        return ghosts;
     }
 
-     */
 
+    @Override
+    protected List<Tile> createTiles() {
+        List<Tile> tiles = new ArrayList<>();
 
-        /*
-        List<Wall> walls = new ArrayList<>();
+        // Define valid tile characters
+        Set<Character> tileChars = new HashSet<>(Arrays.asList( 'Y', 'Z', 'H', 'I', 'J', 'K', 'L', 'O', 'P', '@'));
 
         // Read file line by line
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);  // Get each line from the list of lines
+        for (int y = 0; y < map_lines.size(); y++) {
+            String line = map_lines.get(y);  // Get each line from the list of lines
+
+            // Loop through each character in the line
+            for (int x = 0; x < line.length(); x++) {
+                char tileChar = line.charAt(x);  // Get the character at position x
+
+                // Check if the character is one of the valid tile characters
+                if (tileChars.contains(tileChar)) {
+                    // Add a new tile for each character that represents a tile
+                    tiles.add(new Tile(x, y, tileChar));
+                }
+            }
+        }
+
+        return tiles;
+    }
+
+
+    protected List<Wall> renderRoom() {
+        List<Wall> walls = new ArrayList<>();
+
+        // Define valid wall characters
+        Set<Character> wallChars = new HashSet<>(Arrays.asList(
+                'R', 'S', 'T', 'U', 'V', 'W', 'X', 'A', 'B', 'C', 'D', 'E', 'F', 'G',
+                'M', 'N', 'a', 'b','Q'
+        ));
+
+        // Read file line by line
+        for (int y = 0; y < map_lines.size(); y++) {
+            String line = map_lines.get(y);  // Get each line from the list of lines
 
             // Loop through each character in the line
             for (int x = 0; x < line.length(); x++) {
                 char wallChar = line.charAt(x);  // Get the character at position x
 
-                // Check if the character is not a space
-                if (wallChar != ' ') {
-                    // Add a new tile for each character that represents a tile
+                // Check if the character is one of the valid wall characters
+                if (wallChars.contains(wallChar)) {
+                    // Add a new wall for each character that represents a wall
                     walls.add(new Wall(x, y, wallChar));
                 }
             }
         }
 
         return walls;
-    }*/
-    /*
-    protected List<Wall> renderRoom() {
-        List<Wall> walls = new ArrayList<>();
+    }
+    @Override
+    protected List<Door> createDoors() {
+        List<Door> doors = new ArrayList<>();
 
-        // Read file line by line
-        for (int y = 0; y < lines.size(); y++) {
-            String line = lines.get(y);  // Get each line from the list of lines
+        for (String line : entities_lines) {
+            // Check if the line starts with 'D'
+            if (line.startsWith("D")) {
+                String[] parts = line.split(" "); // Split into parts by space
 
-            // Loop through each character in the line
-            for (int x = 0; x < line.length(); x++) {
-                char lineChar = line.charAt(x);  // Get the character at position x
+                if (parts.length == 4) {
+                    try {
+                        int x = Integer.parseInt(parts[1]); // Parse x coordinate
+                        int y = Integer.parseInt(parts[2]); // Parse y coordinate
+                        char type = parts[3].charAt(0);    // Parse type as a single character
 
-                if (lineChar != ' ') {
-                    if (lineChar == 'Q') {
-                        Wall wall = new Wall(x, y, lineChar);
-                        walls.add(wall);
+                        // Add the new door to the list
+                        doors.add(new Door(x, y, type));
+                    } catch (NumberFormatException e) {
+                        System.err.println("Invalid number format in line: " + line);
+                    } catch (IndexOutOfBoundsException e) {
+                        System.err.println("Invalid type format in line: " + line);
                     }
+                } else {
+                    System.err.println("Invalid format for line: " + line);
                 }
-
-
             }
         }
-        return walls;
-    }*/
+
+        return doors;
+    }
 
 }

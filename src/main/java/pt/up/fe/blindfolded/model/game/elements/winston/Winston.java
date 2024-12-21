@@ -1,11 +1,19 @@
 package pt.up.fe.blindfolded.model.game.elements.winston;
 
+import pt.up.fe.blindfolded.gui.GUI;
+import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.Element;
+import pt.up.fe.blindfolded.model.game.elements.Key;
+import pt.up.fe.blindfolded.model.game.elements.Object;
 import pt.up.fe.blindfolded.model.game.elements.Tile;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Winston extends Element {
     private  int velocity;
-    private boolean interactable;
+    private boolean interactable = false;
+    private static List<Object> inventory = new ArrayList<>();
     private WinstonState currentState; //State is IDLE or WALKING
     private WinstonDirection currentDirection;//Direction is RIGHT, LEFT, UP OR DOWN
 
@@ -66,6 +74,37 @@ public class Winston extends Element {
     }
     public void setNotInteractable() {
         this.interactable = false;
+    }
+
+
+    public void addInventory(Key key) {
+        inventory.add(key);
+    }
+    public Character getCharacter() {
+        return 'W';
+    }
+
+
+    public void reversePosition(GUI.ACTION action, int height, int width) {
+        int newX = position.getX();
+        int newY = position.getY();
+
+        switch (action) {
+            case RIGHT:
+                newX = 0;  // Move to the leftmost position in the new room
+                break;
+            case LEFT:
+                newX = width - 1;  // Move to the rightmost position in the new room
+                break;
+            case UP:
+                newY = height - 1;  // Move to the bottommost position in the new room
+                break;
+            case DOWN:
+                newY = 0;  // Move to the topmost position in the new room
+                break;
+        }
+
+        this.position = new Position(newX, newY);
     }
 }
 

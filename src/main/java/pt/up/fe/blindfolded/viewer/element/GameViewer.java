@@ -4,8 +4,6 @@ package pt.up.fe.blindfolded.viewer.element;
 import pt.up.fe.blindfolded.gui.LanternaGUI;
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.Element;
-import pt.up.fe.blindfolded.model.game.elements.Tile;
-import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 import pt.up.fe.blindfolded.model.game.room.Room;
 import pt.up.fe.blindfolded.viewer.Viewer;
@@ -22,6 +20,10 @@ public class GameViewer extends Viewer<Room> {
     private final DogViewer dogViewer;
     private final GhostViewer ghostViewer;
     private long frameCount = 0;
+    private final NPCViewer npcViewer;
+    private final LockViewer lockViewer;
+    private final KeyViewer keyViewer;
+
 
     //constructor
     public GameViewer(Room room, ViewerManager viewerManager) {
@@ -31,9 +33,13 @@ public class GameViewer extends Viewer<Room> {
         this.winstonViewer = viewerManager.getWinstonViewer();
         this.dogViewer = viewerManager.getDogViewer();
         this.ghostViewer = viewerManager.getGhostViewer();
+        this.npcViewer = viewerManager.getNpcViewer();
+        this.lockViewer = viewerManager.getLockViewer();
+        this.keyViewer = viewerManager.getKeyViewer();
     }
 
     private <T extends Element> void iterateAndDraw(LanternaGUI lanternaGUI, List<T> elements, ElementViewer<T> viewer) {
+
         if (elements == null || viewer == null || lanternaGUI == null) {
             return;
         }
@@ -48,8 +54,12 @@ public class GameViewer extends Viewer<Room> {
         iterateAndDraw(lanternaGUI, getModel().getWalls(), wallViewer);
         iterateAndDraw(lanternaGUI, getModel().getDog(), dogViewer);
         iterateAndDraw(lanternaGUI, getModel().getGhost(), ghostViewer);
-        iterateAndDraw(lanternaGUI, getModel().getKeys(), new KeyViewer());
-        iterateAndDraw(lanternaGUI, getModel().getLocks(), new LockViewer());
+        iterateAndDraw(lanternaGUI, getModel().getTiles(), tileViewer);
+        iterateAndDraw(lanternaGUI, getModel().getWalls(), wallViewer);
+        iterateAndDraw(lanternaGUI, getModel().getNPCs(), npcViewer);
+        iterateAndDraw(lanternaGUI, getModel().getKeys(), keyViewer);
+        iterateAndDraw(lanternaGUI, getModel().getLocks(), lockViewer);
+        drawElement(lanternaGUI, getModel().getWinston(), winstonViewer);
 
 
         //Drawing interaction text (kinda random)
@@ -64,7 +74,7 @@ public class GameViewer extends Viewer<Room> {
     }
 
     private <T extends Element> void drawElement(LanternaGUI lanternaGUI, T element, ElementViewer<T> viewer) {
-        viewer.draw(element, lanternaGUI, frameCount);
+        viewer.draw(element, lanternaGUI,frameCount);
     }
 }
 
