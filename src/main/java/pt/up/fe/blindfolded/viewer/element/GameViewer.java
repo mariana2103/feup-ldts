@@ -49,11 +49,11 @@ public class GameViewer extends Viewer<Room> {
     }
 
     @Override
-    public void drawElements(LanternaGUI lanternaGUI) throws IOException {
+    public void drawElements(LanternaGUI lanternaGUI) {
         iterateAndDraw(lanternaGUI, getModel().getTiles(), tileViewer);
         iterateAndDraw(lanternaGUI, getModel().getWalls(), wallViewer);
-        iterateAndDraw(lanternaGUI, getModel().getDog(), dogViewer);
-        iterateAndDraw(lanternaGUI, getModel().getGhost(), ghostViewer);
+        iterateAndDraw(lanternaGUI, getModel().getDogs(), dogViewer);
+        iterateAndDraw(lanternaGUI, getModel().getGhosts(), ghostViewer);
         iterateAndDraw(lanternaGUI, getModel().getTiles(), tileViewer);
         iterateAndDraw(lanternaGUI, getModel().getWalls(), wallViewer);
         iterateAndDraw(lanternaGUI, getModel().getNPCs(), npcViewer);

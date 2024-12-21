@@ -1,13 +1,8 @@
 package pt.up.fe.blindfolded.model.game.room;
 
-import pt.up.fe.blindfolded.controller.game.DogController;
-import pt.up.fe.blindfolded.controller.game.WinstonController;
 import pt.up.fe.blindfolded.model.game.elements.*;
 import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
 import pt.up.fe.blindfolded.model.game.elements.ghost.Ghost;
-import pt.up.fe.blindfolded.model.game.elements.winston.IdleState;
-import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
-import pt.up.fe.blindfolded.model.game.elements.winston.WinstonDirection;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -182,7 +177,7 @@ public class RoomRender extends RoomBuilder {
 
         for (String line : entities_lines) {
             // Check if the line starts with 'D' (Dog) or 'G' (Ghost)
-            if (line.startsWith("D")) {
+            if (line.startsWith("C")) {
                 String[] parts = line.split(" ", 3); // Split into parts: type, x, y
 
                 if (parts.length == 3) { // Ensure we have exactly type, x, and y
@@ -192,7 +187,7 @@ public class RoomRender extends RoomBuilder {
                         int y = Integer.parseInt(parts[2]); // Parse y
 
                         // This case shouldn't be reached
-                        if (type == 'D') { // Dog NPC
+                        if (type == 'C') { // Dog NPC
                             dogs.add(new Dog(x, y));
                         }
                     } catch (NumberFormatException e) {
