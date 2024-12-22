@@ -51,6 +51,13 @@ public class WallViewer implements ElementViewer<Wall> {
         wallMap.put('4', spriteLoader.getSprite("sprites/objects/box_16x16.png"));
         wallMap.put('8', spriteLoader.getSprite("sprites/interior/wall_ornament.png"));
         wallMap.put('9', spriteLoader.getSprite("sprites/interior/wall_ornament2.png"));
+        wallMap.put('0', spriteLoader.getSprite("sprites/textbox_aka_sofatable/sofa_left_corner.png"));
+        wallMap.put('!', spriteLoader.getSprite("sprites/textbox_aka_sofatable/sofa_top_line.png"));
+        wallMap.put('#', spriteLoader.getSprite("sprites/textbox_aka_sofatable/sofa_right_corner.png"));
+        wallMap.put('$', spriteLoader.getSprite("sprites/textbox_aka_sofatable/sofa_left.png"));
+        wallMap.put('%', spriteLoader.getSprite("sprites/textbox_aka_sofatable/sofa_right.png"));
+        wallMap.put('(', spriteLoader.getSprite("sprites/interior/table_left.png"));
+        wallMap.put(')', spriteLoader.getSprite("sprites/interior/table_right.png"));
 
 
 
