@@ -1,9 +1,9 @@
 package pt.up.fe.blindfolded.controller.game;
 
 import pt.up.fe.blindfolded.Game;
-import pt.up.fe.blindfolded.controller.Controller;
 import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.model.Position;
+import pt.up.fe.blindfolded.model.game.elements.GameObject;
 import pt.up.fe.blindfolded.model.game.elements.InfoObject;
 import pt.up.fe.blindfolded.model.game.elements.Key;
 import pt.up.fe.blindfolded.model.game.elements.winston.IdleState;
@@ -31,22 +31,32 @@ public class WinstonController extends GameController {
             case UP -> {
                 moveWinston(WinstonDirection.UP);
                 updateWinstonPosition(0, -MOVEMENT_SPEED);
+                winston.setNoInteracted();
             }
             case DOWN -> {
                 moveWinston(WinstonDirection.DOWN);
                 updateWinstonPosition(0, MOVEMENT_SPEED);
+                winston.setNoInteracted();
             }
             case LEFT -> {
                 moveWinston(WinstonDirection.LEFT);
                 updateWinstonPosition(-MOVEMENT_SPEED, 0);
+                winston.setNoInteracted();
             }
             case RIGHT -> {
                 moveWinston(WinstonDirection.RIGHT);
                 updateWinstonPosition(MOVEMENT_SPEED, 0);
+                winston.setNoInteracted();
             }
             case NONE -> {
                 if (winston.getState() instanceof WalkingState) {
                     stopWinston();
+                }
+            }
+            case INTERACT -> {
+                GameObject interactable = checkObjects(getModel().getWinston().getPosition());
+                if (interactable!= null){
+                    winston.setInteracted(interactable.getInfo());
                 }
             }
         }
@@ -93,7 +103,7 @@ public class WinstonController extends GameController {
         return getModel().isEmpty(position);//|| getModel().isObject(position);
     }
 
-    private Object checkObjects(Position position) {
+    private GameObject checkObjects(Position position) {
         int[][] directions = {
 
                 {-1, -1}, {0, -1}, {1, -1}, // Upper row

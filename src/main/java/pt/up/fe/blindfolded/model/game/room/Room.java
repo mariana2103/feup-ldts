@@ -5,7 +5,7 @@ import pt.up.fe.blindfolded.model.game.elements.*;
 import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
 import pt.up.fe.blindfolded.model.game.elements.ghost.Ghost;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
-import pt.up.fe.blindfolded.model.game.elements.Object;
+import pt.up.fe.blindfolded.model.game.elements.GameObject;
 
 import java.util.List;
 
@@ -176,7 +176,12 @@ public class Room {
 
     //INFOOBJECTS
     public void setInfoObjects(List<InfoObject> infoObjects) {
+
         this.infoObjects = infoObjects;
+        System.out.println("InfoObjects set: ");
+        for (InfoObject infoObject : infoObjects) {
+            System.out.println(infoObject); // This assumes InfoObject has a proper toString() method
+        }
     }
 
     public List<InfoObject> getInfoObjects() {
@@ -226,7 +231,7 @@ public class Room {
         return null; // No Door found at the position
     }
 
-    public Object getObject(Position position) {
+    public GameObject getObject(Position position) {
         for (InfoObject infoObject: infoObjects)
             if (infoObject.getPosition().equals(position))
                 return infoObject;
