@@ -6,7 +6,6 @@ import pt.up.fe.blindfolded.model.game.elements.ghost.Ghost;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 
 import java.io.*;
-import java.net.URL;
 import java.util.*;
 
 public class RoomRender extends RoomBuilder {
@@ -247,7 +246,7 @@ public class RoomRender extends RoomBuilder {
         return dogs;
     }
 
-    @Override
+
     protected Winston createWinston() {
         for (String line : entities_lines) {
             // Check if the line starts with 'D' (Dog) or 'G' (Ghost)

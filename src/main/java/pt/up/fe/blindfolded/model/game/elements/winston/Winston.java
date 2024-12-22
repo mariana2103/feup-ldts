@@ -85,22 +85,22 @@ public class Winston extends Element {
     }
 
 
-    public void reversePosition(GUI.ACTION action, int height, int width) {
+    public void reversePosition(GUI.ACTION direction, Position position, int width, int height) {
         int newX = position.getX();
         int newY = position.getY();
 
-        switch (action) {
+        switch (direction) {
             case RIGHT:
-                newX = 0;  // Move to the leftmost position in the new room
+                newX = width - newX;  // Move to the leftmost position in the new room
                 break;
             case LEFT:
-                newX = width - 1;  // Move to the rightmost position in the new room
+                newX = width - (2 + newX);  // Move to the rightmost position in the new room
                 break;
             case UP:
-                newY = height - 1;  // Move to the bottommost position in the new room
+                newY = height - 4;  // Move to the bottommost position in the new room
                 break;
             case DOWN:
-                newY = 0;  // Move to the topmost position in the new room
+                newY = 1;  // Move to the topmost position in the new room
                 break;
         }
 
@@ -117,6 +117,5 @@ public class Winston extends Element {
 
         return this.interacted;  // Assuming 'interacted' is a boolean property
     }
-
 }
 

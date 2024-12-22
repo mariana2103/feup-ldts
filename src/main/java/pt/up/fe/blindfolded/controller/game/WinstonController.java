@@ -11,7 +11,10 @@ import pt.up.fe.blindfolded.model.game.elements.winston.WalkingState;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 import pt.up.fe.blindfolded.model.game.elements.winston.WinstonDirection;
 import pt.up.fe.blindfolded.model.game.room.Room;
+import pt.up.fe.blindfolded.model.game.room.RoomRender;
+import pt.up.fe.blindfolded.states.GamePlayState;
 
+import java.awt.*;
 import java.io.IOException;
 
 public class WinstonController extends GameController {
@@ -24,28 +27,28 @@ public class WinstonController extends GameController {
     }
 
     @Override
-    public void step(Game game, GUI.ACTION action, long time) throws IOException {
+    public void step(Game game, GUI.ACTION action, long time) throws IOException, FontFormatException {
         System.out.println("Action received: " + action); // Debug print
 
         switch (action) {
             case UP -> {
                 moveWinston(WinstonDirection.UP);
-                updateWinstonPosition(0, -MOVEMENT_SPEED);
+                updateWinstonPosition(0, -MOVEMENT_SPEED, action, game);
                 winston.setNoInteracted();
             }
             case DOWN -> {
                 moveWinston(WinstonDirection.DOWN);
-                updateWinstonPosition(0, MOVEMENT_SPEED);
+                updateWinstonPosition(0, MOVEMENT_SPEED, action, game);
                 winston.setNoInteracted();
             }
             case LEFT -> {
                 moveWinston(WinstonDirection.LEFT);
-                updateWinstonPosition(-MOVEMENT_SPEED, 0);
+                updateWinstonPosition(-MOVEMENT_SPEED, 0, action, game);
                 winston.setNoInteracted();
             }
             case RIGHT -> {
                 moveWinston(WinstonDirection.RIGHT);
-                updateWinstonPosition(MOVEMENT_SPEED, 0);
+                updateWinstonPosition(MOVEMENT_SPEED, 0, action, game);
                 winston.setNoInteracted();
             }
             case NONE -> {
@@ -81,14 +84,20 @@ public class WinstonController extends GameController {
                 + ", State: " + winston.getState().getClass().getSimpleName());
     }
 
-    private void updateWinstonPosition(int deltaX, int deltaY) {
+    private void updateWinstonPosition(int deltaX, int deltaY, GUI.ACTION action, Game game) throws IOException, FontFormatException {
         //First get new position
         Position newPosition = new Position(
                 winston.getPosition().getX() + deltaX,
                 winston.getPosition().getY() + deltaY
         );
+        if (getModel().isDoor(newPosition) != null){
+            winston.setPosition(newPosition);
+            winston.reversePosition(action, newPosition, getModel().getWidth(), getModel().getHeight());
+            game.setState(new GamePlayState(new RoomRender(getModel().isDoor(newPosition).getFileName()).createRoom(),game.getSpriteLoader()));
+        }
+
         //Is winston able to go to that position ? - through isValid Position()
-        if (isValidPosition(newPosition)) {
+        else if (isValidPosition(newPosition)) {
             winston.setPosition(newPosition);
         }
     }

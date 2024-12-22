@@ -99,23 +99,14 @@ public class Room {
         return false;  // If no tile exists at this position, it's not walkable
     }
 
-    /*
-    public boolean isObject(Position position) {
-        for (Tile tile : tiles){
-            if (tile.getPosition().equals(position)){
-                return false;
+    public Door isDoor(Position position) {
+        for (Door door : doors){
+            if (door.getPosition().equals(position)){
+                return door;
             }
         }
-        return true;
+        return null;
     }
-
-
-    public boolean isNPC(Position position) {
-        for (NPC npc : nPCs)
-            if (npc.getPosition().equals(position))
-                return true;
-        return false;
-    }*/
 
     public int getWidth() {
         return width;
@@ -209,6 +200,7 @@ public class Room {
     public List<Door> getDoors() {
         return this.doors;
     }
+
     public void setDoors(List<Door> doors) {
         this.doors = doors;
     }
