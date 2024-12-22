@@ -9,6 +9,7 @@ import pt.up.fe.blindfolded.viewer.SpriteLoader;
 import pt.up.fe.blindfolded.viewer.element.WinstonViewer;
 
 
+import java.awt.*;
 import java.io.IOException;
 import java.util.Arrays;
 
@@ -28,7 +29,7 @@ public class RoomController extends GameController {
         //this.npcObjectController = new NPCController(room);
     }
 
-    public void step(Game game, LanternaGUI.ACTION action, long time) throws IOException {
+    public void step(Game game, LanternaGUI.ACTION action, long time) throws IOException, FontFormatException {
         if (action == LanternaGUI.ACTION.QUIT)
             game.setState(new MenuState(new Menu("Menu", Arrays.asList("Restart", "Exit")),game.getSpriteLoader()));
         else {

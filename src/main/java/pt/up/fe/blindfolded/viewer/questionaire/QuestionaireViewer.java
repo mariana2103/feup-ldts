@@ -1,10 +1,12 @@
 package pt.up.fe.blindfolded.viewer.questionaire;
 
 
-import pt.up.fe.blindfolded.gui.LanternaGUI;
+import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.questionaire.Questionaire;
-import pt.up.fe.blindfolded.viewer.Viewer;
+import pt.up.fe.blindfolded.viewer.StateViewer;
+import pt.up.fe.blindfolded.viewer.ViewerManager;
+import pt.up.fe.blindfolded.viewer.menu.EntryViewer;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -12,9 +14,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class QuestionaireViewer extends Viewer<Questionaire> {
-    public QuestionaireViewer(Questionaire questionaire) throws IOException {
+public class QuestionaireViewer<T extends Questionaire> extends StateViewer<T> {
+    private final EntryViewer entryViewer;
+
+    public QuestionaireViewer(T questionaire, ViewerManager viewerManager) throws IOException {
         super(questionaire);
+        this.entryViewer = viewerManager.getEntryViewer();
         loadQuestionFromFile("src/main/resources/text/questions.txt");
     }
 
@@ -65,20 +70,19 @@ public class QuestionaireViewer extends Viewer<Questionaire> {
         }
     }
 
-
-
     @Override
-    public void drawElements(LanternaGUI lanternaGUI) {
-        lanternaGUI.paintBackground("#eef5ed");
-        lanternaGUI.drawText(new Position(5, 5), getModel().getQuestion() + getModel().getCorrect(), "#6a9176","#eef5ed");
-
+    public void draw(GUI gui) throws IOException {
+        gui.clear();
+        drawBackgroundAndFrame(gui, StateViewer.frameColor, StateViewer.backgroundColor);
+        entryViewer.draw(new Position(5, 30), getModel().getQuestion(), StateViewer.notSelectedColor, gui,2);
         for (int i = 0; i < getModel().getNumberAnswers(); i++)
-            lanternaGUI.drawText(
-                    new Position(5, 7 + i),
+            entryViewer.draw(
+                    new Position(20, 60 + (i * 30)),
                     getModel().getAnswer(i),
-                    getModel().isSelected(i) ? "#6a9176" : "#94b39d","#eef5ed");
-
-        lanternaGUI.drawText(new Position(5, 13), "♥".repeat(Questionaire.getlives()), "#631015","#eef5ed");
-
+                    getModel().isSelected(i) ? StateViewer.selectedColor : StateViewer.notSelectedColor,
+                    gui,
+                    2);
+        entryViewer.draw(new Position(100, 180), "♥", StateViewer.Red, gui,2);
+        gui.refresh();
     }
 }

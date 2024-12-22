@@ -15,6 +15,9 @@ public class Sprite {
 
     public Sprite (String Location) throws IOException {
         URL reference = getClass().getClassLoader().getResource(Location);
+        if (reference == null) {
+            throw new IOException("Resource not found: " + Location);
+        }
         this.image = ImageIO.read(Objects.requireNonNull(reference));
     }
 

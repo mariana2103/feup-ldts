@@ -20,6 +20,11 @@ public interface GUI {
 
     void drawPixel(double x, double y, TextColor color);
 
+    int getWidth();
+    int getHeight();
+
+    void drawRectangle(double x, double y, int width, int height, TextColor frameColor);
+
     enum ACTION {UP, RIGHT, DOWN, LEFT, NONE, QUIT, SELECT,INTERACT}
 
 }
