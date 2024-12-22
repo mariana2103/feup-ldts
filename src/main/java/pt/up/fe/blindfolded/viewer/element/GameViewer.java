@@ -1,39 +1,39 @@
 package pt.up.fe.blindfolded.viewer.element;
 
 
+import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.gui.LanternaGUI;
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.Element;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 import pt.up.fe.blindfolded.model.game.room.Room;
-import pt.up.fe.blindfolded.viewer.Viewer;
+import pt.up.fe.blindfolded.viewer.StateViewer;
 import pt.up.fe.blindfolded.viewer.ViewerManager;
 
 
 import java.io.IOException;
 import java.util.List;
 
-public class GameViewer extends Viewer<Room> {
+
+public class GameViewer<T extends Room> extends StateViewer<T> {
     private final TileViewer tileViewer;
     private final WallViewer wallViewer;
     private final WinstonViewer winstonViewer;
     private final DogViewer dogViewer;
     private final GhostViewer ghostViewer;
     private long frameCount = 0;
-    private final NPCViewer npcViewer;
     private final LockViewer lockViewer;
     private final KeyViewer keyViewer;
 
 
     //constructor
-    public GameViewer(Room room, ViewerManager viewerManager) {
+    public GameViewer(T room, ViewerManager viewerManager) {
         super(room);
         this.tileViewer = viewerManager.getTileViewer();
         this.wallViewer = viewerManager.getWallViewer();
         this.winstonViewer = viewerManager.getWinstonViewer();
         this.dogViewer = viewerManager.getDogViewer();
         this.ghostViewer = viewerManager.getGhostViewer();
-        this.npcViewer = viewerManager.getNpcViewer();
         this.lockViewer = viewerManager.getLockViewer();
         this.keyViewer = viewerManager.getKeyViewer();
     }
@@ -49,12 +49,18 @@ public class GameViewer extends Viewer<Room> {
     }
 
     @Override
+    public void draw(GUI lanternaGUI) throws IOException {
+        lanternaGUI.clear();
+        drawElements((LanternaGUI) lanternaGUI);
+        lanternaGUI.refresh();
+    }
+
+
     public void drawElements(LanternaGUI lanternaGUI) {
         iterateAndDraw(lanternaGUI, getModel().getTiles(), tileViewer);
         iterateAndDraw(lanternaGUI, getModel().getWalls(), wallViewer);
         iterateAndDraw(lanternaGUI, getModel().getDogs(), dogViewer);
         iterateAndDraw(lanternaGUI, getModel().getGhosts(), ghostViewer);
-        //iterateAndDraw(lanternaGUI, getModel().getNPCs(), npcViewer);
         iterateAndDraw(lanternaGUI, getModel().getKeys(), keyViewer);
         iterateAndDraw(lanternaGUI, getModel().getLocks(), lockViewer);
         drawElement(lanternaGUI, getModel().getWinston(), winstonViewer);

@@ -11,6 +11,7 @@ public abstract class StateViewer<T> {
     public static final TextColor backgroundColor = new TextColor.RGB(98, 84, 88);
     public static final TextColor frameColor = new TextColor.RGB(251, 251, 215);
     protected static TextColor Red = new TextColor.RGB(99, 16, 21);
+    protected static TextColor Green = new TextColor.RGB(2,100,2);
     private final T model;
 
     public StateViewer(T model) {

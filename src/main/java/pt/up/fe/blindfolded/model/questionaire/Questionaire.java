@@ -4,7 +4,7 @@ import java.util.List;
 
 public class Questionaire {
     private static int lives = 3;
-    private String question;
+    private List<String> question;
     private List<String> answers;
     private int currentAnswer = 0;
     private static int currentquestion = 0;
@@ -66,12 +66,13 @@ public class Questionaire {
         return this.correctAnswer;
     }
 
-    public String getQuestion() {
+    public List<String> getQuestion() {
         return this.question;
     }
 
     public void setQuestion(String line) {
-        this.question = line;
+
+        this.question = List.of(line.split("/"));
     }
 
     public String getAnswer(int i) {

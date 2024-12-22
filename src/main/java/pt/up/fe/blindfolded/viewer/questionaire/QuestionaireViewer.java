@@ -7,6 +7,7 @@ import pt.up.fe.blindfolded.model.questionaire.Questionaire;
 import pt.up.fe.blindfolded.viewer.StateViewer;
 import pt.up.fe.blindfolded.viewer.ViewerManager;
 import pt.up.fe.blindfolded.viewer.menu.EntryViewer;
+import pt.up.fe.blindfolded.viewer.menu.LifeViewer;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -16,10 +17,13 @@ import java.util.List;
 
 public class QuestionaireViewer<T extends Questionaire> extends StateViewer<T> {
     private final EntryViewer entryViewer;
+    private final LifeViewer lifeViewer;
 
     public QuestionaireViewer(T questionaire, ViewerManager viewerManager) throws IOException {
         super(questionaire);
         this.entryViewer = viewerManager.getEntryViewer();
+
+        this.lifeViewer = viewerManager.getLifeViewer();
         loadQuestionFromFile("src/main/resources/text/questions.txt");
     }
 
@@ -74,15 +78,22 @@ public class QuestionaireViewer<T extends Questionaire> extends StateViewer<T> {
     public void draw(GUI gui) throws IOException {
         gui.clear();
         drawBackgroundAndFrame(gui, StateViewer.frameColor, StateViewer.backgroundColor);
-        entryViewer.draw(new Position(5, 30), getModel().getQuestion(), StateViewer.notSelectedColor, gui,2);
-        for (int i = 0; i < getModel().getNumberAnswers(); i++)
+        for (int i = 0; i < getModel().getQuestion().size() ; i++)
             entryViewer.draw(
                     new Position(20, 60 + (i * 30)),
+                    getModel().getQuestion().get(i),
+                    StateViewer.notSelectedColor,
+                    gui,
+                    1);
+        for (int i = 0; i < getModel().getNumberAnswers(); i++)
+            entryViewer.draw(
+                    new Position(40, 60 + ((i + 2) * 30)),
                     getModel().getAnswer(i),
                     getModel().isSelected(i) ? StateViewer.selectedColor : StateViewer.notSelectedColor,
                     gui,
-                    2);
-        entryViewer.draw(new Position(100, 180), "♥", StateViewer.Red, gui,2);
+                    1);
+        for (int i = 0; i < Questionaire.getlives(); i++)
+            lifeViewer.draw(gui,14 - i, 14 );
         gui.refresh();
     }
 }

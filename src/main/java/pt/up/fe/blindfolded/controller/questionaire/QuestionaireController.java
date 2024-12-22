@@ -35,7 +35,7 @@ public class QuestionaireController extends Controller<Questionaire> {
                 else{
                     Questionaire.decreaselives();
                     //Depending on if the player has lives left or if he finished the questionaire it shows different things on the screen
-                    if (Questionaire.nolives()) game.setState(new MenuState(new Menu("YOU LOST", Arrays.asList("Restart", "Exit")),game.getSpriteLoader()));
+                    if (Questionaire.nolives()) game.setState(new MenuState(new Menu("YOU LOST", Arrays.asList("Retry", "Exit")),game.getSpriteLoader()));
                     else if (Questionaire.isfinished()) game.setState(new MenuState(new Menu("YOU WON", Arrays.asList("Redo", "Exit")),game.getSpriteLoader()));
                     else game.setState(new QuestionaireState(new Questionaire(),game.getSpriteLoader()));
                 }

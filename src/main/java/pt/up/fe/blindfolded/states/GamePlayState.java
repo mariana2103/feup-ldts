@@ -5,7 +5,6 @@ import pt.up.fe.blindfolded.controller.game.RoomController;
 import pt.up.fe.blindfolded.model.game.room.Room;
 import pt.up.fe.blindfolded.viewer.SpriteLoader;
 import pt.up.fe.blindfolded.viewer.StateViewer;
-import pt.up.fe.blindfolded.viewer.Viewer;
 import pt.up.fe.blindfolded.viewer.ViewerManager;
 import pt.up.fe.blindfolded.viewer.element.GameViewer;
 
@@ -17,13 +16,9 @@ public class GamePlayState extends State<Room> {
         super(room,spriteLoader);
     }
 
-    protected Viewer<Room> getViewer(ViewerManager viewerManager) {
-        return new GameViewer(getModel(), viewerManager);
-    }
-
     @Override
     protected StateViewer<Room> createStateViewer(ViewerManager viewerManager) {
-        return null;
+        return new GameViewer<>(getModel(), viewerManager);
     }
 
     @Override

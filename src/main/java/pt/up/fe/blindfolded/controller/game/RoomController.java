@@ -31,7 +31,7 @@ public class RoomController extends GameController {
 
     public void step(Game game, LanternaGUI.ACTION action, long time) throws IOException, FontFormatException {
         if (action == LanternaGUI.ACTION.QUIT)
-            game.setState(new MenuState(new Menu("Menu", Arrays.asList("Restart", "Exit")),game.getSpriteLoader()));
+            game.setState(new MenuState(new Menu("Menu", Arrays.asList("Retry", "Exit")),game.getSpriteLoader()));
         else {
             winstonController.step(game, action, time);
             dogController.step(game, action, time);

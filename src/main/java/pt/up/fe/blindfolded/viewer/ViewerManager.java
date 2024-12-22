@@ -2,6 +2,7 @@ package pt.up.fe.blindfolded.viewer;
 
 import pt.up.fe.blindfolded.viewer.element.*;
 import pt.up.fe.blindfolded.viewer.menu.EntryViewer;
+import pt.up.fe.blindfolded.viewer.menu.LifeViewer;
 import pt.up.fe.blindfolded.viewer.menu.LogoViewer;
 import pt.up.fe.blindfolded.viewer.text.GameTextViewer;
 import pt.up.fe.blindfolded.viewer.text.TextViewer;
@@ -21,6 +22,7 @@ public class ViewerManager {
     private final EntryViewer EntryViewer;
     private final TextViewer TextViewer;
     private final LogoViewer LogoViewer;
+    private final LifeViewer LifeViewer;
 
 
     public ViewerManager(SpriteLoader spriteLoader) throws IOException, FontFormatException {
@@ -35,6 +37,7 @@ public class ViewerManager {
         this.TextViewer = new GameTextViewer();
         this.EntryViewer = new EntryViewer(this.TextViewer);
         this.LogoViewer = new LogoViewer(spriteLoader);
+        this.LifeViewer = new LifeViewer(spriteLoader);
     }
 
     public TileViewer getTileViewer() {
@@ -69,5 +72,9 @@ public class ViewerManager {
     }
     public TextViewer getTextViewer() {
         return TextViewer;
+    }
+
+    public LifeViewer getLifeViewer() {
+        return LifeViewer;
     }
 }

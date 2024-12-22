@@ -47,4 +47,10 @@ public class Menu {
     public int getNumberEntries() {
         return this.entries.size();
     }
+
+    public boolean isLogo() {
+        return !(text.equals("YOU LOST") || text.equals("YOU WON"));
+    }
+
+
 }

@@ -9,6 +9,7 @@ import pt.up.fe.blindfolded.viewer.StateViewer;
 import pt.up.fe.blindfolded.viewer.ViewerManager;
 
 import java.io.IOException;
+import java.util.Objects;
 
 public class MenuViewer<T extends Menu> extends StateViewer<T> {
     private final EntryViewer entryViewer;
@@ -31,7 +32,15 @@ public class MenuViewer<T extends Menu> extends StateViewer<T> {
                     getModel().isSelected(i) ? StateViewer.selectedColor : StateViewer.notSelectedColor,
                     gui,
                     3);
-        logoViewer.draw(gui, 5, 5);
+        if (getModel().isLogo()) {
+            logoViewer.draw(gui, 5, 5);
+        }
+        else if (Objects.equals(getModel().getText(), "YOU WON")){
+            entryViewer.draw(new Position(70, 120),getModel().getText(), StateViewer.Green, gui,3);
+        }
+        else if (Objects.equals(getModel().getText(), "YOU LOST")){
+            entryViewer.draw(new Position(70, 120),getModel().getText(), StateViewer.Red, gui,3);
+        }
         gui.refresh();
     }
 }

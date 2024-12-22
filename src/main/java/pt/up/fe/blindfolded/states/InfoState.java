@@ -5,7 +5,6 @@ import pt.up.fe.blindfolded.controller.info.InfoController;
 import pt.up.fe.blindfolded.model.lore.Info;
 import pt.up.fe.blindfolded.viewer.SpriteLoader;
 import pt.up.fe.blindfolded.viewer.StateViewer;
-import pt.up.fe.blindfolded.viewer.Viewer;
 import pt.up.fe.blindfolded.viewer.ViewerManager;
 import pt.up.fe.blindfolded.viewer.lore.InfoViewer;
 
