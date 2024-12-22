@@ -1,13 +1,11 @@
 package pt.up.fe.blindfolded.model.game.elements;
 
-public class InfoObject extends Object {
+public class InfoObject extends GameObject {
 
-    private final String info;
     private boolean readable = false;
 
     public InfoObject(int x, int y, char type, String info) {
-        super(x, y, type);
-        this.info = info;
+        super(x, y, type,info);
     }
 
     public void setReadable() {
@@ -18,7 +16,4 @@ public class InfoObject extends Object {
         readable = false;
     }
 
-    public String getInfo() {
-        return info;
-    }
 }
