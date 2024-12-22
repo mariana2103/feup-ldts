@@ -26,6 +26,9 @@ public class TileViewer implements ElementViewer<Tile> {
         tileMap.put('r', spriteLoader.getSprite("sprites/interior/tapete_top_right.png"));
         tileMap.put('u', spriteLoader.getSprite("sprites/interior/tapete_left_middle.png"));
         tileMap.put('v', spriteLoader.getSprite("sprites/interior/tapete_middle_right.png"));
+        tileMap.put('5', spriteLoader.getSprite("sprites/interior/tapete_meio_left.png"));
+        tileMap.put('6', spriteLoader.getSprite("sprites/interior/tapete_verde.png"));
+        tileMap.put('7', spriteLoader.getSprite("sprites/interior/tapete_meio_right.png"));
         //garden
         tileMap.put('H', spriteLoader.getSprite("sprites/garden/garden_ground_base.png"));
         tileMap.put('I', spriteLoader.getSprite("sprites/garden/garden_ground_grass.png"));
@@ -35,9 +38,6 @@ public class TileViewer implements ElementViewer<Tile> {
         tileMap.put('O', spriteLoader.getSprite("sprites/garden/fence_end_left.png"));
         tileMap.put('P', spriteLoader.getSprite("sprites/garden/fence_end_right.png"));
         tileMap.put('c', spriteLoader.getSprite("sprites/garden/hole.png"));
-
-        //test
-        tileMap.put('@', spriteLoader.getSprite("sprites/rabeta.png"));
 
     }
 
