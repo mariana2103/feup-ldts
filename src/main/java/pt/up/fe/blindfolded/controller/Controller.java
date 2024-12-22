@@ -3,6 +3,7 @@ package pt.up.fe.blindfolded.controller;
 import pt.up.fe.blindfolded.Game;
 import pt.up.fe.blindfolded.gui.GUI;
 
+import java.awt.*;
 import java.io.IOException;
 
 public abstract class Controller<T> {
@@ -16,5 +17,5 @@ public abstract class Controller<T> {
         return model;
     }
 
-    public abstract void step(Game game, GUI.ACTION action, long time) throws IOException;
+    public abstract void step(Game game, GUI.ACTION action, long time) throws IOException, FontFormatException;
 }

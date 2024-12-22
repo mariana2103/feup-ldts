@@ -8,8 +8,8 @@ import pt.up.fe.blindfolded.model.menu.Menu;
 import pt.up.fe.blindfolded.gui.LanternaGUI;
 import pt.up.fe.blindfolded.model.questionaire.Questionaire;
 import pt.up.fe.blindfolded.states.InfoState;
-import pt.up.fe.blindfolded.states.QuestionaireState;
 
+import java.awt.*;
 import java.io.IOException;
 
 public class MenuController extends Controller<Menu> {
@@ -18,7 +18,7 @@ public class MenuController extends Controller<Menu> {
     }
 
     @Override
-    public void step(Game game, LanternaGUI.ACTION action, long time) throws IOException {
+    public void step(Game game, LanternaGUI.ACTION action, long time) throws IOException, FontFormatException {
         switch (action) {
             case UP:
                 getModel().previousEntry();

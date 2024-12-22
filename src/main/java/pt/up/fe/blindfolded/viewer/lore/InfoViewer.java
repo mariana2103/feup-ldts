@@ -1,19 +1,22 @@
 package pt.up.fe.blindfolded.viewer.lore;
 
-import pt.up.fe.blindfolded.gui.LanternaGUI;
+import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.model.lore.Info;
 import pt.up.fe.blindfolded.model.Position;
-import pt.up.fe.blindfolded.viewer.Viewer;
+import pt.up.fe.blindfolded.viewer.StateViewer;
+import pt.up.fe.blindfolded.viewer.ViewerManager;
+import pt.up.fe.blindfolded.viewer.menu.EntryViewer;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
-public class InfoViewer extends Viewer<Info> {
-
-    public InfoViewer(Info info) {
+public class InfoViewer<T extends Info> extends StateViewer<T> {
+    private final EntryViewer entryViewer;
+    public InfoViewer(T info, ViewerManager viewerManager) {
         super(info);
-        loadLore("src/main/resources/text/lore.txt");
+        loadLore("src/main/resources/text/lore1.txt");
+        this.entryViewer = viewerManager.getEntryViewer();
 
     }
 
@@ -32,13 +35,20 @@ public class InfoViewer extends Viewer<Info> {
     }
 
     @Override
-    public void drawElements(LanternaGUI lanternaGUI) {
-
-        lanternaGUI.paintBackground("#eef5ed");
+    public void draw(GUI gui) throws IOException {
+        gui.clear();
+        drawBackgroundAndFrame(gui, StateViewer.frameColor, StateViewer.backgroundColor);
         // Draw the lore text starting at position (0, 0) to fill the whole page
         String[] lines = getModel().getLore().split("\n");
         for (int i = 0; i < lines.length; i++) {
-            lanternaGUI.drawText(new Position(0, i), lines[i], "#6a9176" ,"#eef5ed");
+            entryViewer.draw(
+                    new Position(10, 10 + (i*15)),
+                    lines[i],
+                    StateViewer.notSelectedColor,
+                    gui,
+                    1);
+
         }
+        gui.refresh();
     }
 }

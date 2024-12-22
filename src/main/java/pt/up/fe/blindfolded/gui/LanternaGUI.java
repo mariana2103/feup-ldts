@@ -1,12 +1,13 @@
 package pt.up.fe.blindfolded.gui;
 
+import com.googlecode.lanterna.TerminalPosition;
+import com.googlecode.lanterna.screen.Screen;
 import pt.up.fe.blindfolded.model.Position;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
-import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
@@ -20,6 +21,8 @@ import java.net.URISyntaxException;
 
 public class LanternaGUI implements GUI {
     private final Screen screen;
+    private int width;
+    private int height;
 
     public LanternaGUI(Screen screen) {
         this.screen = screen;
@@ -29,6 +32,8 @@ public class LanternaGUI implements GUI {
         AWTTerminalFontConfiguration fontConfig = loadFont();
         Terminal terminal = createTerminal(width, height, fontConfig);
         this.screen = createScreen(terminal);
+        this.width = width;
+        this.height = height;
     }
 
     private Screen createScreen(Terminal terminal) throws IOException {
@@ -50,7 +55,7 @@ public class LanternaGUI implements GUI {
     }
 
     private AWTTerminalFontConfiguration loadFont() throws IOException, FontFormatException {
-        InputStream fontStream = getClass().getClassLoader().getResourceAsStream("fonts/square.ttf");
+        InputStream fontStream = getClass().getClassLoader().getResourceAsStream("fonts/font.otf");
         if (fontStream == null) {
             throw new FileNotFoundException("Font file 'fonts/cutefont.ttf' not found!");
         }
@@ -59,7 +64,7 @@ public class LanternaGUI implements GUI {
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         ge.registerFont(font);
 
-        Font loadedFont = font.deriveFont(Font.PLAIN, 2); //25
+        Font loadedFont = font.deriveFont(Font.PLAIN, 2);
         return AWTTerminalFontConfiguration.newInstance(loadedFont);
     }
 
@@ -95,7 +100,6 @@ public class LanternaGUI implements GUI {
         drawCharacter(position.getX(), position.getY(), 'I', "#CC0000","#eef5ed");
     }
 
-    //public void drawNPC(Position position) {drawCharacter(position.getX(), position.getY(), 'N', "#FFFFFF","#eef5ed");}
 
     public void drawKey(Position position) {drawCharacter(position.getX(), position.getY(), 'K', "#9dbf9d","#eef5ed");}
 
@@ -148,6 +152,26 @@ public class LanternaGUI implements GUI {
         TextGraphics tg = screen.newTextGraphics();
         tg.setBackgroundColor(color);
         tg.setCharacter((int) x, (int) y, ' ');
+    }
+
+    @Override
+    public int getWidth() {
+
+        return width;
+    }
+
+    @Override
+    public int getHeight() {
+        return height;
+    }
+
+    @Override
+    public void drawRectangle(double x, double y, int width, int height, TextColor color) {
+        if (width > 0 && height > 0) {
+            TextGraphics tg = screen.newTextGraphics();
+            tg.setBackgroundColor(color);
+            tg.fillRectangle(new TerminalPosition((int) x, (int) y), new TerminalSize(width, height), ' ');
+        }
     }
 
     @Override

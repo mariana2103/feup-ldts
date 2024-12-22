@@ -1,7 +1,13 @@
 package pt.up.fe.blindfolded.viewer;
 
 import pt.up.fe.blindfolded.viewer.element.*;
+import pt.up.fe.blindfolded.viewer.menu.EntryViewer;
+import pt.up.fe.blindfolded.viewer.menu.LifeViewer;
+import pt.up.fe.blindfolded.viewer.menu.LogoViewer;
+import pt.up.fe.blindfolded.viewer.text.GameTextViewer;
+import pt.up.fe.blindfolded.viewer.text.TextViewer;
 
+import java.awt.*;
 import java.io.IOException;
 
 public class ViewerManager {
@@ -13,9 +19,13 @@ public class ViewerManager {
     private final NPCViewer npcViewer;
     private final KeyViewer KeyViewer;
     private final LockViewer LockViewer;
+    private final EntryViewer EntryViewer;
+    private final TextViewer TextViewer;
+    private final LogoViewer LogoViewer;
+    private final LifeViewer LifeViewer;
 
 
-    public ViewerManager(SpriteLoader spriteLoader) throws IOException {
+    public ViewerManager(SpriteLoader spriteLoader) throws IOException, FontFormatException {
         this.tileViewer = new TileViewer(spriteLoader);
         this.wallViewer = new WallViewer(spriteLoader);
         this.winstonViewer = new WinstonViewer(spriteLoader);
@@ -24,6 +34,10 @@ public class ViewerManager {
         this.npcViewer = new NPCViewer();
         this.KeyViewer = new KeyViewer();
         this.LockViewer = new LockViewer();
+        this.TextViewer = new GameTextViewer();
+        this.EntryViewer = new EntryViewer(this.TextViewer);
+        this.LogoViewer = new LogoViewer(spriteLoader);
+        this.LifeViewer = new LifeViewer(spriteLoader);
     }
 
     public TileViewer getTileViewer() {
@@ -48,5 +62,19 @@ public class ViewerManager {
     }
 
     public KeyViewer getKeyViewer() { return  KeyViewer;
+    }
+
+    public EntryViewer getEntryViewer() {
+        return EntryViewer;
+    }
+    public LogoViewer getLogoViewer() {
+        return LogoViewer;
+    }
+    public TextViewer getTextViewer() {
+        return TextViewer;
+    }
+
+    public LifeViewer getLifeViewer() {
+        return LifeViewer;
     }
 }

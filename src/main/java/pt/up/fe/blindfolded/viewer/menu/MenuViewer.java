@@ -1,25 +1,47 @@
 package pt.up.fe.blindfolded.viewer.menu;
 
 
-import pt.up.fe.blindfolded.gui.LanternaGUI;
+
+import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.model.menu.Menu;
 import pt.up.fe.blindfolded.model.Position;
-import pt.up.fe.blindfolded.viewer.Viewer;
+import pt.up.fe.blindfolded.viewer.StateViewer;
+import pt.up.fe.blindfolded.viewer.ViewerManager;
 
-public class MenuViewer extends Viewer<Menu> {
-    public MenuViewer(Menu menu) {
+import java.io.IOException;
+import java.util.Objects;
+
+public class MenuViewer<T extends Menu> extends StateViewer<T> {
+    private final EntryViewer entryViewer;
+    private final LogoViewer logoViewer;
+
+    public MenuViewer(T menu, ViewerManager viewerManager) {
         super(menu);
+        this.entryViewer = viewerManager.getEntryViewer();
+        this.logoViewer = viewerManager.getLogoViewer();
     }
 
     @Override
-    public void drawElements(LanternaGUI lanternaGUI) {
-        lanternaGUI.paintBackground("#eef5ed");
-        lanternaGUI.drawText(new Position(5, 5), getModel().getText(), "#6a9176","#eef5ed");
-
+    public void draw(GUI gui) throws IOException {
+        gui.clear();
+        drawBackgroundAndFrame(gui, StateViewer.frameColor, StateViewer.backgroundColor);
         for (int i = 0; i < getModel().getNumberEntries(); i++)
-            lanternaGUI.drawText(
-                    new Position(5, 7 + i),
+            entryViewer.draw(
+                    new Position(85, 160 + (i*30)),
                     getModel().getEntry(i),
-                    getModel().isSelected(i) ? "#6a9176" : "#94b39d","#eef5ed");
+                    getModel().isSelected(i) ? StateViewer.selectedColor : StateViewer.notSelectedColor,
+                    gui,
+                    3);
+        if (getModel().isLogo()) {
+            logoViewer.draw(gui, 5, 5);
+        }
+        else if (Objects.equals(getModel().getText(), "YOU WON")){
+            entryViewer.draw(new Position(70, 120),getModel().getText(), StateViewer.Green, gui,3);
+        }
+        else if (Objects.equals(getModel().getText(), "YOU LOST")){
+            entryViewer.draw(new Position(70, 120),getModel().getText(), StateViewer.Red, gui,3);
+        }
+        gui.refresh();
     }
 }
+

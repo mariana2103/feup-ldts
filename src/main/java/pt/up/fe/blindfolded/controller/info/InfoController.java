@@ -11,6 +11,7 @@ import pt.up.fe.blindfolded.model.questionaire.Questionaire;
 import pt.up.fe.blindfolded.states.GamePlayState;
 import pt.up.fe.blindfolded.states.QuestionaireState;
 
+import java.awt.*;
 import java.io.IOException;
 
 public class InfoController extends Controller<Info> {
@@ -20,7 +21,7 @@ public class InfoController extends Controller<Info> {
     }
 
     @Override
-    public void step(Game game, LanternaGUI.ACTION action, long time) throws IOException {
+    public void step(Game game, LanternaGUI.ACTION action, long time) throws IOException, FontFormatException {
         if (action == GUI.ACTION.SELECT) {
             game.setState(new GamePlayState(new RoomRender("gardenleft").createRoom(),game.getSpriteLoader()));
         } else if (action == GUI.ACTION.INTERACT) {
