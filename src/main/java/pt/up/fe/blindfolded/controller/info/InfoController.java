@@ -22,7 +22,7 @@ public class InfoController extends Controller<Info> {
     @Override
     public void step(Game game, LanternaGUI.ACTION action, long time) throws IOException {
         if (action == GUI.ACTION.SELECT) {
-            game.setState(new GamePlayState(new RoomRender("livingroom").createRoom(),game.getSpriteLoader()));
+            game.setState(new GamePlayState(new RoomRender("gardenleft").createRoom(),game.getSpriteLoader()));
         } else if (action == GUI.ACTION.INTERACT) {
             game.setState(new QuestionaireState(new Questionaire(),game.getSpriteLoader()));
         }
