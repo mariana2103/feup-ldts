@@ -29,7 +29,9 @@ public class WinstonController extends GameController {
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException, FontFormatException {
         System.out.println("Action received: " + action); // Debug print
-
+        if (!hasInfoObject(getModel().getWinston().getPosition())) {
+            getModel().getWinston().setNoInfo();
+        }
         switch (action) {
             case UP -> {
                 moveWinston(WinstonDirection.UP);
@@ -116,7 +118,7 @@ public class WinstonController extends GameController {
         int[][] directions = {
 
                 {-1, -1}, {0, -1}, {1, -1}, // Upper row
-                {1, 0}, {-1, 0},  // Sides
+                {1, 0},{0, 0}, {-1, 0},  // Sides
                 {1, 1}, {0, 1}, {-1, 1}   // Lower row
         };
 
@@ -137,25 +139,27 @@ public class WinstonController extends GameController {
         return null;
     }
 
-    private void interactobject(Object object) {
-        if (object instanceof Key) {
-            getModel().getWinston().addInventory((Key) object);
-            ((Key) object).setUsed();
-        }
-        else if (object instanceof InfoObject) {
-            ((InfoObject) object).setReadable();
-        }
-        }
+    private boolean hasInfoObject(Position position) {
+        int[][] directions = {
 
-    private void startVelocityRestoreTimer() {
-        new Thread(() -> {
-            try {
-                Thread.sleep(60000); // Wait for 1 minute
-                winston.increasevelocity();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
+                {-1, -1}, {0, -1}, {1, -1}, // Upper row
+                {1, 0}, {0, 0}, {-1, 0},  // Sides
+                {1, 1}, {0, 1}, {-1, 1}   // Lower row
+        };
+        for (int[] direction : directions) {
+            Position adjacentPosition = new Position(
+                    position.getX() + direction[0],
+                    position.getY() + direction[1]
+            );
+
+            // Check if there is a Object at the adjacent position
+            if (getModel().getInfoObject(adjacentPosition) != null) {
+                getModel().getWinston().setInfo(getModel().getInfoObject(adjacentPosition).getInfo());
+                return true;
+
             }
-        }).start();
+        }
+        return false;
     }
 }
 

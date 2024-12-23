@@ -1,6 +1,3 @@
-#########Garden1 (o do meio) - o atual avg_garden
-Buracos (c) :
-$ Multiple freshly made holes in the garden ground...
 
 #######Garden da esquerda (com a Caixa) - o atual garden_middle
 nos buracos:

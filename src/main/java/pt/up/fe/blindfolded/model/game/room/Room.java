@@ -224,15 +224,19 @@ public class Room {
     }
 
     public GameObject getObject(Position position) {
-        for (InfoObject infoObject: infoObjects)
-            if (infoObject.getPosition().equals(position))
-                return infoObject;
         for (Lock lock : locks)
             if (lock.getPosition().equals(position))
                 return lock;
         for (Key key: keys)
             if (key.getPosition().equals(position))
                 return key;
+        return null;
+
+    }
+    public InfoObject getInfoObject(Position position) {
+        for (InfoObject info : infoObjects)
+            if (info.getPosition().equals(position))
+                return info;
         return null;
 
     }

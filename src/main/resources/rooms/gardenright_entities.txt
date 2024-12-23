@@ -18,3 +18,15 @@ D 16 17 1
 D 16 18 1
 D 16 19 1
 D 16 20 1
+I 4 5 0
+"Big hole in the ground."
+I 6 5 0
+"Big hole in the ground."
+I 5 5 0
+"Big hole in the ground."
+I 4 4 0
+"Big hole in the ground."
+K 5 5 1
+K 12 13 2
+I 12 13 0
+"Moving boxes."

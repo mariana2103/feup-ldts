@@ -78,8 +78,15 @@ public class GameViewer<T extends Room> extends StateViewer<T> {
             }
         }
         else if (getModel().getWinston().isInteractable()){
-            entryViewer.draw(new Position(20, 270),
+            entryViewer.draw(new Position(20, 290),
                     "Press 'E' to interact",
+                    StateViewer.GameTextColor,
+                    lanternaGUI,
+                    1);
+        }
+        if (getModel().getWinston().hasInfo() != null){
+            entryViewer.draw(new Position(20, 260),
+                    getModel().getWinston().hasInfo(),
                     StateViewer.GameTextColor,
                     lanternaGUI,
                     1);

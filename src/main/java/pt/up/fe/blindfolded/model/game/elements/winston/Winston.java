@@ -5,6 +5,7 @@ import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.Element;
 import pt.up.fe.blindfolded.model.game.elements.GameObject;
 import pt.up.fe.blindfolded.model.game.elements.Key;
+import pt.up.fe.blindfolded.model.lore.Info;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +17,7 @@ public class Winston extends Element {
     private WinstonState currentState; //State is IDLE or WALKING
     private WinstonDirection currentDirection;//Direction is RIGHT, LEFT, UP OR DOWN
     private String interacted = null;
+    private String info = null;
 
     //Constructs an initial idle winston
     public Winston(int x, int y) {
@@ -116,6 +118,16 @@ public class Winston extends Element {
     public String isInteracted() {
 
         return this.interacted;  // Assuming 'interacted' is a boolean property
+    }
+
+    public String hasInfo() {
+        return this.info;
+    }
+    public void setInfo(String info) {
+        this.info = info;
+    }
+    public void setNoInfo() {
+        this.info = null;
     }
 }
 
