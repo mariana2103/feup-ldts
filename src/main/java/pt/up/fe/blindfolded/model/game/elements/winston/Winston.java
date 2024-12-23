@@ -3,8 +3,9 @@ package pt.up.fe.blindfolded.model.game.elements.winston;
 import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.Element;
-import pt.up.fe.blindfolded.model.game.elements.GameObject;
 import pt.up.fe.blindfolded.model.game.elements.Key;
+import pt.up.fe.blindfolded.model.game.elements.Object;
+import pt.up.fe.blindfolded.model.game.elements.Tile;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,10 +13,9 @@ import java.util.List;
 public class Winston extends Element {
     private  int velocity;
     private boolean interactable = false;
-    private static List<GameObject> inventory = new ArrayList<>();
+    private static List<Object> inventory = new ArrayList<>();
     private WinstonState currentState; //State is IDLE or WALKING
     private WinstonDirection currentDirection;//Direction is RIGHT, LEFT, UP OR DOWN
-    private String interacted = null;
 
     //Constructs an initial idle winston
     public Winston(int x, int y) {
@@ -106,17 +106,5 @@ public class Winston extends Element {
 
         this.position = new Position(newX, newY);
     }
-
-    public void setNoInteracted() {
-        this.interacted = null;  // Assuming 'interacted' is a boolean property
-    }
-    public void setInteracted(String info) {
-        this.interacted = info;  // Assuming 'interacted' is a boolean property
-    }
-    public String isInteracted() {
-
-        return this.interacted;  // Assuming 'interacted' is a boolean property
-    }
-
 }
 

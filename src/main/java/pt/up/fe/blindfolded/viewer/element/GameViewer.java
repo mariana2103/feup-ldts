@@ -9,7 +9,6 @@ import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 import pt.up.fe.blindfolded.model.game.room.Room;
 import pt.up.fe.blindfolded.viewer.StateViewer;
 import pt.up.fe.blindfolded.viewer.ViewerManager;
-import pt.up.fe.blindfolded.viewer.menu.EntryViewer;
 
 
 import java.io.IOException;
@@ -26,8 +25,6 @@ public class GameViewer<T extends Room> extends StateViewer<T> {
     private final LockViewer lockViewer;
     private final KeyViewer keyViewer;
 
-    private final EntryViewer entryViewer;
-
 
     //constructor
     public GameViewer(T room, ViewerManager viewerManager) {
@@ -39,7 +36,6 @@ public class GameViewer<T extends Room> extends StateViewer<T> {
         this.ghostViewer = viewerManager.getGhostViewer();
         this.lockViewer = viewerManager.getLockViewer();
         this.keyViewer = viewerManager.getKeyViewer();
-        this.entryViewer = viewerManager.getEntryViewer();
     }
 
     private <T extends Element> void iterateAndDraw(LanternaGUI lanternaGUI, List<T> elements, ElementViewer<T> viewer) {
@@ -68,22 +64,11 @@ public class GameViewer<T extends Room> extends StateViewer<T> {
         iterateAndDraw(lanternaGUI, getModel().getKeys(), keyViewer);
         iterateAndDraw(lanternaGUI, getModel().getLocks(), lockViewer);
         drawElement(lanternaGUI, getModel().getWinston(), winstonViewer);
-        if (getModel().getWinston().isInteracted() != null){
-            if (getModel().getWinston().isInteractable()){
-                entryViewer.draw(new Position(20,270),
-                        getModel() .getWinston().isInteracted(),
-                        StateViewer.GameTextColor,
-                        lanternaGUI,
-                        1);
-            }
-        }
-        else if (getModel().getWinston().isInteractable()){
-            entryViewer.draw(new Position(20, 270),
-                    "Press 'E' to interact",
-                    StateViewer.GameTextColor,
-                    lanternaGUI,
-                    1);
-        }
+
+
+        //Drawing interaction text (kinda random)
+        lanternaGUI.drawText(new Position(0, 0),
+                getModel().getWinston().isInteractable() ? "Press 'E' to interact" : "", "#FFD700","#eef5ed");
 
         Winston winston = getModel().getWinston();
         if (winston != null) {
