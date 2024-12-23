@@ -13,18 +13,18 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 
 ## List of implemented features:
 
-- **Connection of scenes** - The game has, essencially, 5 states (Menu Screen, Opening Scene, Exploration Gameplay,
-Questionaire Gameplay, and Final Screen(s)). We ensured gameplay flows smoothly throught these states according 
+- **Connection of scenes** - The game has, essencially, 4 states (Menu Screen(s), Opening Scene, Exploration Gameplay and
+Questionaire Gameplay. We ensured gameplay flows smoothly throught these states according 
 to player's input.
 - **Player control** - The player may move with the keyboard control (using W, A, S, D keys) and interact 
-with objects (E).
+with objects (E) and confirm choices using Enter.
 - **Collisions detection** - Collisions between different objects are verified. (Ex: Player, Walls, NPCs 
 (like Dog and Ghost)).
 - **Npc's interaction** - NPC's manipulate player's movement and its speed.
 - **Different locations** - During the Exploration Gameplay, the player has up to 6 interior and exterior 
-environments to explore and about 20+ unique objects to interact with and get information from.
-- **Object interaction** - The player is encouraged to interact with objects through (E), as he approaches an 
-interactable object, text pops up telling him to do so. Information about that object is then displayed in the same place when (E) is pressed.
+environments to explore and about 20+ unique objects to interact with and/or get information from.
+- **Object interaction** - Information about that objects is displayed when the player walks by them. The player is encouraged to interact with objects through (E), as he approaches an 
+interactable object, text pops up telling him to do so. 
 - **Location transition** - The player is able to move from a room/location to another smoothly.
 - **Animations** - Player movement is acknowledged through different character animation in all directions 
 (excluding diagonal), plus idle positions. All NPCs have different animations for different states.
@@ -33,6 +33,7 @@ the player gets to experience with other elements in the map, encouraging the fu
 - **Questionaire Implementation** - The knowledge acquired in the Exploration Gameplay is then tested through 
 a 10 question questionaire. The success in finishing the questinaire with less than 3 questions wrong is 
 what determines if the player "Won", and solved the case, or not.
+---
 - **RoomBuilder** - Class that's responsible for loading level data from text files formatted with specific characters. 
 It facilitates the creation of tiles and other elements needed for different scenes or levels. 
 Additionally, it simplifies making layout adjustments by editing the text files.
@@ -73,15 +74,27 @@ These classes interact with each other as depicted in the following UML diagram:
 #### The Pattern - State Pattern:
 The project applies the State Pattern, a behavioral design pattern that allows an object 
 to modify its behavior when its internal state changes.
+Through an abstract state class, this pattern allows us to represent the game states as its subclasses.
 
 #### Implementation
-**State Diagram**
+In terms of implementation, the code has 4 state subclasses that depict different game "moments", implementing each the 
+logic behind each state.
+- MenuState
+- OpeningSceneState
+- GameplayState
+- QuestionaireState
 
+These classes interact with each other as depicted in the following UML diagram:
+
+**State Diagram**
 <p >
-  <img src= "UML/GameState.png" style=" width = 80%;" alt="State"/>
+  <img src= "UML/states_blindfolded.png" style=" width = 80%;" alt="State"/>
 </p>
 
-**Note** : Theres an OpeningScene state between the 
+As you can see in the UML, a Menu that allows for a Start/Retry or Exiting 
+is (or can be called) from other states excluding OpeningSceneState. This means the states are 
+responsible for the state transitions, based on the user's input.
+If not called during the GameplayState, the game follows a smooth (Starting)Menu -> OpeningScene -> Gameplay -> Questionaire -> (End)Menu streamline.
 
 ---
 
