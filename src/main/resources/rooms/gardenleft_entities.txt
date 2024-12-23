@@ -1,3 +1,17 @@
+I 3 2 0
+"Dog house."
+"You found a dog leash!"
+I 4 4 0
+"Fresh holes on the ground..."
+I 11 5 0
+"Fresh holes on the ground..."
+I 12 9 0
+"Fresh holes on the ground..."
+I 3 7 0
+"Fresh holes on the ground..."
+I 12 11 0
+"Carrot Plantation"
+S 13 11 0
 D 0 1 1
 D 0 2 1
 D 0 3 1
@@ -18,4 +32,3 @@ D 0 17 1
 D 0 18 1
 D 0 19 1
 D 0 20 1
-I
