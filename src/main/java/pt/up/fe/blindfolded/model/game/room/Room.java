@@ -40,7 +40,6 @@ public class Room {
         if (winston == null){
             winston = new  Winston(8,14);
         }
-
     }
 
     //Checks collisions
