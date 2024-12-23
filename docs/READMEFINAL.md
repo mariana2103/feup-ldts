@@ -46,14 +46,12 @@ walls, any object that's visible and even NPC's.
   <img src="UML/GeneralUML.png" style = "width = 100%;" alt="General_UML"/>
 </p>
 
-**Note**: ElementViewer is an Interface, and is implemented in WinstonViewer (not PlayerViewer), TileViewer, and GameObjectViewer (instead of MobViewer and ObjectViewer). 
-
 ## DESIGN
 
 #### Problem in context - Code Stucture:
 The game deals with multiple different elements and classes with different purposes, different behaviour
 and different appearence. It also has different gamestates as discussed in the list of features. 
-As a way to keep all of this organized, easier to understand and modify, a few patterns were implemented.
+As a way to keep all of this organized, easier to understand, and modify, a few patterns were implemented.
 
 #### The Pattern - MVC:
 The project applies the Architectural Pattern, specifically the Model-View-Controller
@@ -69,15 +67,21 @@ These classes interact with each other as depicted in the following UML diagram:
   <img src= "UML/MVC.png" style = "width = 60%;" alt="MVC"/>
 </p>
 
---- 
-
+#### Consequences
+The MVC pattern cleanly separates concerns, which leads to better organization of the code. 
+The Model, View, and Controller have distinct responsibilities, making the game easier to understand and maintain, 
+more flexible, easier to test and debug, and most importantly in a group setting: allowing us as developers
+to work on one part of the system (e.g., the user interface) without affecting the others.
+However, we sometimes felt this separation introduced a new layer of complexity, as it increases the number of classes and 
+the interactions between them, that sometimes feelt forced.
+---
 #### The Pattern - State Pattern:
 The project applies the State Pattern, a behavioral design pattern that allows an object 
 to modify its behavior when its internal state changes.
 Through an abstract state class, this pattern allows us to represent the game states as its subclasses.
 
 #### Implementation
-In terms of implementation, the code has 4 state subclasses that depict different game "moments", implementing each the 
+In terms of implementation, the code has 4 state subclasses that depict different game "moments" (aka. states), implementing each the 
 logic behind each state.
 - MenuState
 - OpeningSceneState
@@ -91,12 +95,41 @@ These classes interact with each other as depicted in the following UML diagram:
   <img src= "UML/states_blindfolded.png" style=" width = 80%;" alt="State"/>
 </p>
 
-As you can see in the UML, a Menu that allows for a Start/Retry or Exiting 
+As depicted in the UML, a Menu that allows for a Start/Retry or Exiting 
 is (or can be called) from other states excluding OpeningSceneState. This means the states are 
 responsible for the state transitions, based on the user's input.
 If not called during the GameplayState, the game follows a smooth (Starting)Menu -> OpeningScene -> Gameplay -> Questionaire -> (End)Menu streamline.
 
+#### Consequences
+The State Pattern provides a clear and organized way of handling the game’s different states . 
+The behavior of the game changes as the state changes, and each state is encapsulated in its own class, resulting 
+in cleaner, more modular code where each state has its own responsibilities.
 ---
+#### Problem in Context
+In a game, the flow of the game’s execution often involves continuously updating the game state, processing user input,
+and rendering visual updates to the screen. Managing these operations in a structured and efficient way is crucial, 
+especially when it comes to ensuring smooth gameplay and responsiveness.
+
+#### The pattern
+The **Game Loop** Pattern handles the continuous flow of the game by executing a set of tasks in a loop.
+The pattern ensures that the game maintains a consistent update-render cycle, where the game’s 
+logic is updated in one cycle (logic and state updates), and the game’s display is updated in another (rendering).
+
+This loop generally involves three main stages:
+- **Input Handling**: Captures user input (keyboard, mouse, gamepad, etc.).
+- **Game Logic Update**: Updates the game state based on input, AI, physics, and other game mechanics.
+- **Rendering**: Redraws the game world based on the new game state, updating the visual display.
+
+#### Consequence
+
+The game loop ensures that input (like movement and item collection) is processed continuously. This means that the player receives immediate feedback based on their actions, leading to a smooth and interactive experience. However, since the loop runs repeatedly and checks for input and updates, performance could become a concern.
+
+#### Implementation
+
+<p >
+  <img src= "UML/GameLoop.png" style=" width = 30%;" alt="Game_loop"/>
+</p>
+
 
 #### Problem in Context
 
@@ -154,24 +187,6 @@ Nevertheless, it introduces complexity and an increase in the number of classes,
   <img src= "UML/GameState.png" style=" width = 80%;" alt="State"/>
 </p>
 
-
-#### Problem in Context
-
-In Blindfolded, the player is in a house and needs to move between rooms and  interact with objects.  When the player presses the interact key near an item, it is added to their inventory, and every change needs to update the state of the item and the room. 
-
-#### The pattern
-
-The **game loop** handles player movement and interactions, constantly checking for input. The game logic checks if any items have been collected, and if so, updates the state of other elements of the room. The loop also continuously updates the game world, rendering the player, items, and the room. It ensures that the player's progress is reflected in real-time.
-
-#### Consequence
-
-The game loop ensures that input (like movement and item collection) is processed continuously. This means that the player receives immediate feedback based on their actions, leading to a smooth and interactive experience. However, since the loop runs repeatedly and checks for input and updates, performance could become a concern.
-
-#### Implementation
-
-<p >
-  <img src= "UML/GameLoop.png" style=" width = 30%;" alt="Game_loop"/>
-</p>
 
 
 #### Problem in Context
