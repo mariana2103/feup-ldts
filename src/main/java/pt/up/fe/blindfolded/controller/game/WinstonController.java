@@ -27,7 +27,6 @@ public class WinstonController extends GameController {
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException, FontFormatException {
-        System.out.println("Action received: " + action); // Debug print
         if (!hasInfoObject(getModel().getWinston().getPosition())) {
             getModel().getWinston().setNoInformation();
         }
@@ -78,19 +77,13 @@ public class WinstonController extends GameController {
 
     private void moveWinston(WinstonDirection direction) {
         //moveWinston() is only responsible for updating state and direction, no Position is managed here
-        System.out.println("Move command received: " + direction);
         winston.setDirection(direction);
         winston.setState(new WalkingState(direction));
-        System.out.println("After move - Direction: " + winston.getCurrentDirection()
-                + ", State: " + winston.getState().getClass().getSimpleName());
     }
 
     private void stopWinston() {
-        System.out.println("Stop command received");
         WinstonDirection currentDir = winston.getCurrentDirection();
         winston.setState(new IdleState(currentDir));
-        System.out.println("After stop - Direction: " + winston.getCurrentDirection()
-                + ", State: " + winston.getState().getClass().getSimpleName());
     }
 
     private void updateWinstonPosition(int deltaX, int deltaY, GUI.ACTION action, Game game) throws IOException, FontFormatException {
@@ -169,16 +162,3 @@ public class WinstonController extends GameController {
         return false;
     }
 }
-
-/*private void updateWinstonState(){
-        Position currentPosition = winston.getPosition();
-        WinstonDirection direction = winston.getCurrentDirection();
-
-    @Override
-    public void step(Game game, GUI.ACTION action, long time) {
-        if (action == GUI.ACTION.UP) moveWinstonUp();
-        if (action == GUI.ACTION.RIGHT) moveWinstonRight();
-        if (action == GUI.ACTION.DOWN) moveWinstonDown();
-        if (action == GUI.ACTION.LEFT) moveWinstonLeft();
-    }
-} */
