@@ -15,7 +15,7 @@ public class InfoViewer<T extends Info> extends StateViewer<T> {
     private final EntryViewer entryViewer;
     public InfoViewer(T info, ViewerManager viewerManager) {
         super(info);
-        loadLore("src/main/resources/text/lore1.txt");
+        loadLore("src/main/resources/text/lore2.txt");
         this.entryViewer = viewerManager.getEntryViewer();
 
     }

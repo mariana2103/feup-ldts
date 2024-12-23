@@ -1,0 +1,15 @@
+I 2 10 0
+"You found Louises diary!"
+"October 19th: God, I’m so exhausted! Ever since I moved to Hollywood I haven't stopped working. This is too much for me. All the fame, attention, and work... It's just too much."
+I 9 11 0
+"Some undicifrable scribbles on the table."
+"Multiple wine and hard liquor opened bottles."
+I 8 11 0
+"Some undicifrable scribbles on the table."
+"Multiple wine and hard liquor opened bottles."
+I 6 3 0
+"A painting of flowers."
+I 9 3 0
+"Louise with someone."
+I 2 5 0
+"Some dry plants."

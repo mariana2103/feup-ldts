@@ -1,5 +1,6 @@
 package pt.up.fe.blindfolded.model.questionaire;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Questionaire {
@@ -92,6 +93,9 @@ public class Questionaire {
     }
 
     public void setAnswers(List<String> answers) {
-        this.answers = answers;
+        this.answers = new ArrayList<>();
+        for (String answer : answers) {
+            this.answers.addAll(List.of(answer.split("/")));
+        }
     }
 }
