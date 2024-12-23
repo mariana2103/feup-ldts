@@ -33,6 +33,9 @@ public class MenuController extends Controller<Menu> {
                     Questionaire.resetlives();
                     game.setState(new InfoState(new Info(),game.getSpriteLoader()));
                 }
+                if (getModel().isSelectedControl()){
+                    game.setState(new InfoState(new Info(),game.getSpriteLoader()));
+                }
         }
     }
 }

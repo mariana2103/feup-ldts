@@ -24,7 +24,6 @@ public class InfoObject extends Element implements GameObject {
 
     @Override
     public void setInfoUnlocked(String infoUnlocked) {
-
     }
 
     @Override
