@@ -1,3 +1,6 @@
+I 6 5 0
+"Big hole on the ground."
+"You found a shovel!"
 D 16 1 1
 D 16 2 1
 D 16 3 1
