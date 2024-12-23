@@ -19,6 +19,7 @@ import java.io.IOException;
 public class WinstonController extends GameController {
     private final Winston winston;
     private static final int NORMAL_SPEED = 1;
+    private Position lastValidPosition;
     private boolean isNearDog;
     private int moveCounter = 0;
     private static final int MOVE_THRESHOLD = 20; // ONLY MOVE EVRY 21 INPUTS WHN NEAR DOG
@@ -27,21 +28,22 @@ public class WinstonController extends GameController {
         super(room);
         this.winston = room.getWinston();
         this.isNearDog = false;
+        this.lastValidPosition = winston.getPosition();
     }
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException, FontFormatException {
-
         updateDogProximity();
 
         if (!hasInfoObject(getModel().getWinston().getPosition())) {
             getModel().getWinston().setNoInformation();
         }
 
-        if (isNearDog){
+        if (isNearDog) {
             moveCounter++;
         } else {
             moveCounter = 0;
+            lastValidPosition = winston.getPosition(); // Update last valid position when not near dog
         }
 
         switch (action) {
@@ -86,155 +88,157 @@ public class WinstonController extends GameController {
                 winston.setNoInteracted();
             }
             case NONE -> {
-                if (winston.getState() instanceof WalkingState) {
-                    stopWinston();
-                }
+                    if (winston.getState() instanceof WalkingState) {
+                        stopWinston();
+                    }
             }
             case INTERACT -> {
                 handleInteraction();
             }
         }
-        checkObjects(winston.getPosition());
+            checkObjects(winston.getPosition());
     }
 
-    private void moveWinston(WinstonDirection direction) {
-        //moveWinston() is only responsible for updating state and direction, no Position is managed here
-        winston.setDirection(direction);
-        winston.setState(new WalkingState(direction));
-    }
 
-    private void stopWinston() {
-        WinstonDirection currentDir = winston.getCurrentDirection();
-        winston.setState(new IdleState(currentDir));
-    }
-
-    private void updateWinstonPosition(int deltaX, int deltaY, GUI.ACTION action, Game game) throws IOException, FontFormatException {
-        //First get new position
-        Position newPosition = new Position(
-                winston.getPosition().getX() + deltaX,
-                winston.getPosition().getY() + deltaY
-        );
-        if (getModel().isDoor(newPosition) != null) {
-            winston.setPosition(newPosition);
-            winston.reversePosition(action, newPosition, getModel().getWidth(), getModel().getHeight());
-            game.setState(new GamePlayState(new RoomRender(getModel().isDoor(newPosition).getFileName()).createRoom(), game.getSpriteLoader()));
+        private void moveWinston (WinstonDirection direction){
+            //moveWinston() is only responsible for updating state and direction, no Position is managed here
+            winston.setDirection(direction);
+            winston.setState(new WalkingState(direction));
         }
 
-        //Is winston able to go to that position ? - through isValid(and ismpty()) Position()
-        else if (isValidPosition(newPosition)) {
-            winston.setPosition(newPosition);
+        private void stopWinston () {
+            WinstonDirection currentDir = winston.getCurrentDirection();
+            winston.setState(new IdleState(currentDir));
         }
-    }
 
-    private boolean isValidPosition(Position position) {
-        // Check room boundaries
-        if (position.getX() < 0 || position.getY() < 0) return false;
-        if (position.getX() >= getModel().getWidth() ||
-                position.getY() >= getModel().getHeight()) return false;
-
-        // Check if position is empty or has interactable object
-        return getModel().isEmpty(position);//|| getModel().isObject(position);
-    }
-
-    private GameObject checkObjects(Position position) {
-        int[][] directions = {
-
-                {-1, -1}, {0, -1}, {1, -1}, // Upper row
-                {1, 0}, {0, 0}, {-1, 0},  // Sides
-                {1, 1}, {0, 1}, {-1, 1}   // Lower row
-        };
-
-        for (int[] direction : directions) {
-            Position adjacentPosition = new Position(
-                    position.getX() + direction[0],
-                    position.getY() + direction[1]
+        private void updateWinstonPosition ( int deltaX, int deltaY, GUI.ACTION action, Game game) throws
+        IOException, FontFormatException {
+            //First get new position
+            Position newPosition = new Position(
+                    winston.getPosition().getX() + deltaX,
+                    winston.getPosition().getY() + deltaY
             );
+            if (getModel().isDoor(newPosition) != null) {
+                winston.setPosition(newPosition);
+                winston.reversePosition(action, newPosition, getModel().getWidth(), getModel().getHeight());
+                game.setState(new GamePlayState(new RoomRender(getModel().isDoor(newPosition).getFileName()).createRoom(), game.getSpriteLoader()));
+            }
 
-            // Check if there is a Object at the adjacent position
-            if (getModel().isObject(adjacentPosition)) {
-                getModel().getWinston().setInteractable();
-                return getModel().getObject(adjacentPosition);
-
+            //Is winston able to go to that position ? - through isValid(and ismpty()) Position()
+            else if (isValidPosition(newPosition)) {
+                winston.setPosition(newPosition);
             }
         }
-        getModel().getWinston().setNotInteractable();
-        return null;
-    }
 
-    private void updateDogProximity() {
-        Position currentPos = winston.getPosition();
-        isNearDog = false;
+        private boolean isValidPosition (Position position){
+            // Check room boundaries
+            if (position.getX() < 0 || position.getY() < 0) return false;
+            if (position.getX() >= getModel().getWidth() ||
+                    position.getY() >= getModel().getHeight()) return false;
 
-        // Check in a 3x3 area around Winston
-        for (int dx = +1; dx <= 1; dx++) {
-            for (int dy = +1; dy <= 1; dy++) {
-                if (dx == 0 && dy == 0) continue;
+            // Check if position is empty or has interactable object
+            return getModel().isEmpty(position);//|| getModel().isObject(position);
+        }
 
-                Position checkPos = new Position(
-                        currentPos.getX() + dx,
-                        currentPos.getY() + dy
+        private GameObject checkObjects (Position position){
+            int[][] directions = {
+
+                    {-1, -1}, {0, -1}, {1, -1}, // Upper row
+                    {1, 0}, {0, 0}, {-1, 0},  // Sides
+                    {1, 1}, {0, 1}, {-1, 1}   // Lower row
+            };
+
+            for (int[] direction : directions) {
+                Position adjacentPosition = new Position(
+                        position.getX() + direction[0],
+                        position.getY() + direction[1]
                 );
 
-                if (getModel().isDog(checkPos) != null) {
-                    isNearDog = true;
+                // Check if there is a Object at the adjacent position
+                if (getModel().isObject(adjacentPosition)) {
+                    getModel().getWinston().setInteractable();
+                    return getModel().getObject(adjacentPosition);
 
-                    // Move Winston back along -y axis
-                    Position newPos = new Position(currentPos.getX(), currentPos.getY() + 1);
-                    if (isValidPosition(newPos)) {
-                        winston.setPosition(newPos);
-                    }
-                    return;
+                }
+            }
+            getModel().getWinston().setNotInteractable();
+            return null;
+        }
+
+        private boolean hasInfoObject (Position position){
+            int[][] directions = {
+
+                    {-1, -1}, {0, -1}, {1, -1}, // Upper row
+                    {1, 0}, {0, 0}, {-1, 0},  // Sides
+                    {1, 1}, {0, 1}, {-1, 1}   // Lower row
+            };
+            for (int[] direction : directions) {
+                Position adjacentPosition = new Position(
+                        position.getX() + direction[0],
+                        position.getY() + direction[1]
+                );
+
+                // Check if there is a Object at the adjacent position
+                if (getModel().getInfoObject(adjacentPosition) != null) {
+                    getModel().getWinston().setInformation(getModel().getInfoObject(adjacentPosition).getInfo());
+                    return true;
+
+                }
+            }
+            return false;
+        }
+
+        private void handleInteraction () {
+            GameObject interactable = checkObjects(getModel().getWinston().getPosition());
+            if (interactable != null) {
+                winston.setInteracted(interactable);
+                winston.setInfo(interactable.getInfo());
+                winston.setInfoUnlocked(interactable.getInfoUnlocked());
+                interactable.interact();
+                if (!(interactable instanceof Lock)) {
+                    winston.addInventory(interactable);
                 }
             }
         }
-    }
 
-    private boolean hasInfoObject(Position position) {
-        int[][] directions = {
+        private void handleDogClash () {
+            Position currentPos = winston.getPosition();
 
-                {-1, -1}, {0, -1}, {1, -1}, // Upper row
-                {1, 0}, {0, 0}, {-1, 0},  // Sides
-                {1, 1}, {0, 1}, {-1, 1}   // Lower row
-        };
-        for (int[] direction : directions) {
-            Position adjacentPosition = new Position(
-                    position.getX() + direction[0],
-                    position.getY() + direction[1]
-            );
+            // Move Winston back along the -y axis
+            Position newPos = new Position(currentPos.getX(), currentPos.getY() + 3);
 
-            // Check if there is a Object at the adjacent position
-            if (getModel().getInfoObject(adjacentPosition) != null) {
-                getModel().getWinston().setInformation(getModel().getInfoObject(adjacentPosition).getInfo());
-                return true;
-
+            // Ensure the new position is valid
+            if (isValidPosition(newPos)) {
+                winston.setPosition(newPos);
+                System.out.println("Winston moved back to position: " + newPos.getX() + "," + newPos.getY());
+            } else {
+                System.out.println("Invalid position after clash. Winston remains in place.");
             }
         }
-        return false;
-    }
 
-    private void handleInteraction() {
-        GameObject interactable = checkObjects(getModel().getWinston().getPosition());
-        if (interactable != null) {
-            winston.setInteracted(interactable);
-            winston.setInfo(interactable.getInfo());
-            winston.setInfoUnlocked(interactable.getInfoUnlocked());
-            interactable.interact();
-            if (!(interactable instanceof Lock)) {
-                winston.addInventory(interactable);
+        private void updateDogProximity () {
+            Position currentPos = winston.getPosition();
+            isNearDog = false;
+
+            // Check in a 3x3 area around Winston
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dy = -1; dy <= 1; dy++) {
+                    if (dx == 0 && dy == 0) continue;
+
+                    Position checkPos = new Position(
+                            currentPos.getX() + dx,
+                            currentPos.getY() + dy
+                    );
+
+                    if (getModel().isDog(checkPos) != null) {
+                        System.out.println("Dog detected at position: " + checkPos.getX() + "," + checkPos.getY());
+                        isNearDog = true;
+                        return;
+                    }
+                }
             }
         }
+
+
     }
-
-    private void handleDogClash() {
-        Position currentPos = winston.getPosition();
-
-        // Move Winston back along the -y axis
-        Position newPos = new Position(currentPos.getX(), currentPos.getY() - 1);
-
-        // Ensure the new position is valid
-        if (isValidPosition(newPos)) {
-            winston.setPosition(newPos);
-        }
-    }
-}
 
