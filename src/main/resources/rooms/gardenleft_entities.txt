@@ -1,5 +1,6 @@
 I 3 2 0
 "Dog house."
+
 "You found a dog leash!"
 I 4 4 0
 "Fresh holes on the ground..."

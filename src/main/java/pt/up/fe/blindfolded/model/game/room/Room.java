@@ -30,6 +30,7 @@ public class Room {
     private List<Door> doors;
     private List<Shovel> shovels;
     private List<Vaccum> vaccums;
+    private List<Leash> leashes;
 
 
     public Room(int width, int height) {
@@ -37,7 +38,7 @@ public class Room {
         this.width = width;
         this.height = height;
         if (winston == null){
-            winston = new  Winston(5,5);
+            winston = new  Winston(8,14);
         }
 
     }
@@ -245,6 +246,10 @@ public class Room {
         this.vaccums = vaccums;
     }
 
+    public void setLeashes(List<Leash> leashes) {
+        this.leashes = leashes;
+    }
+
 
     /*public boolean isNPC(Position position) {
         for (NPC npc : nPCs)
@@ -277,6 +282,9 @@ public class Room {
         for (Shovel shovel: shovels)
             if (shovel.getPosition().equals(position))
                 return shovel;
+        for (Leash leash: leashes)
+            if (leash.getPosition().equals(position))
+                return leash;
         return null;
 
     }

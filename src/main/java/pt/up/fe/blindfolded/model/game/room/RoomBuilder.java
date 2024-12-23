@@ -21,7 +21,7 @@ public abstract class RoomBuilder {
         room.setLocks(createLocks());
         room.setShovels(createShovels());
         room.setVaccums(createVaccums());
-        room.set
+        room.setLeashes(createLeashes());
         room.setInfoObjects(createInfoObjects());
         room.setDoors(createDoors());
 
