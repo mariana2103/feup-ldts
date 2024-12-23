@@ -21,6 +21,7 @@ public abstract class RoomBuilder {
         room.setLocks(createLocks());
         room.setShovels(createShovels());
         room.setVaccums(createVaccums());
+        room.set
         room.setInfoObjects(createInfoObjects());
         room.setDoors(createDoors());
 
@@ -42,6 +43,8 @@ public abstract class RoomBuilder {
     protected abstract List<Lock> createLocks();
 
     protected abstract List<Key> createKeys();
+
+    protected abstract List<Leash> createLeashes();
 
     protected abstract List<Vaccum> createVaccums();
 
