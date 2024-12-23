@@ -19,15 +19,9 @@ import java.io.IOException;
 public class WinstonController extends GameController {
     private final Winston winston;
     private static final int NORMAL_SPEED = 1;
-    private static final double SLOW_FACTOR = 0.5;
     private boolean isNearDog;
     private int moveCounter = 0;
-    private static final int MOVE_THRESHOLD = 20; // ONLY MOVE EVRY 6 INPUTS WHN NEAR DOG
-    //private boolean canMove = true;
-    //private Thread movementDelayThread;
-    //private static final long MOVEMENT_DELAY = 300;
-    //private long lastMoveTime = 0;
-
+    private static final int MOVE_THRESHOLD = 20; // ONLY MOVE EVRY 21 INPUTS WHN NEAR DOG
 
     public WinstonController(Room room) {
         super(room);
@@ -56,6 +50,8 @@ public class WinstonController extends GameController {
                 if (!isNearDog || moveCounter >= MOVE_THRESHOLD) {
                     updateWinstonPosition(0, -NORMAL_SPEED, action, game);
                     moveCounter = 0;
+                } else {
+                    handleDogClash();
                 }
                 winston.setNoInteracted();
             }
@@ -64,6 +60,8 @@ public class WinstonController extends GameController {
                 if (!isNearDog || moveCounter >= MOVE_THRESHOLD) {
                     updateWinstonPosition(0, NORMAL_SPEED, action, game);
                     moveCounter = 0;
+                } else {
+                    handleDogClash();
                 }
                 winston.setNoInteracted();
             }
@@ -72,6 +70,8 @@ public class WinstonController extends GameController {
                 if (!isNearDog || moveCounter >= MOVE_THRESHOLD) {
                     updateWinstonPosition(-NORMAL_SPEED, 0, action, game);
                     moveCounter = 0;
+                } else {
+                    handleDogClash();
                 }
                 winston.setNoInteracted();
             }
@@ -80,6 +80,8 @@ public class WinstonController extends GameController {
                 if (!isNearDog || moveCounter >= MOVE_THRESHOLD) {
                     updateWinstonPosition(NORMAL_SPEED, 0, action, game);
                     moveCounter = 0;
+                } else {
+                    handleDogClash();
                 }
                 winston.setNoInteracted();
             }
@@ -118,7 +120,7 @@ public class WinstonController extends GameController {
             game.setState(new GamePlayState(new RoomRender(getModel().isDoor(newPosition).getFileName()).createRoom(), game.getSpriteLoader()));
         }
 
-        //Is winston able to go to that position ? - through isValid Position()
+        //Is winston able to go to that position ? - through isValid(and ismpty()) Position()
         else if (isValidPosition(newPosition)) {
             winston.setPosition(newPosition);
         }
@@ -159,34 +161,6 @@ public class WinstonController extends GameController {
         return null;
     }
 
-    /*private void startMovementDelayThread() {
-        canMove = false;
-        System.out.println("Starting movement delay");
-
-        new Thread(() -> {
-            try {
-                Thread.sleep(MOVEMENT_DELAY);
-                canMove = true;
-                System.out.println("Movement delay finished");
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                System.out.println("Movement delay interrupted");
-            }
-        }).start();
-    }
-
-    private void cleanupThreads() {
-        if (movementDelayThread != null) {
-            movementDelayThread.interrupt();
-            movementDelayThread = null;
-        }
-    }
-
-    // Add this to your existing dispose or cleanup method
-    public void dispose() {
-        cleanupThreads();
-    }*/
-
     private void updateDogProximity() {
         Position currentPos = winston.getPosition();
         isNearDog = false;
@@ -202,23 +176,18 @@ public class WinstonController extends GameController {
                 );
 
                 if (getModel().isDog(checkPos) != null) {
-                    System.out.println("Dog detected at position: " + checkPos.getX() + "," + checkPos.getY());
                     isNearDog = true;
 
                     // Move Winston back along -y axis
                     Position newPos = new Position(currentPos.getX(), currentPos.getY() + 1);
                     if (isValidPosition(newPos)) {
                         winston.setPosition(newPos);
-                    } else {
-                        System.out.println("Invalid position for movement. Winston stays in place.");
                     }
-
                     return;
                 }
             }
         }
     }
-
 
     private boolean hasInfoObject(Position position) {
         int[][] directions = {
@@ -253,6 +222,18 @@ public class WinstonController extends GameController {
             if (!(interactable instanceof Lock)) {
                 winston.addInventory(interactable);
             }
+        }
+    }
+
+    private void handleDogClash() {
+        Position currentPos = winston.getPosition();
+
+        // Move Winston back along the -y axis
+        Position newPos = new Position(currentPos.getX(), currentPos.getY() - 1);
+
+        // Ensure the new position is valid
+        if (isValidPosition(newPos)) {
+            winston.setPosition(newPos);
         }
     }
 }
