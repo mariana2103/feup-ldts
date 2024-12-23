@@ -80,20 +80,20 @@ public class QuestionaireViewer<T extends Questionaire> extends StateViewer<T> {
         drawBackgroundAndFrame(gui, StateViewer.frameColor, StateViewer.backgroundColor);
         for (int i = 0; i < getModel().getQuestion().size() ; i++)
             entryViewer.draw(
-                    new Position(20, 60 + (i * 30)),
+                    new Position(18, 65 + (i * 30)),
                     getModel().getQuestion().get(i),
                     StateViewer.notSelectedColor,
                     gui,
                     1);
         for (int i = 0; i < getModel().getNumberAnswers(); i++)
             entryViewer.draw(
-                    new Position(40, 60 + ((i + 2) * 30)),
+                    new Position(21, 58 + ((i + 2) * 30)),
                     getModel().getAnswer(i),
                     getModel().isSelected(i) ? StateViewer.selectedColor : StateViewer.notSelectedColor,
                     gui,
                     1);
         for (int i = 0; i < Questionaire.getlives(); i++)
-            lifeViewer.draw(gui,14 - i, 14 );
+            lifeViewer.draw(gui,3- i, 2);
         gui.refresh();
     }
 }

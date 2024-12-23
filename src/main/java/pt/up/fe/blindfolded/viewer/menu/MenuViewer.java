@@ -36,10 +36,10 @@ public class MenuViewer<T extends Menu> extends StateViewer<T> {
             logoViewer.draw(gui, 5, 5);
         }
         else if (Objects.equals(getModel().getText(), "YOU WON")){
-            entryViewer.draw(new Position(70, 120),getModel().getText(), StateViewer.Green, gui,3);
+            entryViewer.draw(new Position(76, 120),getModel().getText(), StateViewer.Green, gui,2);
         }
         else if (Objects.equals(getModel().getText(), "YOU LOST")){
-            entryViewer.draw(new Position(70, 120),getModel().getText(), StateViewer.Red, gui,3);
+            entryViewer.draw(new Position(76, 120),getModel().getText(), StateViewer.Red, gui,2);
         }
         gui.refresh();
     }
