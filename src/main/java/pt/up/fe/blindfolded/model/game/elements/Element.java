@@ -18,5 +18,4 @@ public abstract class Element {
 
     public void setX(int x) {this.position.setX(x);}
     public void setY(int y) {this.position.setY(y);}
-
 }

@@ -3,9 +3,8 @@ package pt.up.fe.blindfolded.controller.game;
 import pt.up.fe.blindfolded.Game;
 import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.model.Position;
-import pt.up.fe.blindfolded.model.game.elements.GameObject;
-import pt.up.fe.blindfolded.model.game.elements.InfoObject;
-import pt.up.fe.blindfolded.model.game.elements.Key;
+import pt.up.fe.blindfolded.model.game.elements.gameObjects.GameObject;
+import pt.up.fe.blindfolded.model.game.elements.gameObjects.Lock;
 import pt.up.fe.blindfolded.model.game.elements.winston.IdleState;
 import pt.up.fe.blindfolded.model.game.elements.winston.WalkingState;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
@@ -30,7 +29,7 @@ public class WinstonController extends GameController {
     public void step(Game game, GUI.ACTION action, long time) throws IOException, FontFormatException {
         System.out.println("Action received: " + action); // Debug print
         if (!hasInfoObject(getModel().getWinston().getPosition())) {
-            getModel().getWinston().setNoInfo();
+            getModel().getWinston().setNoInformation();
         }
         switch (action) {
             case UP -> {
@@ -60,9 +59,17 @@ public class WinstonController extends GameController {
             }
             case INTERACT -> {
                 GameObject interactable = checkObjects(getModel().getWinston().getPosition());
-                if (interactable!= null){
-                    winston.setInteracted(interactable.getInfo());
+                if (interactable != null){
+                    winston.setInteracted(interactable);
+                    winston.setInfo(interactable.getInfo());
+                    winston.setInfoUnlocked(interactable.getInfoUnlocked());
+                    interactable.interact();
+                    if (!(interactable instanceof Lock)) {
+                        winston.addInventory(interactable);
+                    }
+
                 }
+
             }
         }
 
@@ -154,7 +161,7 @@ public class WinstonController extends GameController {
 
             // Check if there is a Object at the adjacent position
             if (getModel().getInfoObject(adjacentPosition) != null) {
-                getModel().getWinston().setInfo(getModel().getInfoObject(adjacentPosition).getInfo());
+                getModel().getWinston().setInformation(getModel().getInfoObject(adjacentPosition).getInfo());
                 return true;
 
             }

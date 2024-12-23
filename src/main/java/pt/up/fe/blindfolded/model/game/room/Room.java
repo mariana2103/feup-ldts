@@ -1,11 +1,14 @@
 package pt.up.fe.blindfolded.model.game.room;
 
 import pt.up.fe.blindfolded.model.Position;
+import pt.up.fe.blindfolded.model.game.elements.gameObjects.*;
+import pt.up.fe.blindfolded.model.game.elements.room.Door;
+import pt.up.fe.blindfolded.model.game.elements.room.Tile;
 import pt.up.fe.blindfolded.model.game.elements.*;
 import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
 import pt.up.fe.blindfolded.model.game.elements.ghost.Ghost;
+import pt.up.fe.blindfolded.model.game.elements.room.Wall;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
-import pt.up.fe.blindfolded.model.game.elements.GameObject;
 
 import java.util.List;
 
@@ -25,6 +28,8 @@ public class Room {
     private List<InfoObject> infoObjects;
     private List<Wall> walls;
     private List<Door> doors;
+    private List<Shovel> shovels;
+    private List<Vaccum> vaccums;
 
 
     public Room(int width, int height) {
@@ -206,6 +211,24 @@ public class Room {
     }
 
 
+    public List<Shovel> getShovels() {
+        return this.shovels;
+    }
+
+    public void setShovels(List<Shovel> shovels) {
+        this.shovels = shovels;
+    }
+
+
+    public List<Vaccum> getVaccums() {
+        return this.vaccums;
+    }
+
+    public void setVaccums(List<Vaccum> vaccums) {
+        this.vaccums = vaccums;
+    }
+
+
     public boolean isNPC(Position position) {
         for (NPC npc : nPCs)
             if (npc.getPosition().equals(position))
@@ -230,6 +253,12 @@ public class Room {
         for (Key key: keys)
             if (key.getPosition().equals(position))
                 return key;
+        for (Vaccum vaccum: vaccums)
+            if (vaccum.getPosition().equals(position))
+                return vaccum;
+        for (Shovel shovel: shovels)
+            if (shovel.getPosition().equals(position))
+                return shovel;
         return null;
 
     }
@@ -260,4 +289,6 @@ public class Room {
     public void setDogs(List<Dog> dogs) {
         this.dogs = dogs;
     }
+
+
 }

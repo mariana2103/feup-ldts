@@ -1,9 +1,7 @@
 package pt.up.fe.blindfolded.viewer.element;
 
 import pt.up.fe.blindfolded.gui.LanternaGUI;
-import pt.up.fe.blindfolded.model.game.elements.Tile;
-import pt.up.fe.blindfolded.model.game.elements.Wall;
-import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
+import pt.up.fe.blindfolded.model.game.elements.room.Wall;
 import pt.up.fe.blindfolded.viewer.Sprite;
 import pt.up.fe.blindfolded.viewer.SpriteLoader;
 

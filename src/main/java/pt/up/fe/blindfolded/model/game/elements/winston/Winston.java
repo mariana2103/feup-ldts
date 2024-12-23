@@ -3,21 +3,21 @@ package pt.up.fe.blindfolded.model.game.elements.winston;
 import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.Element;
-import pt.up.fe.blindfolded.model.game.elements.GameObject;
-import pt.up.fe.blindfolded.model.game.elements.Key;
-import pt.up.fe.blindfolded.model.lore.Info;
+import pt.up.fe.blindfolded.model.game.elements.gameObjects.GameObject;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Winston extends Element {
+    private String information;
     private  int velocity;
     private boolean interactable = false;
     private static List<GameObject> inventory = new ArrayList<>();
     private WinstonState currentState; //State is IDLE or WALKING
     private WinstonDirection currentDirection;//Direction is RIGHT, LEFT, UP OR DOWN
-    private String interacted = null;
-    private String info = null;
+    private GameObject interacted = null;
+    private String infoUnlocked;
+    private String info;
 
     //Constructs an initial idle winston
     public Winston(int x, int y) {
@@ -79,9 +79,10 @@ public class Winston extends Element {
     }
 
 
-    public void addInventory(Key key) {
+    public void addInventory(GameObject key) {
         inventory.add(key);
     }
+
     public Character getCharacter() {
         return 'W';
     }
@@ -112,22 +113,44 @@ public class Winston extends Element {
     public void setNoInteracted() {
         this.interacted = null;  // Assuming 'interacted' is a boolean property
     }
-    public void setInteracted(String info) {
-        this.interacted = info;  // Assuming 'interacted' is a boolean property
+    public void setInteracted(GameObject object) {
+        this.interacted = object;  // Assuming 'interacted' is a boolean property
     }
-    public String isInteracted() {
+    public GameObject isInteracted() {
+        return this.interacted ;  // Assuming 'interacted' is a boolean property
+    }
 
-        return this.interacted;  // Assuming 'interacted' is a boolean property
-    }
 
-    public String hasInfo() {
-        return this.info;
-    }
     public void setInfo(String info) {
         this.info = info;
     }
     public void setNoInfo() {
         this.info = null;
+    }
+
+    public String getInfoUnlocked() {
+        return this.infoUnlocked;
+    }
+    public void setInfoUnlocked(String infoUnlocked) {
+        this.infoUnlocked = infoUnlocked;
+    }
+
+    public String getInfo() {
+        return this.info;
+    }
+    public void setInformation(String info) {
+        this.information = info;
+    }
+    public void setNoInformation() {
+        this.information = null;
+    }
+
+    public String getInformation() {
+        return this.information;
+    }
+
+    public String hasInformation() {
+        return this.information;
     }
 }
 
