@@ -58,6 +58,23 @@ public class WallViewer implements ElementViewer<Wall> {
         wallMap.put('%', spriteLoader.getSprite("sprites/textbox_aka_sofatable/sofa_right.png"));
         wallMap.put('(', spriteLoader.getSprite("sprites/interior/table_left.png"));
         wallMap.put(')', spriteLoader.getSprite("sprites/interior/table_right.png"));
+        wallMap.put('+', spriteLoader.getSprite("sprites/textbox_aka_sofatable/table_left.png"));
+        wallMap.put(',', spriteLoader.getSprite("sprites/textbox_aka_sofatable/table_left_pe.png"));
+        wallMap.put('-', spriteLoader.getSprite("sprites/textbox_aka_sofatable/table_right.png"));
+        wallMap.put('.', spriteLoader.getSprite("sprites/textbox_aka_sofatable/table_right_pe.png"));
+        wallMap.put('<', spriteLoader.getSprite("sprites/textbox_aka_sofatable/plate1.png"));
+        wallMap.put('>', spriteLoader.getSprite("sprites/textbox_aka_sofatable/plate2.png"));
+        wallMap.put('@', spriteLoader.getSprite("sprites/textbox_aka_sofatable/towel.png"));
+        wallMap.put('~', spriteLoader.getSprite("sprites/textbox_aka_sofatable/textbox_bottom_line.png"));
+        wallMap.put('"', spriteLoader.getSprite("sprites/interior/armario_1.png"));
+        wallMap.put('&', spriteLoader.getSprite("sprites/interior/armario_2.png"));
+        wallMap.put('/', spriteLoader.getSprite("sprites/interior/armario_3.png"));
+        wallMap.put(':', spriteLoader.getSprite("sprites/interior/armario_4.png"));
+        wallMap.put(';', spriteLoader.getSprite("sprites/interior/armario_5.png"));
+        wallMap.put('=', spriteLoader.getSprite("sprites/interior/armario_6.png"));
+        wallMap.put('?', spriteLoader.getSprite("sprites/interior/cabinet_bottom.png"));
+        wallMap.put('N', spriteLoader.getSprite("sprites/interior/cabinet_top.png"));
+        wallMap.put('[', spriteLoader.getSprite("sprites/interior/fridge.png"));
 
         //garden
         wallMap.put('M', spriteLoader.getSprite("sprites/garden/garden_fence_left.png"));
