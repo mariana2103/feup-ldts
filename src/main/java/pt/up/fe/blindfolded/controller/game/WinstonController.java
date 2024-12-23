@@ -19,11 +19,14 @@ import java.io.IOException;
 public class WinstonController extends GameController {
     private final Winston winston;
     private static final int NORMAL_SPEED = 1;
+    private static final double SLOW_FACTOR = 0.5;
     private boolean isNearDog;
-    private boolean canMove = true;
-    private Thread movementDelayThread;
-    private static final long MOVEMENT_DELAY = 300;
-    private long lastMoveTime = 0;
+    private int moveCounter = 0;
+    private static final int MOVE_THRESHOLD = 20; // ONLY MOVE EVRY 6 INPUTS WHN NEAR DOG
+    //private boolean canMove = true;
+    //private Thread movementDelayThread;
+    //private static final long MOVEMENT_DELAY = 300;
+    //private long lastMoveTime = 0;
 
 
     public WinstonController(Room room) {
@@ -37,67 +40,49 @@ public class WinstonController extends GameController {
 
         updateDogProximity();
 
-        System.out.println("Near dog: " + isNearDog + ", Can move: " + canMove);
-
         if (!hasInfoObject(getModel().getWinston().getPosition())) {
             getModel().getWinston().setNoInformation();
         }
 
-        if (isNearDog && !canMove && (time - lastMoveTime) >= MOVEMENT_DELAY) {
-            canMove = true;
-            System.out.println("Movement enabled after delay");
+        if (isNearDog){
+            moveCounter++;
+        } else {
+            moveCounter = 0;
         }
 
         switch (action) {
             case UP -> {
                 moveWinston(WinstonDirection.UP);
-                if (!isNearDog || canMove) {
+                if (!isNearDog || moveCounter >= MOVE_THRESHOLD) {
                     updateWinstonPosition(0, -NORMAL_SPEED, action, game);
-                    if (isNearDog) {
-                        canMove = false;
-                        lastMoveTime = time;
-                        System.out.println("Movement disabled after moving up");
-                    }
+                    moveCounter = 0;
                 }
                 winston.setNoInteracted();
             }
             case DOWN -> {
                 moveWinston(WinstonDirection.DOWN);
-                if (!isNearDog || canMove) {
+                if (!isNearDog || moveCounter >= MOVE_THRESHOLD) {
                     updateWinstonPosition(0, NORMAL_SPEED, action, game);
-                    if (isNearDog) {
-                        canMove = false;
-                        lastMoveTime = time;
-                        System.out.println("Movement disabled after moving down");
-                    }
+                    moveCounter = 0;
                 }
                 winston.setNoInteracted();
             }
             case LEFT -> {
                 moveWinston(WinstonDirection.LEFT);
-                if (!isNearDog || canMove) {
+                if (!isNearDog || moveCounter >= MOVE_THRESHOLD) {
                     updateWinstonPosition(-NORMAL_SPEED, 0, action, game);
-                    if (isNearDog) {
-                        canMove = false;
-                        lastMoveTime = time;
-                        System.out.println("Movement disabled after moving left");
-                    }
+                    moveCounter = 0;
                 }
                 winston.setNoInteracted();
             }
             case RIGHT -> {
                 moveWinston(WinstonDirection.RIGHT);
-                if (!isNearDog || canMove) {
+                if (!isNearDog || moveCounter >= MOVE_THRESHOLD) {
                     updateWinstonPosition(NORMAL_SPEED, 0, action, game);
-                    if (isNearDog) {
-                        canMove = false;
-                        lastMoveTime = time;
-                        System.out.println("Movement disabled after moving right");
-                    }
+                    moveCounter = 0;
                 }
                 winston.setNoInteracted();
             }
-
             case NONE -> {
                 if (winston.getState() instanceof WalkingState) {
                     stopWinston();
@@ -174,7 +159,7 @@ public class WinstonController extends GameController {
         return null;
     }
 
-    private void startMovementDelayThread() {
+    /*private void startMovementDelayThread() {
         canMove = false;
         System.out.println("Starting movement delay");
 
@@ -200,7 +185,7 @@ public class WinstonController extends GameController {
     // Add this to your existing dispose or cleanup method
     public void dispose() {
         cleanupThreads();
-    }
+    }*/
 
     private void updateDogProximity() {
         Position currentPos = winston.getPosition();
