@@ -1,4 +1,6 @@
-package pt.up.fe.blindfolded.model.game.elements;
+package pt.up.fe.blindfolded.model.game.elements.room;
+
+import pt.up.fe.blindfolded.model.game.elements.Element;
 
 import java.util.HashMap;
 import java.util.Map;

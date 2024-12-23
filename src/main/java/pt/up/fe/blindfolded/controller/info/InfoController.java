@@ -25,8 +25,7 @@ public class InfoController extends Controller<Info> {
     @Override
     public void step(Game game, LanternaGUI.ACTION action, long time) throws IOException, FontFormatException {
         if (action == GUI.ACTION.SELECT) {
-            if (getModel().getPage() > 1) game.setState(new InfoState(getModel(), game.getSpriteLoader()));
-            else game.setState(new GamePlayState(new RoomRender("avg_garden").createRoom(),game.getSpriteLoader()));
+            game.setState(new GamePlayState(new RoomRender("avg_garden").createRoom(),game.getSpriteLoader()));
         } else if (action == GUI.ACTION.INTERACT) {
             game.setState(new QuestionaireState(new Questionaire(),game.getSpriteLoader()));
         }

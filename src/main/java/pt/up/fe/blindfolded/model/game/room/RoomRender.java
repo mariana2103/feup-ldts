@@ -1,12 +1,16 @@
 package pt.up.fe.blindfolded.model.game.room;
 
-import pt.up.fe.blindfolded.model.game.elements.*;
+import pt.up.fe.blindfolded.model.game.elements.gameObjects.*;
+import pt.up.fe.blindfolded.model.game.elements.room.Door;
+import pt.up.fe.blindfolded.model.game.elements.room.Tile;
 import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
 import pt.up.fe.blindfolded.model.game.elements.ghost.Ghost;
+import pt.up.fe.blindfolded.model.game.elements.room.Wall;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 
 import java.io.*;
 import java.util.*;
+import java.util.function.Function;
 
 public class RoomRender extends RoomBuilder {
     private final List<String> map_lines;
@@ -138,8 +142,10 @@ public class RoomRender extends RoomBuilder {
             try {
                 int x = Integer.parseInt(parts[1]);
                 int y = Integer.parseInt(parts[2]);
-                char objectType = parts[3].charAt(0);
-                infoObjects.add(new InfoObject(x, y, objectType, text));
+                InfoObject object = (InfoObject) ObjectFactory.createObject(parts[0].charAt(0) ,x, y, '0');
+                object.setInfo(text);
+                infoObjects.add(object);
+
             } catch (NumberFormatException e) {
                 System.err.println("Error parsing integers in line: " + infoLine + "\n" + e.getMessage());
             }
@@ -148,46 +154,82 @@ public class RoomRender extends RoomBuilder {
         }
     }
 
+    private <T extends GameObject> List<T> createObjects(char type, Function<ObjectFactoryParams, T> objectCreator) {
+        List<T> objects = new ArrayList<>();
+
+        for (int i = 0; i < entities_lines.size(); i++) {
+            String line = entities_lines.get(i).trim();
+
+            if (line.startsWith(String.valueOf(type))) {
+                String[] parts = line.split(" ", 4); // Split into parts: type, x, y, and character
+
+                if (parts.length >= 4) { // Ensure we have type, x, y, and character
+                    try {
+                        int x = Integer.parseInt(parts[1]);
+                        int y = Integer.parseInt(parts[2]);
+                        char character = parts[3].charAt(0);
+
+                        // Read the next two lines for info and infoUnlocked
+                        String info = i + 1 < entities_lines.size() ? entities_lines.get(i + 1).trim() : "";
+                        String infoUnlocked = i + 2 < entities_lines.size() ? entities_lines.get(i + 2).trim() : "";
+
+                        // Use the provided objectCreator function to create the object
+                        T object = objectCreator.apply(new ObjectFactoryParams(type, x, y, character, info, infoUnlocked));
+                        objects.add(object);
+
+                        // Skip the next two lines as they are processed
+                        i += 2;
+                    } catch (NumberFormatException e) {
+                        System.err.println("Error parsing integers in line: " + line + "\n" + e.getMessage());
+                    } catch (IndexOutOfBoundsException e) {
+                        System.err.println("Not enough lines to read info or infoUnlocked for object at: " + line + "\n" + e.getMessage());
+                    }
+                } else {
+                    System.err.println("Invalid line format: " + line);
+                }
+            }
+        }
+
+        return objects;
+    }
     @Override
     protected List<Lock> createLocks() {
-        List<Lock> locks = new ArrayList<>();
-
-        for (String line : entities_lines) {
-            if (line.startsWith("L")) {
-                String[] parts = line.split(" ", 4); // Split into parts: type, x, y, and character
-
-                if (parts.length >= 3) { // Ensure we have at least type, x, and y
-                    int x = Integer.parseInt(parts[1]);
-                    int y = Integer.parseInt(parts[2]);
-                    char character = parts[3].charAt(0); // Extract the character
-
-                    locks.add(new Lock(x, y, character));
-                }
-            }
-        }
-
-        return locks;
+        return createObjects('L', params -> {
+            Lock lock = (Lock) ObjectFactory.createObject(params.type, params.x, params.y, params.link);
+            lock.setInfo(params.info);
+            lock.setInfoUnlocked(params.infoUnlocked);
+            return lock;
+        });
+    }
+    @Override
+    protected List<Key> createKeys() {
+        return createObjects('K', params -> {
+            Key key = (Key) ObjectFactory.createObject(params.type, params.x, params.y, params.link);
+            key.setInfo(params.info);
+            key.setInfoUnlocked(params.infoUnlocked);
+            return key;
+        });
     }
 
     @Override
-    protected List<Key> createKeys() {
-        List<Key> keys = new ArrayList<>();
-
-        for (String line : entities_lines) {
-            if (line.startsWith("K")) {
-                String[] parts = line.split(" ", 4); // Split into parts: type, x, y, and character
-
-                if (parts.length >= 3) { // Ensure we have at least type, x, and y
-                    int x = Integer.parseInt(parts[1]);
-                    int y = Integer.parseInt(parts[2]);
-                    char character = parts[3].charAt(0); // Extract the character
-
-                    keys.add(new Key(x, y, character));
-                }
-            }
-        }
-        return keys;
+    protected List<Vaccum> createVaccums() {
+        return createObjects('V', params -> {
+            Vaccum vaccum = (Vaccum) ObjectFactory.createObject(params.type, params.x, params.y, params.link);
+            vaccum.setInfo(params.info);
+            vaccum.setInfoUnlocked(params.infoUnlocked);
+            return vaccum;
+        });
     }
+    @Override
+    protected List<Shovel> createShovels() {
+        return createObjects('S', params -> {
+            Shovel shovel = (Shovel) ObjectFactory.createObject(params.type, params.x, params.y, params.link);
+            shovel.setInfo(params.info);
+            shovel.setInfoUnlocked(params.infoUnlocked);
+            return shovel;
+        });
+    }
+
 
     @Override
     protected List<Dog> createDogs() {
@@ -218,35 +260,6 @@ public class RoomRender extends RoomBuilder {
             }
         }
         return dogs;
-    }
-
-    protected Winston createWinston() {
-        for (String line : entities_lines) {
-            // Check if the line starts with 'D' (Dog) or 'G' (Ghost)
-            if (line.startsWith("W")) {
-                String[] parts = line.split(" ", 3); // Split into parts: type, x, y
-
-                if (parts.length == 3) { // Ensure we have exactly type, x, and y
-                    char type = parts[0].charAt(0); // Extract type
-                    try {
-                        int x = Integer.parseInt(parts[1]); // Parse x
-                        int y = Integer.parseInt(parts[2]); // Parse y
-
-                        // This case shouldn't be reached
-                        if (type == 'W') {// Dog NPC
-                            winston = new Winston(x, y);
-                        }
-                    } catch (NumberFormatException e) {
-                        System.err.println("Error parsing integers for NPC: " + e.getMessage());
-                    }
-                }
-            }
-        }
-        /*
-        if (winston == null) {
-            winston = new Winston(5, 5);
-        }*/
-        return winston;
     }
 
     @Override

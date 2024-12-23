@@ -1,7 +1,7 @@
 package pt.up.fe.blindfolded.viewer.element;
 
 import pt.up.fe.blindfolded.gui.LanternaGUI;
-import pt.up.fe.blindfolded.model.game.elements.Key;
+import pt.up.fe.blindfolded.model.game.elements.gameObjects.Key;
 
 public class KeyViewer implements ElementViewer<Key> {
     @Override

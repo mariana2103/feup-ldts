@@ -32,7 +32,11 @@ I 5 5 0
 "Big hole in the ground."
 I 4 4 0
 "Big hole in the ground."
-K 5 5 1
-K 12 13 2
+S 5 5 1
+"You found a shovel"
+"You already have the shovel"
+V 12 13 2
+"You found a vaccum"
+"You already have the vaccum"
 I 12 13 0
 "Moving boxes."
