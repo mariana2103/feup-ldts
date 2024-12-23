@@ -192,8 +192,8 @@ public class WinstonController extends GameController {
         isNearDog = false;
 
         // Check in a 3x3 area around Winston
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dy = -1; dy <= 1; dy++) {
+        for (int dx = +1; dx <= 1; dx++) {
+            for (int dy = +1; dy <= 1; dy++) {
                 if (dx == 0 && dy == 0) continue;
 
                 Position checkPos = new Position(
@@ -204,11 +204,21 @@ public class WinstonController extends GameController {
                 if (getModel().isDog(checkPos) != null) {
                     System.out.println("Dog detected at position: " + checkPos.getX() + "," + checkPos.getY());
                     isNearDog = true;
+
+                    // Move Winston back along -y axis
+                    Position newPos = new Position(currentPos.getX(), currentPos.getY() + 1);
+                    if (isValidPosition(newPos)) {
+                        winston.setPosition(newPos);
+                    } else {
+                        System.out.println("Invalid position for movement. Winston stays in place.");
+                    }
+
                     return;
                 }
             }
         }
     }
+
 
     private boolean hasInfoObject(Position position) {
         int[][] directions = {
