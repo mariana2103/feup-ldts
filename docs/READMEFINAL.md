@@ -33,7 +33,6 @@ the player gets to experience with other elements in the map, encouraging the fu
 - **Questionaire Implementation** - The knowledge acquired in the Exploration Gameplay is then tested through 
 a 10 question questionaire. The success in finishing the questinaire with less than 3 questions wrong is 
 what determines if the player "Won", and solved the case, or not.
----
 - **RoomBuilder** - Class that's responsible for loading level data from text files formatted with specific characters. 
 It facilitates the creation of tiles and other elements needed for different scenes or levels. 
 Additionally, it simplifies making layout adjustments by editing the text files.
@@ -117,12 +116,8 @@ logic is updated in one cycle (logic and state updates), and the game’s displa
 
 This loop generally involves three main stages:
 - **Input Handling**: Captures user input (keyboard, mouse, gamepad, etc.).
-- **Game Logic Update**: Updates the game state based on input, AI, physics, and other game mechanics.
+- **Game Logic Update**: Updates the game state based on input and other game mechanics.
 - **Rendering**: Redraws the game world based on the new game state, updating the visual display.
-
-#### Consequence
-
-The game loop ensures that input (like movement and item collection) is processed continuously. This means that the player receives immediate feedback based on their actions, leading to a smooth and interactive experience. However, since the loop runs repeatedly and checks for input and updates, performance could become a concern.
 
 #### Implementation
 
@@ -130,6 +125,9 @@ The game loop ensures that input (like movement and item collection) is processe
   <img src= "UML/GameLoop.png" style=" width = 30%;" alt="Game_loop"/>
 </p>
 
+#### Consequence
+The game loop ensures that input (like movement and item collection) is processed continuously.
+This means that the player receives immediate feedback based on their actions, leading to a smooth and interactive experience.
 
 #### Problem in Context
 
@@ -160,18 +158,7 @@ Using the **Singleton pattern** ensures a single, consistent instance of a class
   <img src= "UML/SingletonState.png" style="width = 30%;" alt="Singleton"/>
 </div>
 
-#### Problem in Context
 
-In a game where the player explores a house and picks up objects, the game’s state changes based on the objects the player picks up and interacts with. The game involves different rooms, and each room contains various objects that the player can pick up, examine, or use. The state of the game should reflect the player’s actions and which objects are in the player's inventory.
-
-#### The pattern
-
-The solution involves implementing the **State Pattern** to manage different game states such as exploring rooms, picking up objects, and examining them. Each state encapsulates the logic for specific player actions. The game transitions between these states based on player input, so when the player interacts with objects, the current state changes accordingly, enabling smooth gameplay progression and state management. 
-
-#### Consequence
-
-Implementing the **State Pattern** improves maintainability and extensibility by organizing behavior into distinct state classes, making it easier to add new states without modifying existing code. It also enhances code readability by clearly separating state-specific logic.\
-Nevertheless, it introduces complexity and an increase in the number of classes, which can make the code harder to navigate. Managing state transitions can become challenging, leading to potential bugs and difficulties in debugging. Additionally, the pattern may incur performance overhead due to extra memory usage and object management.
 
 #### Implementation
 
@@ -180,13 +167,6 @@ Nevertheless, it introduces complexity and an increase in the number of classes,
 <p >
   <img src= "UML/State.png" style=" width = 30%;" alt="State"/>
 </p>
-
-**State Diagram**
-
-<p >
-  <img src= "UML/GameState.png" style=" width = 80%;" alt="State"/>
-</p>
-
 
 
 #### Problem in Context
