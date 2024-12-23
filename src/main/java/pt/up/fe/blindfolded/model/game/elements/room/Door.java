@@ -12,8 +12,8 @@ public class Door extends Element {
     static {
         // Define the character-to-file mappings
         characterToFileMap.put('1', "middle_garden");
-        characterToFileMap.put('2', "right_garden");
-        characterToFileMap.put('3', "left_garden");
+        characterToFileMap.put('2', "left_garden");
+        characterToFileMap.put('3', "right_garden");
         characterToFileMap.put('4', "hall");
         characterToFileMap.put('5', "kitchen");
         characterToFileMap.put('6', "livingroom");

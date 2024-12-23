@@ -6,48 +6,54 @@ public class Leash extends Element implements GameObject {
     private char link;
     private String info;
     private String infoUnlocked;
-    private boolean used = false;
+    private boolean unlocked = false;
 
     public Leash(int x, int y, char link) {
         super(x, y);
         this.link = link;
     }
 
-    @Override
     public void setInfo(String info) {
         this.info = info;
     }
 
     @Override
     public boolean isUnlocked() {
-        return used;
+        return unlocked;
     }
 
     public void setUnlocked() {
-        used = true;
+        unlocked = true;
     }
 
     public void setLocked() {
-        used = false;
+        unlocked = false;
     }
 
     @Override
     public String getInfo() {
-        return "";
+        return this.info;
     }
 
+    public char getLink() {
+        return link;
+    }
 
-    @Override
+    public void setLink(char link) {
+        this.link = link;
+    }
+
     public String getInfoUnlocked() {
-        return "";
+        return infoUnlocked;
     }
 
-    @Override
-    public void setInfoUnlocked(String infoUnlocked) {}
+    public void setInfoUnlocked(String infoUnlocked) {
+        this.infoUnlocked = infoUnlocked;
+    }
 
     @Override
     public void interact() {
-        if (!isUnlocked()) {
+        if(!isUnlocked()){
             setUnlocked();
         }
     }
