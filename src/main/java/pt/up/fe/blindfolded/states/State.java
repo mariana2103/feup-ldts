@@ -2,7 +2,7 @@ package pt.up.fe.blindfolded.states;
 
 import pt.up.fe.blindfolded.Game;
 import pt.up.fe.blindfolded.controller.Controller;
-import pt.up.fe.blindfolded.gui.LanternaGUI;
+import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.viewer.SpriteLoader;
 import pt.up.fe.blindfolded.viewer.StateViewer;
 import pt.up.fe.blindfolded.viewer.ViewerManager;
@@ -27,8 +27,8 @@ public abstract class State<T> {
         return model;
     }
 
-    public void step(Game game, LanternaGUI gui, long time) throws IOException, FontFormatException {
-        LanternaGUI.ACTION action = gui.getNextAction();
+    public void step(Game game, GUI gui, long time) throws IOException, FontFormatException {
+        GUI.ACTION action = gui.getNextAction();
         controller.step(game, action, time);
         stateViewer.draw(gui);
     }
