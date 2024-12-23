@@ -113,6 +113,24 @@ public class Room {
         return null;
     }
 
+    public Dog isDog(Position position) {
+        for (Dog dog : dogs){
+            if (dog.getPosition().equals(position)){
+                return dog;
+            }
+        }
+        return null;
+    }
+
+    public Ghost isGhost(Position position) {
+        for (Ghost ghost : ghosts){
+            if (ghost.getPosition().equals(position)){
+                return ghost;
+            }
+        }
+        return null;
+    }
+
     public int getWidth() {
         return width;
     }
@@ -173,8 +191,7 @@ public class Room {
     //INFOOBJECTS
     public void setInfoObjects(List<InfoObject> infoObjects) {
 
-        this.infoObjects = infoObjects;
-        System.out.println("InfoObjects set: ");
+        this.infoObjects = infoObjects;;
         for (InfoObject infoObject : infoObjects) {
             System.out.println(infoObject); // This assumes InfoObject has a proper toString() method
         }
@@ -229,12 +246,13 @@ public class Room {
     }
 
 
-    public boolean isNPC(Position position) {
+    /*public boolean isNPC(Position position) {
         for (NPC npc : nPCs)
             if (npc.getPosition().equals(position))
                 return true;
         return false;
     }
+     */
 
 
     public Door getDoor(Position position) {

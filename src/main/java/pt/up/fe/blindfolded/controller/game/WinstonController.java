@@ -18,60 +18,95 @@ import java.io.IOException;
 
 public class WinstonController extends GameController {
     private final Winston winston;
-    private static final int MOVEMENT_SPEED = 1;
+    private static final int NORMAL_SPEED = 1;
+    private boolean isNearDog;
+    private boolean canMove = true;
+    private Thread movementDelayThread;
+    private static final long MOVEMENT_DELAY = 300;
+    private long lastMoveTime = 0;
+
 
     public WinstonController(Room room) {
         super(room);
         this.winston = room.getWinston();
+        this.isNearDog = false;
     }
 
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException, FontFormatException {
+
+        updateDogProximity();
+
+        System.out.println("Near dog: " + isNearDog + ", Can move: " + canMove);
+
         if (!hasInfoObject(getModel().getWinston().getPosition())) {
             getModel().getWinston().setNoInformation();
         }
+
+        if (isNearDog && !canMove && (time - lastMoveTime) >= MOVEMENT_DELAY) {
+            canMove = true;
+            System.out.println("Movement enabled after delay");
+        }
+
         switch (action) {
             case UP -> {
                 moveWinston(WinstonDirection.UP);
-                updateWinstonPosition(0, -MOVEMENT_SPEED, action, game);
+                if (!isNearDog || canMove) {
+                    updateWinstonPosition(0, -NORMAL_SPEED, action, game);
+                    if (isNearDog) {
+                        canMove = false;
+                        lastMoveTime = time;
+                        System.out.println("Movement disabled after moving up");
+                    }
+                }
                 winston.setNoInteracted();
             }
             case DOWN -> {
                 moveWinston(WinstonDirection.DOWN);
-                updateWinstonPosition(0, MOVEMENT_SPEED, action, game);
+                if (!isNearDog || canMove) {
+                    updateWinstonPosition(0, NORMAL_SPEED, action, game);
+                    if (isNearDog) {
+                        canMove = false;
+                        lastMoveTime = time;
+                        System.out.println("Movement disabled after moving down");
+                    }
+                }
                 winston.setNoInteracted();
             }
             case LEFT -> {
                 moveWinston(WinstonDirection.LEFT);
-                updateWinstonPosition(-MOVEMENT_SPEED, 0, action, game);
+                if (!isNearDog || canMove) {
+                    updateWinstonPosition(-NORMAL_SPEED, 0, action, game);
+                    if (isNearDog) {
+                        canMove = false;
+                        lastMoveTime = time;
+                        System.out.println("Movement disabled after moving left");
+                    }
+                }
                 winston.setNoInteracted();
             }
             case RIGHT -> {
                 moveWinston(WinstonDirection.RIGHT);
-                updateWinstonPosition(MOVEMENT_SPEED, 0, action, game);
+                if (!isNearDog || canMove) {
+                    updateWinstonPosition(NORMAL_SPEED, 0, action, game);
+                    if (isNearDog) {
+                        canMove = false;
+                        lastMoveTime = time;
+                        System.out.println("Movement disabled after moving right");
+                    }
+                }
                 winston.setNoInteracted();
             }
+
             case NONE -> {
                 if (winston.getState() instanceof WalkingState) {
                     stopWinston();
                 }
             }
             case INTERACT -> {
-                GameObject interactable = checkObjects(getModel().getWinston().getPosition());
-                if (interactable != null){
-                    winston.setInteracted(interactable);
-                    winston.setInfo(interactable.getInfo());
-                    winston.setInfoUnlocked(interactable.getInfoUnlocked());
-                    interactable.interact();
-                    if (!(interactable instanceof Lock)) {
-                        winston.addInventory(interactable);
-                    }
-
-                }
-
+                handleInteraction();
             }
         }
-
         checkObjects(winston.getPosition());
     }
 
@@ -92,10 +127,10 @@ public class WinstonController extends GameController {
                 winston.getPosition().getX() + deltaX,
                 winston.getPosition().getY() + deltaY
         );
-        if (getModel().isDoor(newPosition) != null){
+        if (getModel().isDoor(newPosition) != null) {
             winston.setPosition(newPosition);
             winston.reversePosition(action, newPosition, getModel().getWidth(), getModel().getHeight());
-            game.setState(new GamePlayState(new RoomRender(getModel().isDoor(newPosition).getFileName()).createRoom(),game.getSpriteLoader()));
+            game.setState(new GamePlayState(new RoomRender(getModel().isDoor(newPosition).getFileName()).createRoom(), game.getSpriteLoader()));
         }
 
         //Is winston able to go to that position ? - through isValid Position()
@@ -118,7 +153,7 @@ public class WinstonController extends GameController {
         int[][] directions = {
 
                 {-1, -1}, {0, -1}, {1, -1}, // Upper row
-                {1, 0},{0, 0}, {-1, 0},  // Sides
+                {1, 0}, {0, 0}, {-1, 0},  // Sides
                 {1, 1}, {0, 1}, {-1, 1}   // Lower row
         };
 
@@ -137,6 +172,57 @@ public class WinstonController extends GameController {
         }
         getModel().getWinston().setNotInteractable();
         return null;
+    }
+
+    private void startMovementDelayThread() {
+        canMove = false;
+        System.out.println("Starting movement delay");
+
+        new Thread(() -> {
+            try {
+                Thread.sleep(MOVEMENT_DELAY);
+                canMove = true;
+                System.out.println("Movement delay finished");
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                System.out.println("Movement delay interrupted");
+            }
+        }).start();
+    }
+
+    private void cleanupThreads() {
+        if (movementDelayThread != null) {
+            movementDelayThread.interrupt();
+            movementDelayThread = null;
+        }
+    }
+
+    // Add this to your existing dispose or cleanup method
+    public void dispose() {
+        cleanupThreads();
+    }
+
+    private void updateDogProximity() {
+        Position currentPos = winston.getPosition();
+        isNearDog = false;
+
+        // Check in a 3x3 area around Winston
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                if (dx == 0 && dy == 0) continue;
+
+                Position checkPos = new Position(
+                        currentPos.getX() + dx,
+                        currentPos.getY() + dy
+                );
+
+                if (getModel().isDog(checkPos) != null) {
+                    System.out.println("Dog detected at position: " + checkPos.getX() + "," + checkPos.getY());
+                    isNearDog = true;
+                    return;
+                }
+            }
+        }
     }
 
     private boolean hasInfoObject(Position position) {
@@ -161,4 +247,18 @@ public class WinstonController extends GameController {
         }
         return false;
     }
+
+    private void handleInteraction() {
+        GameObject interactable = checkObjects(getModel().getWinston().getPosition());
+        if (interactable != null) {
+            winston.setInteracted(interactable);
+            winston.setInfo(interactable.getInfo());
+            winston.setInfoUnlocked(interactable.getInfoUnlocked());
+            interactable.interact();
+            if (!(interactable instanceof Lock)) {
+                winston.addInventory(interactable);
+            }
+        }
+    }
 }
+
