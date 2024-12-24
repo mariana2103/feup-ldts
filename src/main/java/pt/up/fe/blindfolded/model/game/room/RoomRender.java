@@ -17,7 +17,6 @@ public class RoomRender extends RoomBuilder {
     private final List<String> entities_lines;
     private Winston winston;
     private int width, height;
-    List<Tile> tiles = new ArrayList<>();
 
     public RoomRender(String name) throws IOException {
         // Read map file
@@ -89,8 +88,6 @@ public class RoomRender extends RoomBuilder {
                         walls.add(wall);
                     }
                 }
-
-
             }
         }
         return walls;
@@ -100,37 +97,30 @@ public class RoomRender extends RoomBuilder {
     protected List<InfoObject> createInfoObjects() {
         List<InfoObject> infoObjects = new ArrayList<>();
         String currentInfoLine = null;
-        StringBuilder currentText = new StringBuilder();
 
-        for (String line : entities_lines) {
-            line = line.trim();
+        for (int i = 0; i < entities_lines.size(); i++) {
+            String line = entities_lines.get(i).trim();
 
-            // If we encounter a new info line
-            if (line.startsWith("I ")) {
-                // Process previous info object if it exists
-                if (currentInfoLine != null && currentText.length() > 0) {
-                    createAndAddInfoObject(infoObjects, currentInfoLine, currentText.toString());
+            // If we encounter a new info line (starts with "I")
+            if (line.startsWith("I")) {
+                // Process the previous info object if it exists
+                if (currentInfoLine != null) {
+                    // Ensure to safely capture the next line as the text for the current info object
+                    if (i + 1 < entities_lines.size()) {
+                        String text = entities_lines.get(i + 1).trim();
+                        createAndAddInfoObject(infoObjects, currentInfoLine, text);
+                    }
                 }
 
                 // Start a new info object
                 currentInfoLine = line;
-                currentText.setLength(0); // Clear the StringBuilder
             }
-            // If we have a quoted line and we're currently building an info object
-            else if (currentInfoLine != null && line.startsWith("\"") && line.endsWith("\"")) {
-                // Add space between lines if not the first line
-                if (currentText.length() > 0) {
-                    currentText.append("\n"); // Use newline instead of space to preserve format
-                }
-                // Remove quotes and add to text
-                currentText.append(line.substring(1, line.length() - 1));
-            }
-            // Ignore any other lines (like those starting with "D")
         }
 
-        // Process the last info object if there is one
-        if (currentInfoLine != null && currentText.length() > 0) {
-            createAndAddInfoObject(infoObjects, currentInfoLine, currentText.toString());
+        // Process the last info object if there is one (no next line after last "I")
+        if (currentInfoLine != null && entities_lines.size() > 1) {
+            String lastText = entities_lines.get(entities_lines.size() - 1).trim();
+            createAndAddInfoObject(infoObjects, currentInfoLine, lastText);
         }
 
         return infoObjects;
@@ -138,21 +128,26 @@ public class RoomRender extends RoomBuilder {
 
     private void createAndAddInfoObject(List<InfoObject> infoObjects, String infoLine, String text) {
         String[] parts = infoLine.split(" ");
+
+        // Ensure the infoLine has exactly 4 parts: info type, x, y, and a character
         if (parts.length == 4) {
             try {
                 int x = Integer.parseInt(parts[1]);
                 int y = Integer.parseInt(parts[2]);
-                InfoObject object = (InfoObject) ObjectFactory.createObject(parts[0].charAt(0) ,x, y, '0');
-                object.setInfo(text);
-                infoObjects.add(object);
-
+                InfoObject object = (InfoObject) ObjectFactory.createObject(parts[0].charAt(0), x, y, '0');
+                object.setInfo(text);  // Set the text associated with the InfoObject
+                infoObjects.add(object);  // Add the object to the list
             } catch (NumberFormatException e) {
+                // Catch any number parsing errors and print a detailed error message
                 System.err.println("Error parsing integers in line: " + infoLine + "\n" + e.getMessage());
             }
         } else {
+            // If the infoLine does not have the expected format (4 parts), log an error
             System.err.println("Invalid info line format: " + infoLine);
         }
     }
+
+
 
     private <T extends GameObject> List<T> createObjects(char type, Function<ObjectFactoryParams, T> objectCreator) {
         List<T> objects = new ArrayList<>();
@@ -208,6 +203,16 @@ public class RoomRender extends RoomBuilder {
             key.setInfo(params.info);
             key.setInfoUnlocked(params.infoUnlocked);
             return key;
+        });
+    }
+
+    @Override
+    protected List<Leash> createLeashes() {
+        return createObjects('F', params -> { //F for feeling like a freak on a leash with this project
+            Leash leash = (Leash) ObjectFactory.createObject(params.type, params.x, params.y, params.link);
+            leash.setInfo(params.info);
+            leash.setInfoUnlocked(params.infoUnlocked);
+            return leash;
         });
     }
 

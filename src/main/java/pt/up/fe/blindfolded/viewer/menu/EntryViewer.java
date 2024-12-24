@@ -5,6 +5,7 @@ import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.viewer.text.TextViewer;
 
+
 public class EntryViewer {
     private final TextViewer textViewer;
 

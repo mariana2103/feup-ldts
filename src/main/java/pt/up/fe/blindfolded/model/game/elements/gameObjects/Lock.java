@@ -9,6 +9,7 @@ public class Lock extends Element implements GameObject {
     private String info;
     private String infoUnlocked;
     private boolean unlocked = false;
+    private boolean printed;
 
     public Lock(int x, int y, char link) {
         super(x, y);
@@ -64,6 +65,15 @@ public class Lock extends Element implements GameObject {
                 }
             }
         }
+    }
+    @Override
+    public boolean isPrinted() {
+        return printed;
+    }
+
+    @Override
+    public void setPrinted() {
+        printed = true;
     }
 
 }

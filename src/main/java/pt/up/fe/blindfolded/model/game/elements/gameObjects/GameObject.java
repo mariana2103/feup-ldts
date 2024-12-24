@@ -11,5 +11,10 @@ public interface GameObject {
     void setInfoUnlocked(String infoUnlocked);
 
     void interact();
+
+    boolean isPrinted();
+    void setPrinted();
+
+    void setUnlocked();
 }
 

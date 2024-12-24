@@ -4,6 +4,7 @@ import pt.up.fe.blindfolded.model.game.elements.Element;
 
 public class InfoObject extends Element implements GameObject {
     private String info;
+    private boolean printed;
 
     public InfoObject(int x, int y) {
         super(x,y);
@@ -24,7 +25,6 @@ public class InfoObject extends Element implements GameObject {
 
     @Override
     public void setInfoUnlocked(String infoUnlocked) {
-
     }
 
     @Override
@@ -34,6 +34,20 @@ public class InfoObject extends Element implements GameObject {
 
     @Override
     public void interact() {
+    }
+    @Override
+    public boolean isPrinted() {
+        return printed;
+    }
+
+    @Override
+    public void setPrinted() {
+        printed = true;
+    }
+
+    @Override
+    public void setUnlocked() {
+
     }
 
 }

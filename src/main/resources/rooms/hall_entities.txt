@@ -1,12 +1,12 @@
 I 10 6 0
 "Blood stained floor."
-"Pieces of glass can be seen next to it."
+"Pieces of glass can /be seen next to it."
 I 8 3 0
 "It's pitch black outside."
-I 5 6 0
-"Lolita Vladimir Nab... 1984 George Orw..."
-"There's a newspaper cutout:"
-"FAMOUS LOUVRE PAINTING SOLD to an Hollywood private collector!"
+I 5 5 0
+"Lolita Vladimir Nab.../ 1984 George Orw..."
+I 5 7 0
+"There's a newspaper cutout:/FAMOUS LOUVRE PAINTING SOLD to an Hollywood/private collector!"
 "A celebrated masterpiece from the Louvre Museum has found a new home in the heart of Hollywood."
 "Purchased by an unnamed private collector, the painting's relocation has sparked waves of curiosity and controversy in the art world."
 W 8 15

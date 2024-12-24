@@ -8,6 +8,8 @@ public class Vaccum extends Element implements GameObject  {
     private String infoUnlocked;
     private boolean unlocked = false;
 
+    private boolean printed;
+
     public Vaccum(int x, int y, char link) {
         super(x, y);
         this.link = link;
@@ -57,5 +59,14 @@ public class Vaccum extends Element implements GameObject  {
         if(!isUnlocked()){
             setUnlocked();
         }
+    }
+    @Override
+    public boolean isPrinted() {
+        return printed;
+    }
+
+    @Override
+    public void setPrinted() {
+        printed = true;
     }
 }

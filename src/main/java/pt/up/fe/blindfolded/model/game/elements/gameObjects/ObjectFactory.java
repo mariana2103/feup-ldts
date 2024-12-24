@@ -7,6 +7,7 @@ public class ObjectFactory {
             case 'S' -> new Shovel(x, y, link);
             case 'V' -> new Vaccum(x, y, link);
             case 'I' -> new InfoObject(x, y);
+            case 'F' -> new Leash(x, y, link);
             default -> throw new IllegalArgumentException("Unknown character type: " + type);
         };
     }
