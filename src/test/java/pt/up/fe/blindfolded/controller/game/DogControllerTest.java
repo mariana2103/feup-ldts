@@ -2,27 +2,11 @@ package pt.up.fe.blindfolded.controller.game;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import pt.up.fe.blindfolded.controller.game.DogController;
-import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
-import pt.up.fe.blindfolded.model.game.elements.dog.DogDirection;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 import pt.up.fe.blindfolded.model.game.room.Room;
 
 import java.util.Arrays;
-import static org.mockito.Mockito.*;
-import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import pt.up.fe.blindfolded.controller.game.DogController;
-import pt.up.fe.blindfolded.model.Position;
-import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
-import pt.up.fe.blindfolded.model.game.elements.dog.DogDirection;
-import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
-import pt.up.fe.blindfolded.model.game.room.Room;
-
-import java.util.Arrays;
-
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 

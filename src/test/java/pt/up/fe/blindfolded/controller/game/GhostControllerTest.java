@@ -3,7 +3,6 @@ package pt.up.fe.blindfolded.controller.game;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pt.up.fe.blindfolded.Game;
-import pt.up.fe.blindfolded.controller.game.GhostController;
 import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.ghost.Ghost;
@@ -15,7 +14,6 @@ import java.io.IOException;
 import java.util.Collections;
 
 import static org.mockito.Mockito.*;
-import static org.junit.jupiter.api.Assertions.*;
 
 class GhostControllerTest {
 

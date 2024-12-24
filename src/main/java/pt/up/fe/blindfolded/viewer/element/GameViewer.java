@@ -5,6 +5,10 @@ import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.gui.LanternaGUI;
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.Element;
+import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
+import pt.up.fe.blindfolded.model.game.elements.ghost.Ghost;
+import pt.up.fe.blindfolded.model.game.elements.room.Tile;
+import pt.up.fe.blindfolded.model.game.elements.room.Wall;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 import pt.up.fe.blindfolded.model.game.room.Room;
 import pt.up.fe.blindfolded.viewer.StateViewer;
@@ -57,10 +61,11 @@ public class GameViewer<T extends Room> extends StateViewer<T> {
 
 
     public void drawElements(LanternaGUI lanternaGUI) {
-        iterateAndDraw(lanternaGUI, getModel().getTiles(), tileViewer);
-        iterateAndDraw(lanternaGUI, getModel().getWalls(), wallViewer);
-        iterateAndDraw(lanternaGUI, getModel().getDogs(), dogViewer);
-        iterateAndDraw(lanternaGUI, getModel().getGhosts(), ghostViewer);
+        iterateAndDraw(lanternaGUI, getModel().getElementsByType(Tile.class), tileViewer);
+        iterateAndDraw(lanternaGUI, getModel().getElementsByType(Wall.class), wallViewer);
+        iterateAndDraw(lanternaGUI, getModel().getElementsByType(Dog.class), dogViewer);
+        iterateAndDraw(lanternaGUI, getModel().getElementsByType(Ghost.class), ghostViewer);
+
         drawElement(lanternaGUI, getModel().getWinston(), winstonViewer);
         if (getModel().getWinston().isInteracted() != null){
             if (getModel().getWinston().isInteracted().isPrinted()){
