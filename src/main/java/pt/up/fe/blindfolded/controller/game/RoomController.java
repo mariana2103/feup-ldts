@@ -34,7 +34,6 @@ public class RoomController extends GameController {
             winstonController.step(game, action, time);
             dogController.step(game, action, time);
             ghostController.step(game, action, time);
-            //npcObjectController.step(game, action, time);
         }
     }
 }

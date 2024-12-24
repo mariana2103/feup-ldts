@@ -17,4 +17,5 @@ public class Tile extends Element {
     public char getCharacter() {
         return character;
     }
+
 }

@@ -4,7 +4,6 @@ import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.gameObjects.*;
 import pt.up.fe.blindfolded.model.game.elements.room.Door;
 import pt.up.fe.blindfolded.model.game.elements.room.Tile;
-import pt.up.fe.blindfolded.model.game.elements.*;
 import pt.up.fe.blindfolded.model.game.elements.dog.Dog;
 import pt.up.fe.blindfolded.model.game.elements.ghost.Ghost;
 import pt.up.fe.blindfolded.model.game.elements.room.Wall;
@@ -20,8 +19,6 @@ public class Room {
     private List <Dog> dogs;
     private List <Ghost> ghosts;
     private static Winston winston;
-
-    private List<NPC> nPCs;
     private List<Tile> tiles;
     private List<Key> keys;
     private List<Lock> locks;
@@ -38,7 +35,7 @@ public class Room {
         this.width = width;
         this.height = height;
         if (winston == null){
-            winston = new  Winston(8,14);
+            winston = new Winston(8,14);
         }
     }
 
@@ -71,16 +68,6 @@ public class Room {
 
         if (winston.getPosition().equals(position)) { //dogs and other npcs cant clash with him
             return false;
-        }
-
-
-        // Check NPCs
-        if (nPCs != null) {
-            for (NPC npc : nPCs) {
-                if (npc.getPosition().equals(position)) {
-                    return false;
-                }
-            }
         }
 
         // Check locks
@@ -122,15 +109,6 @@ public class Room {
         return null;
     }
 
-    public Ghost isGhost(Position position) {
-        for (Ghost ghost : ghosts){
-            if (ghost.getPosition().equals(position)){
-                return ghost;
-            }
-        }
-        return null;
-    }
-
     public int getWidth() {
         return width;
     }
@@ -143,7 +121,7 @@ public class Room {
     public Winston getWinston() {return winston;}
 
     public void setWinston(Winston winston) {
-        this.winston = winston;
+        Room.winston = winston;
     }
 
     //DOG
@@ -162,14 +140,6 @@ public class Room {
         this.ghosts = ghost;
     }
 
-    //NPCS
-    public void setNPCs(List<NPC> nPCs) {
-        this.nPCs = nPCs;
-    }
-
-    public List<NPC> getNPCs() {
-        return nPCs;
-    }
 
     //TILES
     public List<Tile> getTiles() {
@@ -191,36 +161,17 @@ public class Room {
     //INFOOBJECTS
     public void setInfoObjects(List<InfoObject> infoObjects) {
 
-        this.infoObjects = infoObjects;;
+        this.infoObjects = infoObjects;
         for (InfoObject infoObject : infoObjects) {
             System.out.println(infoObject); // This assumes InfoObject has a proper toString() method
         }
     }
-
-    public List<InfoObject> getInfoObjects() {
-        return infoObjects;
-    }
-
-    //KEYS
-    public List<Key> getKeys() {
-        return keys;
-    }
-
     public void setKeys(List<Key> keys) {
         this.keys= keys;
     }
 
-    //LOCKS
-    public List<Lock> getLocks() {
-        return locks;
-    }
-
     public void setLocks(List<Lock> locks) {
         this.locks= locks;
-    }
-
-    public List<Door> getDoors() {
-        return this.doors;
     }
 
     public void setDoors(List<Door> doors) {
@@ -228,18 +179,11 @@ public class Room {
     }
 
 
-    public List<Shovel> getShovels() {
-        return this.shovels;
-    }
-
     public void setShovels(List<Shovel> shovels) {
         this.shovels = shovels;
     }
 
 
-    public List<Vaccum> getVaccums() {
-        return this.vaccums;
-    }
 
     public void setVaccums(List<Vaccum> vaccums) {
         this.vaccums = vaccums;
@@ -250,23 +194,7 @@ public class Room {
     }
 
 
-    /*public boolean isNPC(Position position) {
-        for (NPC npc : nPCs)
-            if (npc.getPosition().equals(position))
-                return true;
-        return false;
-    }
-     */
 
-
-    public Door getDoor(Position position) {
-        for (Door door: doors) { // Assuming `elements` is a collection of all elements
-            if (door.getPosition().equals(position)) {
-                return door; // Return the Door object at the position
-            }
-        }
-        return null; // No Door found at the position
-    }
 
     public GameObject getObject(Position position) {
         for (Lock lock : locks)
@@ -298,9 +226,6 @@ public class Room {
         return (getObject(position) != null);
     }
 
-    public boolean isKey(Position position) {
-        return (getObject(position) instanceof Key);
-    }
 
     public List<Ghost> getGhosts() {
         return this.ghosts;

@@ -1,0 +1,61 @@
+F 3 2 0
+"You found a dog leash!"
+"You already have a leash."
+I 4 4 0
+"Fresh holes on the ground..."
+I 11 5 0
+"Fresh holes on the ground..."
+I 12 9 0
+"Fresh holes on the ground..."
+I 3 7 0
+"Fresh holes on the ground..."
+I 12 11 0
+"Carrot Plantation"
+S 13 11 0
+"This is a sign"
+"Carrot Plantation"
+
+
+D 0 1 1
+D 0 2 1
+D 0 3 1
+D 0 4 1
+D 0 5 1
+D 0 6 1
+D 0 7 1
+D 0 8 1
+D 0 9 1
+D 0 10 1
+D 0 11 1
+D 0 12 1
+D 0 13 1
+D 0 14 1
+D 0 15 1
+D 0 16 1
+D 0 17 1
+D 0 18 1
+D 0 19 1
+D 0 20 1
+C 8 2
+C 9 3
+C 7 4
+I 6 5 0
+"Big hole in the ground."
+I 4 5 0
+"Big hole in the ground."
+I 6 5 0
+"Big hole in the ground."
+I 5 5 0
+"Big hole in the ground."
+I 4 4 0
+"Big hole in the ground."
+S 6 6 1
+"You found a shovel."
+"You already have the shovel."
+I 13 14 0
+"Boxes with junk from moving."
+V 13 14 2
+"You found a vaccum cleaner."
+"You already have the vaccum."
+K 9 9 1
+L 3 3 1
