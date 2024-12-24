@@ -19,7 +19,7 @@ D 16 18 1
 D 16 19 1
 D 16 20 1
 I 6 5 0
-"Big hole on the ground."
+"Big hole in the ground."
 I 4 5 0
 "Big hole in the ground."
 I 6 5 0
@@ -28,7 +28,7 @@ I 5 5 0
 "Big hole in the ground."
 I 4 4 0
 "Big hole in the ground."
-S 5 5 1
+S 6 6 1
 "You found a shovel."
 "You already have the shovel."
 I 13 14 0

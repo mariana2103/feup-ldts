@@ -7,6 +7,7 @@ public class Leash extends Element implements GameObject {
     private String info;
     private String infoUnlocked;
     private boolean unlocked = false;
+    private boolean printed;
 
     public Leash(int x, int y, char link) {
         super(x, y);
@@ -56,5 +57,14 @@ public class Leash extends Element implements GameObject {
         if(!isUnlocked()){
             setUnlocked();
         }
+    }
+    @Override
+    public boolean isPrinted() {
+        return printed;
+    }
+
+    @Override
+    public void setPrinted() {
+        printed = true;
     }
 }

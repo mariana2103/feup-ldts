@@ -12,6 +12,7 @@ public class Dog extends NPC implements GameObject {
     private int leftBound;
     private int rightBound;
     private boolean movingRight;
+    private boolean printed;
 
     public Dog(int x, int y) {
         super(x, y);
@@ -85,6 +86,22 @@ public class Dog extends NPC implements GameObject {
     public void interact() {
         interact(null);
     }
+
+    @Override
+    public boolean isPrinted() {
+        return printed;
+    }
+
+    @Override
+    public void setPrinted() {
+        printed = true;
+    }
+
+    @Override
+    public void setUnlocked() {
+
+    }
+
     public void interact(List<GameObject> inventory) {
         // If this object is already a Dog, no need for pattern matching
         if (this instanceof Dog) {

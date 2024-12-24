@@ -15,19 +15,38 @@ import java.util.List;
 public class DogController extends GameController {
     private long lastMovement;
     private final List<Dog> dogs;
+    private static boolean moving =true;
 
     public DogController(Room room) {
         super(room);
         this.dogs = room.getDogs();
     }
 
+    public static void setStoped() {
+        moving = false;
+    };
+
+    public static void setMoving() {
+        moving = true;
+    };
+
+    public static boolean isStoped() {
+        return (!moving);
+    }
+
     @Override
     public void step(Game game, GUI.ACTION action, long time) throws IOException {
-        if (time - lastMovement > 250) {
+        if (time - lastMovement > 250 && moving) {
             for (Dog dog : getModel().getDogs()) {
                 moveDog(dog);
             }
             this.lastMovement = time;
+        }
+        else if (!moving){
+            for (Dog dog : getModel().getDogs()) {
+                dog.setState(new IdleState(DogDirection.LEFT));
+            }
+
         }
     }
 

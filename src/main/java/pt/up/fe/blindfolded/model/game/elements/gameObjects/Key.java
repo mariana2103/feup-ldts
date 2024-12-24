@@ -7,6 +7,7 @@ public class Key extends Element implements GameObject {
     private String info;
     private String infoUnlocked;
     private boolean used = false;
+    private boolean printed;
 
     public Key(int x, int y, char link) {
         super(x, y);
@@ -54,5 +55,14 @@ public class Key extends Element implements GameObject {
         if(!isUnlocked()){
             setUnlocked();
         }
+    }
+    @Override
+    public boolean isPrinted() {
+        return printed;
+    }
+
+    @Override
+    public void setPrinted() {
+        printed = true;
     }
 }

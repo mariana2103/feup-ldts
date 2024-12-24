@@ -289,8 +289,8 @@ public class Room {
     }
     public InfoObject getInfoObject(Position position) {
         for (InfoObject info : infoObjects)
-            if (info.getPosition().equals(position))
-                return info;
+            if (info.getPosition().equals(position)){
+                return info;}
         return null;
 
     }

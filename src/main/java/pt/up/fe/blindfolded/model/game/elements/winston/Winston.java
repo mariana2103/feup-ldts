@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Winston extends Element {
-    private String information;
+    private String information = null;
     private  int velocity;
     private boolean interactable = false;
     private static List<GameObject> inventory = new ArrayList<>();
@@ -82,6 +82,9 @@ public class Winston extends Element {
     public void addInventory(GameObject key) {
         inventory.add(key);
     }
+    public List<GameObject> getInventory() {
+        return inventory;
+    }
 
     public Character getCharacter() {
         return 'W';
@@ -138,15 +141,12 @@ public class Winston extends Element {
     public String getInfo() {
         return this.info;
     }
-    public void setInformation(String info) {
-        this.information = info;
+
+    public void setInformation(String information) {
+        this.information = information;
     }
     public void setNoInformation() {
         this.information = null;
-    }
-
-    public String getInformation() {
-        return this.information;
     }
 
     public String hasInformation() {

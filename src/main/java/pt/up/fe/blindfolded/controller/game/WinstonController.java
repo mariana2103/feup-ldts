@@ -4,6 +4,7 @@ import pt.up.fe.blindfolded.Game;
 import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.gameObjects.GameObject;
+import pt.up.fe.blindfolded.model.game.elements.gameObjects.Leash;
 import pt.up.fe.blindfolded.model.game.elements.gameObjects.Lock;
 import pt.up.fe.blindfolded.model.game.elements.winston.IdleState;
 import pt.up.fe.blindfolded.model.game.elements.winston.WalkingState;
@@ -15,6 +16,7 @@ import pt.up.fe.blindfolded.states.GamePlayState;
 
 import java.awt.*;
 import java.io.IOException;
+
 
 public class WinstonController extends GameController {
     private final Winston winston;
@@ -39,7 +41,7 @@ public class WinstonController extends GameController {
             getModel().getWinston().setNoInformation();
         }
 
-        if (isNearDog) {
+        if (isNearDog || !(DogController.isStoped())) {
             moveCounter++;
         } else {
             moveCounter = 0;
@@ -49,7 +51,7 @@ public class WinstonController extends GameController {
         switch (action) {
             case UP -> {
                 moveWinston(WinstonDirection.UP);
-                if (!isNearDog || moveCounter >= MOVE_THRESHOLD) {
+                if (DogController.isStoped() || !isNearDog || moveCounter >= MOVE_THRESHOLD) {
                     updateWinstonPosition(0, -NORMAL_SPEED, action, game);
                     moveCounter = 0;
                 } else {
@@ -59,30 +61,30 @@ public class WinstonController extends GameController {
             }
             case DOWN -> {
                 moveWinston(WinstonDirection.DOWN);
-                if (!isNearDog || moveCounter >= MOVE_THRESHOLD) {
+                if (DogController.isStoped() || !isNearDog || moveCounter >= MOVE_THRESHOLD) {
                     updateWinstonPosition(0, NORMAL_SPEED, action, game);
                     moveCounter = 0;
-                } else {
+                }else {
                     handleDogClash();
                 }
                 winston.setNoInteracted();
             }
             case LEFT -> {
                 moveWinston(WinstonDirection.LEFT);
-                if (!isNearDog || moveCounter >= MOVE_THRESHOLD) {
+                if (DogController.isStoped() || !isNearDog || moveCounter >= MOVE_THRESHOLD) {
                     updateWinstonPosition(-NORMAL_SPEED, 0, action, game);
                     moveCounter = 0;
-                } else {
+                }else {
                     handleDogClash();
                 }
                 winston.setNoInteracted();
             }
             case RIGHT -> {
                 moveWinston(WinstonDirection.RIGHT);
-                if (!isNearDog || moveCounter >= MOVE_THRESHOLD) {
+                if (DogController.isStoped() || !isNearDog || moveCounter >= MOVE_THRESHOLD) {
                     updateWinstonPosition(NORMAL_SPEED, 0, action, game);
                     moveCounter = 0;
-                } else {
+                }else {
                     handleDogClash();
                 }
                 winston.setNoInteracted();
@@ -190,19 +192,38 @@ public class WinstonController extends GameController {
      }
 
      private void handleInteraction () {
+        if (isNearDog) {
+            checkLeash();
+        }
          GameObject interactable = checkObjects(getModel().getWinston().getPosition());
          if (interactable != null) {
              winston.setInteracted(interactable);
+             if (interactable.isUnlocked()){
+                 interactable.setPrinted();
+             }
              winston.setInfo(interactable.getInfo());
              winston.setInfoUnlocked(interactable.getInfoUnlocked());
-             interactable.interact();
+             interactable.setUnlocked();
              if (!(interactable instanceof Lock)) {
                  winston.addInventory(interactable);
+
              }
+
          }
      }
 
-     //DOG CLASH ###################################################
+    private void checkLeash() {
+        // Iterate over each object in the inventory
+        for (GameObject object : winston.getInventory()) {
+            // Check if the object is an instance of the Leash class
+            if (object instanceof Leash) {
+                object.interact();
+                DogController.setStoped();
+            }
+        }
+    }
+
+    //DOG CLASH ###################################################
      private void handleDogClash () {
          Position currentPos = winston.getPosition();
 

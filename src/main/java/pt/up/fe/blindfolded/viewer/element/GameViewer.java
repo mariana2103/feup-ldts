@@ -69,18 +69,19 @@ public class GameViewer<T extends Room> extends StateViewer<T> {
         iterateAndDraw(lanternaGUI, getModel().getLocks(), lockViewer);
         drawElement(lanternaGUI, getModel().getWinston(), winstonViewer);
         if (getModel().getWinston().isInteracted() != null){
-            if (getModel().getWinston().isInteracted().isUnlocked()){
+            if (getModel().getWinston().isInteracted().isPrinted()){
                 entryViewer.draw(new Position(20,270),
                         getModel() .getWinston().getInfoUnlocked(),
                         StateViewer.GameTextColor,
                         lanternaGUI,
                         1);
             }
-            else entryViewer.draw(new Position(20,270),
+            else {entryViewer.draw(new Position(20,270),
                     getModel() .getWinston().getInfo(),
                     StateViewer.GameTextColor,
                     lanternaGUI,
-                    1);
+                    1);}
+
         }
         else if (getModel().getWinston().isInteractable()){
             entryViewer.draw(new Position(20, 280),
@@ -90,11 +91,16 @@ public class GameViewer<T extends Room> extends StateViewer<T> {
                     1);
         }
         if (getModel().getWinston().hasInformation() != null){
-            entryViewer.draw(new Position(20, 260),
-                    getModel().getWinston().hasInformation(),
-                    StateViewer.GameTextColor,
-                    lanternaGUI,
-                    1);
+            String[] lines = getModel().getWinston().hasInformation().split("/");
+            for (int i = 0; i < lines.length; i++) {
+                entryViewer.draw(
+                        new Position(20, 260 + (i*10)),
+                        lines[i],
+                        StateViewer.notSelectedColor,
+                        lanternaGUI,
+                        1);
+
+            }
         }
 
         Winston winston = getModel().getWinston();
