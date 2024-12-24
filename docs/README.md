@@ -236,4 +236,8 @@ Additionally, some of our classes could be considered "lazy," as we kept them fo
 until the end. These classes could benefit from refactoring to improve clarity and maintainability.
 
 ## TESTING
+Unit Testing for the testable sections of our code (Model, View, Controller, States, GUI, Sound)
+Mocks have been used in conjunction with Unit Tests
+
+
  
