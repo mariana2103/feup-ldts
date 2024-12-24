@@ -17,6 +17,8 @@ public class Door extends Element {
         characterToFileMap.put('4', "hall");
         characterToFileMap.put('5', "kitchen");
         characterToFileMap.put('6', "livingroom");
+        characterToFileMap.put('7', "leave");
+
 
     }
 

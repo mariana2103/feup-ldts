@@ -13,15 +13,17 @@ import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 import pt.up.fe.blindfolded.model.game.elements.winston.WinstonDirection;
 import pt.up.fe.blindfolded.model.game.room.Room;
 import pt.up.fe.blindfolded.model.game.room.RoomRender;
+import pt.up.fe.blindfolded.model.questionaire.Questionaire;
 import pt.up.fe.blindfolded.states.GamePlayState;
+import pt.up.fe.blindfolded.states.QuestionaireState;
 
 import java.awt.*;
 import java.io.IOException;
+import java.util.Objects;
 
 public class WinstonController extends Controller<Room> {
     private final Winston winston;
     private static final int NORMAL_SPEED = 1;
-    private Position lastValidPosition;
     boolean isNearDog;
     private int moveCounter = 0;
     private static final int MOVE_THRESHOLD = 20; // ONLY MOVE EVRY 21 INPUTS WHN NEAR DOG
@@ -30,7 +32,6 @@ public class WinstonController extends Controller<Room> {
         super(room);
         this.winston = room.getWinston();
         this.isNearDog = false;
-        this.lastValidPosition = winston.getPosition();
     }
 
     @Override
@@ -45,7 +46,6 @@ public class WinstonController extends Controller<Room> {
             moveCounter++;
         } else {
             moveCounter = 0;
-            lastValidPosition = winston.getPosition(); // Update last valid position when not near dog
         }
 
         switch (action) {
@@ -100,7 +100,11 @@ public class WinstonController extends Controller<Room> {
         if (getModel().isDoor(newPosition) != null) {
             winston.setPosition(newPosition);
             winston.reversePosition(action, newPosition, getModel().getWidth(), getModel().getHeight());
-            game.setState(new GamePlayState(new RoomRender(getModel().isDoor(newPosition).getFileName()).createRoom(), game.getSpriteLoader()));
+            if (Objects.equals(getModel().isDoor(newPosition).getFileName(), "leave")){
+                    game.setState(new QuestionaireState(new Questionaire(),game.getSpriteLoader()));
+
+            }
+            else game.setState(new GamePlayState(new RoomRender(getModel().isDoor(newPosition).getFileName()).createRoom(), game.getSpriteLoader()));
         }
 
         //Is winston able to go to that position ? - through isValid(and ismpty()) Position()
