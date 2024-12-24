@@ -19,7 +19,7 @@ public class Game {
     public Game() throws FontFormatException, IOException, URISyntaxException {
         this.gui = new LanternaGUI(272, 304); //15 10
         this.spriteLoader = new SpriteLoader();
-        this.state = new MenuState(new Menu("Menu", Arrays.asList("Start", "Controls","Exit")),spriteLoader);
+        this.state = new MenuState(new Menu("Menu", Arrays.asList("Start", "Exit")),spriteLoader);
     }
 
     public static void main(String[] args) throws IOException, FontFormatException, URISyntaxException {
