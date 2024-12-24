@@ -118,7 +118,7 @@ public class WinstonController extends Controller<Room> {
         if (position.getX() < 0 || position.getY() < 0) return false;
         if (position.getX() >= getModel().getWidth() ||
                 position.getY() >= getModel().getHeight()) return false;
-        return getModel().isEmpty(position);//|| getModel().isObject(position);
+        return getModel().isEmpty(position);
     }
 
     //OBJECT AND INTERABILITY ####################################################

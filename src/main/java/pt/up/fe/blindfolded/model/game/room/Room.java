@@ -1,5 +1,6 @@
 package pt.up.fe.blindfolded.model.game.room;
 
+import pt.up.fe.blindfolded.controller.game.DogController;
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.gameObjects.*;
 import pt.up.fe.blindfolded.model.game.elements.room.Door;
@@ -50,7 +51,7 @@ public class Room {
             }
         }
 
-        if (dogs != null) {
+        if (dogs != null && (!DogController.isStopped())) {
             for (Dog doggo : dogs) {
                 if (doggo.getPosition().equals(position)) {
                     return false;
