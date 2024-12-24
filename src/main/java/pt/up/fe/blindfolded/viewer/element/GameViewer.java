@@ -90,7 +90,7 @@ public class GameViewer<T extends Room> extends StateViewer<T> {
                     1);
         }
         if (getModel().getWinston().hasInformation() != null){
-            entryViewer.draw(new Position(20, 240),
+            entryViewer.draw(new Position(20, 260),
                     getModel().getWinston().hasInformation(),
                     StateViewer.GameTextColor,
                     lanternaGUI,
