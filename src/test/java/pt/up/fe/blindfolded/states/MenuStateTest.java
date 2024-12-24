@@ -61,12 +61,6 @@ public class MenuStateTest {
         assertNotNull(menuViewer, "The viewer should be an instance of MenuViewer");
     }
 
-
-
-
-
-
-
     @Test
     public void testGetController() throws IOException, FontFormatException {
         // Create a mock or actual Menu instance

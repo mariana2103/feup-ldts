@@ -6,7 +6,7 @@ import pt.up.fe.blindfolded.model.questionaire.Questionaire;
 import pt.up.fe.blindfolded.viewer.SpriteLoader;
 import pt.up.fe.blindfolded.viewer.StateViewer;
 import pt.up.fe.blindfolded.viewer.ViewerManager;
-import pt.up.fe.blindfolded.viewer.questionaire.QuestionaireViewer;
+import pt.up.fe.blindfolded.viewer.questionaire.QuestionnaireViewer;
 
 import java.awt.*;
 import java.io.IOException;
@@ -18,7 +18,7 @@ public class QuestionaireState extends State<Questionaire> {
 
     @Override
     protected StateViewer<Questionaire> createStateViewer(ViewerManager viewerManager) throws IOException {
-        return new QuestionaireViewer<>(getModel(),viewerManager);
+        return new QuestionnaireViewer<>(getModel(),viewerManager);
     }
 
     @Override

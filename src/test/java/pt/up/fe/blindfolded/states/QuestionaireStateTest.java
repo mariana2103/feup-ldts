@@ -8,17 +8,17 @@ import org.junit.jupiter.api.Test;
 import pt.up.fe.blindfolded.controller.Controller;
 import pt.up.fe.blindfolded.controller.questionaire.QuestionaireController;
 import pt.up.fe.blindfolded.viewer.StateViewer;
+import pt.up.fe.blindfolded.viewer.ViewerManager;
 import pt.up.fe.blindfolded.viewer.menu.EntryViewer;
 import pt.up.fe.blindfolded.viewer.menu.LifeViewer;
-import pt.up.fe.blindfolded.viewer.questionaire.QuestionaireViewer;
 import pt.up.fe.blindfolded.model.questionaire.Questionaire;
-import pt.up.fe.blindfolded.viewer.ViewerManager;
 import pt.up.fe.blindfolded.viewer.SpriteLoader;
 
 import java.awt.*;
 import java.io.IOException;
 import org.junit.jupiter.api.AfterEach;
 import org.mockito.MockedStatic;
+import pt.up.fe.blindfolded.viewer.questionaire.QuestionnaireViewer;
 
 
 public class QuestionaireStateTest {
@@ -65,7 +65,7 @@ public class QuestionaireStateTest {
 
         // Check if the viewer is an instance of QuestionaireViewer
         assertNotNull(stateViewer, "StateViewer should be created");
-        assertInstanceOf(QuestionaireViewer.class, stateViewer, "StateViewer should be an instance of QuestionaireViewer");
+        assertInstanceOf(QuestionnaireViewer.class, stateViewer, "StateViewer should be an instance of QuestionaireViewer");
     }
 
     @Test

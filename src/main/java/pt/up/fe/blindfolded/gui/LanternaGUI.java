@@ -18,14 +18,18 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URISyntaxException;
+import java.util.Map;
 
 public class LanternaGUI implements GUI {
     private final Screen screen;
-    private int width;
-    private int height;
+    private final int width;
+    private final int height;
+    private static AWTTerminalFontConfiguration fontConfig;
 
     public LanternaGUI(Screen screen) {
         this.screen = screen;
+        this.width = 0;
+        this.height = 0;
     }
 
     public LanternaGUI(int width, int height) throws IOException, FontFormatException, URISyntaxException {
@@ -37,8 +41,7 @@ public class LanternaGUI implements GUI {
     }
 
     private Screen createScreen(Terminal terminal) throws IOException {
-        final Screen screen;
-        screen = new TerminalScreen(terminal);
+        final Screen screen = new TerminalScreen(terminal);
         screen.setCursorPosition(null);
         screen.startScreen();
         screen.doResizeIfNecessary();
@@ -54,21 +57,19 @@ public class LanternaGUI implements GUI {
         return terminalFactory.createTerminal();
     }
 
-    private AWTTerminalFontConfiguration loadFont() throws IOException, FontFormatException {
-        InputStream fontStream = getClass().getClassLoader().getResourceAsStream("fonts/font.otf");
-        if (fontStream == null) {
-            throw new FileNotFoundException("Font file 'fonts/cutefont.ttf' not found!");
+    AWTTerminalFontConfiguration loadFont() throws IOException, FontFormatException {
+        if (fontConfig == null) {
+            InputStream fontStream = getClass().getClassLoader().getResourceAsStream("fonts/font.otf");
+            Font font = Font.createFont(Font.TRUETYPE_FONT, fontStream);
+            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+            ge.registerFont(font);
+
+            fontConfig = AWTTerminalFontConfiguration.newInstance(font.deriveFont(Font.PLAIN, 2));
         }
-
-        Font font = Font.createFont(Font.TRUETYPE_FONT, fontStream);
-        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-        ge.registerFont(font);
-
-        Font loadedFont = font.deriveFont(Font.PLAIN, 2);
-        return AWTTerminalFontConfiguration.newInstance(loadedFont);
+        return fontConfig;
     }
 
-
+    @Override
     public ACTION getNextAction() throws IOException {
         KeyStroke keyStroke = screen.pollInput();
         if (keyStroke == null) return ACTION.NONE;
@@ -77,59 +78,20 @@ public class LanternaGUI implements GUI {
         if (keyStroke.getKeyType() == KeyType.Character && keyStroke.getCharacter() == 'q') return ACTION.QUIT;
 
         if (keyStroke.getKeyType() == KeyType.Character) {
-            switch (keyStroke.getCharacter()) {
-                case 'w': return ACTION.UP;
-                case 'd': return ACTION.RIGHT;
-                case 's': return ACTION.DOWN;
-                case 'a': return ACTION.LEFT;
-                case 'e': return ACTION.INTERACT;
-                case 'W': return ACTION.UP;
-                case 'D': return ACTION.RIGHT;
-                case 'S': return ACTION.DOWN;
-                case 'A': return ACTION.LEFT;
-                case 'E': return ACTION.INTERACT;
-            }
+            Map<Character, ACTION> actionMap = Map.of(
+                    'w', ACTION.UP, 'W', ACTION.UP,
+                    'd', ACTION.RIGHT, 'D', ACTION.RIGHT,
+                    's', ACTION.DOWN, 'S', ACTION.DOWN,
+                    'a', ACTION.LEFT, 'A', ACTION.LEFT,
+                    'e', ACTION.INTERACT, 'E', ACTION.INTERACT
+            );
+
+            return actionMap.getOrDefault(keyStroke.getCharacter(), ACTION.NONE);
         }
 
         if (keyStroke.getKeyType() == KeyType.Enter) return ACTION.SELECT;
 
         return ACTION.NONE;
-    }
-
-    public void drawInfoObject(Position position) {
-        drawCharacter(position.getX(), position.getY(), 'I', "#CC0000","#eef5ed");
-    }
-
-
-    public void drawKey(Position position) {drawCharacter(position.getX(), position.getY(), 'K', "#9dbf9d","#eef5ed");}
-
-    public void drawLock(Position position) {drawCharacter(position.getX(), position.getY(), 'L', "#9dbf9d","#eef5ed");}
-
-    public void drawDoor(Position position) {drawCharacter(position.getX(), position.getY(), 'D', "#9dbf9d","#eef5ed");}
-
-    private void drawCharacter(int x, int y, char c, String color, String backgroundColor) {
-        TextGraphics tg = screen.newTextGraphics();
-        tg.setForegroundColor(TextColor.Factory.fromString(color));  // Set the text color
-        tg.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));  // Set the background color
-
-        // Draw the character at the specified position
-        tg.putString(x, y, "" + c);  // Place the character at the position
-    }
-
-    public void paintBackground(String color) {
-        TextGraphics tg = screen.newTextGraphics();
-        tg.setBackgroundColor(TextColor.Factory.fromString(color));
-
-        // Get the terminal size (width and height)
-        int width = screen.getTerminalSize().getColumns();
-        int height = screen.getTerminalSize().getRows();
-
-        // Fill the screen with the background color
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                tg.putString(x, y, " ");  // Draw a space character to apply the background
-            }
-        }
     }
 
     @Override
@@ -149,14 +111,17 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawPixel(double x, double y, TextColor color) {
-        TextGraphics tg = screen.newTextGraphics();
+        TextGraphics tg = getTextGraphics();
         tg.setBackgroundColor(color);
         tg.setCharacter((int) x, (int) y, ' ');
     }
 
+    private TextGraphics getTextGraphics() {
+        return screen.newTextGraphics(); // Reuse the TextGraphics object if needed
+    }
+
     @Override
     public int getWidth() {
-
         return width;
     }
 
@@ -167,22 +132,9 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawRectangle(double x, double y, int width, int height, TextColor color) {
-        if (width > 0 && height > 0) {
-            TextGraphics tg = screen.newTextGraphics();
-            tg.setBackgroundColor(color);
-            tg.fillRectangle(new TerminalPosition((int) x, (int) y), new TerminalSize(width, height), ' ');
-        }
-    }
 
-    @Override
-    public void drawText(Position position, String text, String color, String backgroundColor) {
-        TextGraphics tg = screen.newTextGraphics();
-        tg.setForegroundColor(TextColor.Factory.fromString(color));  // Set the text (foreground) color
-        tg.setBackgroundColor(TextColor.Factory.fromString(backgroundColor));  // Set the background color
-
-        // Put the text at the specified position
-        tg.putString(position.getX(), position.getY(), text);
+        TextGraphics tg = getTextGraphics();
+        tg.setBackgroundColor(color);
+        tg.fillRectangle(new TerminalPosition((int) x, (int) y), new TerminalSize(width, height), ' ');
     }
 }
-
-

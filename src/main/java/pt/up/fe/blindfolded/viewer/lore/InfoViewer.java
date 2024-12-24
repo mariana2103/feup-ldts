@@ -37,14 +37,14 @@ public class InfoViewer<T extends Info> extends StateViewer<T> {
     @Override
     public void draw(GUI gui) throws IOException {
         gui.clear();
-        drawBackgroundAndFrame(gui, StateViewer.frameColor, StateViewer.backgroundColor);
+        drawBackgroundAndFrame(gui, StateViewer.FRAME_COLOR, StateViewer.BACKGROUND_COLOR,5,5);
         // Draw the lore text starting at position (0, 0) to fill the whole page
         String[] lines = getModel().getLore().split("\n");
         for (int i = 0; i < lines.length; i++) {
             entryViewer.draw(
                     new Position(10, 10 + (i*15)),
                     lines[i],
-                    StateViewer.notSelectedColor,
+                    StateViewer.NOT_SELECTED_COLOR,
                     gui,
                     1);
 

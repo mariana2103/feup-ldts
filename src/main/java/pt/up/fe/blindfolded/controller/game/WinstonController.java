@@ -72,7 +72,6 @@ public class WinstonController extends GameController {
 
             }
         }
-
         checkObjects(winston.getPosition());
     }
 

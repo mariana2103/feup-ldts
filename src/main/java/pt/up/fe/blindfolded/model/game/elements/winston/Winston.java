@@ -138,6 +138,7 @@ public class Winston extends Element {
     public String getInfo() {
         return this.info;
     }
+
     public void setInformation(String info) {
         this.information = info;
     }

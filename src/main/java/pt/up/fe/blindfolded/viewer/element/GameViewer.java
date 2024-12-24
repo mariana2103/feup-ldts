@@ -23,8 +23,6 @@ public class GameViewer<T extends Room> extends StateViewer<T> {
     private final DogViewer dogViewer;
     private final GhostViewer ghostViewer;
     private long frameCount = 0;
-    private final LockViewer lockViewer;
-    private final KeyViewer keyViewer;
 
     private final EntryViewer entryViewer;
 
@@ -37,8 +35,6 @@ public class GameViewer<T extends Room> extends StateViewer<T> {
         this.winstonViewer = viewerManager.getWinstonViewer();
         this.dogViewer = viewerManager.getDogViewer();
         this.ghostViewer = viewerManager.getGhostViewer();
-        this.lockViewer = viewerManager.getLockViewer();
-        this.keyViewer = viewerManager.getKeyViewer();
         this.entryViewer = viewerManager.getEntryViewer();
     }
 
@@ -65,34 +61,32 @@ public class GameViewer<T extends Room> extends StateViewer<T> {
         iterateAndDraw(lanternaGUI, getModel().getWalls(), wallViewer);
         iterateAndDraw(lanternaGUI, getModel().getDogs(), dogViewer);
         iterateAndDraw(lanternaGUI, getModel().getGhosts(), ghostViewer);
-        iterateAndDraw(lanternaGUI, getModel().getKeys(), keyViewer);
-        iterateAndDraw(lanternaGUI, getModel().getLocks(), lockViewer);
         drawElement(lanternaGUI, getModel().getWinston(), winstonViewer);
         if (getModel().getWinston().isInteracted() != null){
             if (getModel().getWinston().isInteracted().isUnlocked()){
                 entryViewer.draw(new Position(20,270),
                         getModel() .getWinston().getInfoUnlocked(),
-                        StateViewer.GameTextColor,
+                        StateViewer.GAME_TEXT_COLOR,
                         lanternaGUI,
                         1);
             }
             else entryViewer.draw(new Position(20,270),
                     getModel() .getWinston().getInfo(),
-                    StateViewer.GameTextColor,
+                    StateViewer.GAME_TEXT_COLOR,
                     lanternaGUI,
                     1);
         }
         else if (getModel().getWinston().isInteractable()){
             entryViewer.draw(new Position(20, 280),
                     "Press 'E' to interact",
-                    StateViewer.GameTextColor,
+                    StateViewer.GAME_TEXT_COLOR,
                     lanternaGUI,
                     1);
         }
         if (getModel().getWinston().hasInformation() != null){
             entryViewer.draw(new Position(20, 260),
                     getModel().getWinston().hasInformation(),
-                    StateViewer.GameTextColor,
+                    StateViewer.GAME_TEXT_COLOR,
                     lanternaGUI,
                     1);
         }

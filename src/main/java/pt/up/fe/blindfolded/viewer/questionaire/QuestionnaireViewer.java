@@ -15,16 +15,19 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class QuestionaireViewer<T extends Questionaire> extends StateViewer<T> {
+public class QuestionnaireViewer<T extends Questionaire> extends StateViewer<T> {
     private final EntryViewer entryViewer;
     private final LifeViewer lifeViewer;
 
-    public QuestionaireViewer(T questionaire, ViewerManager viewerManager) throws IOException {
+    public QuestionnaireViewer(T questionaire, ViewerManager viewerManager) throws IOException {
         super(questionaire);
         this.entryViewer = viewerManager.getEntryViewer();
 
         this.lifeViewer = viewerManager.getLifeViewer();
-        loadQuestionFromFile("src/main/resources/text/questions.txt");
+        // Ensure the question is loaded only once
+        if (getModel().getQuestion() == null || getModel().getQuestion().isEmpty()) {
+            loadQuestionFromFile("src/main/resources/text/questions.txt");
+        }
     }
 
     public void loadQuestionFromFile(String filePath) throws IOException {
@@ -38,10 +41,13 @@ public class QuestionaireViewer<T extends Questionaire> extends StateViewer<T> {
             // Navigate to the starting line of the question
             while ((line = reader.readLine()) != null) {
                 if (currentLine == startLine) {
-                    // Save the question
-                    getModel().setQuestion(line);
+                    // Save the question, ensure it's only set once
+                    if (getModel().getQuestion() == null || getModel().getQuestion().isEmpty()) {
+                        getModel().setQuestion(line);
+                    }
 
                     // Read 4 lines for answers
+                    answers.clear();  // Clear the list before adding new answers
                     for (int i = 0; i < 4; i++) {
                         line = reader.readLine();
                         currentLine++;
@@ -74,22 +80,23 @@ public class QuestionaireViewer<T extends Questionaire> extends StateViewer<T> {
         }
     }
 
+
     @Override
     public void draw(GUI gui) throws IOException {
         gui.clear();
-        drawBackgroundAndFrame(gui, StateViewer.frameColor, StateViewer.backgroundColor);
+        drawBackgroundAndFrame(gui, StateViewer.FRAME_COLOR, StateViewer.BACKGROUND_COLOR, 5,5);
         for (int i = 0; i < getModel().getQuestion().size() ; i++)
             entryViewer.draw(
                     new Position(18, 65 + (i * 30)),
                     getModel().getQuestion().get(i),
-                    StateViewer.notSelectedColor,
+                    StateViewer.NOT_SELECTED_COLOR,
                     gui,
                     1);
         for (int i = 0; i < getModel().getNumberAnswers(); i++)
             entryViewer.draw(
                     new Position(21, 58 + ((i + 2) * 30)),
                     getModel().getAnswer(i),
-                    getModel().isSelected(i) ? StateViewer.selectedColor : StateViewer.notSelectedColor,
+                    getModel().isSelected(i) ? StateViewer.SELECTED_COLOR : StateViewer.NOT_SELECTED_COLOR,
                     gui,
                     1);
         for (int i = 0; i < Questionaire.getlives(); i++)
