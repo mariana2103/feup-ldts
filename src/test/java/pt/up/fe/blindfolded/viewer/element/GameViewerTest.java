@@ -5,10 +5,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pt.up.fe.blindfolded.gui.LanternaGUI;
 import pt.up.fe.blindfolded.model.Position;
-import pt.up.fe.blindfolded.model.game.elements.Element;
-import pt.up.fe.blindfolded.model.game.elements.gameObjects.GameObject;
-import pt.up.fe.blindfolded.model.game.elements.room.Tile;
-import pt.up.fe.blindfolded.model.game.elements.room.Wall;
 import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 import pt.up.fe.blindfolded.model.game.room.Room;
 import pt.up.fe.blindfolded.viewer.*;
@@ -16,7 +12,6 @@ import pt.up.fe.blindfolded.viewer.menu.EntryViewer;
 
 import java.io.IOException;
 import java.util.Collections;
-import java.util.List;
 
 class GameViewerTest {
 

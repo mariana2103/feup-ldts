@@ -109,4 +109,8 @@ public class GhostController extends GameController {
                 position.getY() < getModel().getHeight() &&
                 getModel().isEmpty(position);
     }
+
+    public long getLastMovement() {
+        return lastMovement;
+    }
 }

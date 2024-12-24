@@ -22,7 +22,7 @@ public class WinstonController extends Controller<Room> {
     private final Winston winston;
     private static final int NORMAL_SPEED = 1;
     private Position lastValidPosition;
-    private boolean isNearDog;
+    boolean isNearDog;
     private int moveCounter = 0;
     private static final int MOVE_THRESHOLD = 20; // ONLY MOVE EVRY 21 INPUTS WHN NEAR DOG
 
@@ -109,7 +109,7 @@ public class WinstonController extends Controller<Room> {
         }
     }
 
-    private boolean isValidPosition (Position position){
+    boolean isValidPosition(Position position){
         // Check room boundaries
         if (position.getX() < 0 || position.getY() < 0) return false;
         if (position.getX() >= getModel().getWidth() ||
@@ -211,7 +211,7 @@ public class WinstonController extends Controller<Room> {
         }
     }
 
-    private void updateDogProximity () {
+    void updateDogProximity() {
         Position currentPos = winston.getPosition();
         isNearDog = false;
 

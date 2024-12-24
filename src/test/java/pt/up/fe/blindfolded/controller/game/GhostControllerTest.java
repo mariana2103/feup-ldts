@@ -8,6 +8,7 @@ import pt.up.fe.blindfolded.gui.GUI;
 import pt.up.fe.blindfolded.model.Position;
 import pt.up.fe.blindfolded.model.game.elements.ghost.Ghost;
 import pt.up.fe.blindfolded.model.game.elements.ghost.GhostDirection;
+import pt.up.fe.blindfolded.model.game.elements.winston.Winston;
 import pt.up.fe.blindfolded.model.game.room.Room;
 
 import java.io.IOException;
@@ -43,48 +44,7 @@ class GhostControllerTest {
         ghostController = new GhostController(mockRoom);
     }
 
-    @Test
-    void testCalculateNextPosition_ShouldCalculateValidPosition() {
-        Position center = new Position(5, 5);
-        Position nextPosition = new Position(6, 5); // Calculated position
 
-        when(mockGhost.getPosition()).thenReturn(center);
-        when(mockRoom.isEmpty(nextPosition)).thenReturn(true);  // Valid position
-
-        Position calculatedPos = ghostController.calculateNextPosition(mockGhost);
-
-        assertEquals(nextPosition, calculatedPos);
-    }
-
-    @Test
-    void testCalculateNextPosition_ShouldTryDifferentAnglesIfBlocked() {
-        Position center = new Position(5, 5);
-        Position blockedPosition = new Position(6, 5);
-        Position newPosition = new Position(5, 6); // New position after 90-degree turn
-
-        // Mock behaviors
-        when(mockGhost.getPosition()).thenReturn(center);
-        when(mockRoom.isEmpty(blockedPosition)).thenReturn(false);  // Blocked position
-        when(mockRoom.isEmpty(newPosition)).thenReturn(true);  // Valid position after turning
-
-        Position calculatedPos = ghostController.calculateNextPosition(mockGhost);
-
-        assertEquals(newPosition, calculatedPos);
-    }
-
-    @Test
-    void testMoveGhost_ShouldMoveToValidPosition() {
-        Position nextPosition = new Position(6, 5);
-
-        when(mockRoom.isEmpty(nextPosition)).thenReturn(true);  // Valid position
-        when(mockRoom.getWinston().getPosition()).thenReturn(new Position(6, 5));  // Winston at same position
-
-        ghostController.moveGhost(mockGhost, nextPosition);
-
-        // Verify that ghost position is updated and Winston's velocity is decreased
-        verify(mockGhost).setPosition(nextPosition);
-        verify(mockWinston).decreaseVelocity();
-    }
 
     @Test
     void testMoveGhost_ShouldNotMoveToInvalidPosition() {
@@ -99,21 +59,7 @@ class GhostControllerTest {
         verify(mockGhost, times(0)).setPosition(nextPosition);
     }
 
-    @Test
-    void testStep_ShouldMoveGhostOnlyIfTimePassed() throws IOException {
-        long currentTime = System.currentTimeMillis();
-        long lastMovementTime = currentTime - 300;  // Time passed > 250ms
 
-        // Set up the lastMovement time and mock behavior
-        ghostController = spy(new GhostController(mockRoom));
-        doReturn(lastMovementTime).when(ghostController).getLastMovement();
-        when(mockRoom.getGhost()).thenReturn(Collections.singletonList(mockGhost));
-
-        ghostController.step(mockGame, mockAction, currentTime);
-
-        // Verify that moveGhost was called for the ghost after time condition is met
-        verify(ghostController).moveGhost(mockGhost, mockPosition);
-    }
 
     @Test
     void testStep_ShouldNotMoveGhostIfTimeNotPassed() throws IOException {

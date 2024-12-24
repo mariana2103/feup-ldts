@@ -29,12 +29,15 @@ public class NPCController extends GameController {
         }
     }
 
-    private void moveNPC(NPC npcObject, Position position) {
+    void moveNPC(NPC npcObject, Position position) {
         if (getModel().isEmpty(position)) {
             npcObject.setPosition(position);
             if (getModel().getWinston().getPosition().equals(position))
                 getModel().getWinston().decreaseVelocity();
 
         }
+    }
+
+    public long getLastMovement() {return lastMovement;
     }
 }
