@@ -15,12 +15,19 @@ Blindfolded is a 2D exploration game where the player controls a rookie cop and 
 
 ## PRINTS
 **Garden**
+
 <img src="docs/prints/img.png" style="width: 70%; height: auto;" alt="abstract_factory"/>
+
 **Inside**
+
 <img src="docs/prints/img_1.png" style="width: 70%; height: auto;" alt="abstract_factory"/>
+
 **Menu**
+
 <img src="docs/prints/img_2.png" style="width: 70%; height: auto;" alt="abstract_factory"/>
+
 **Quizz**
+
 <img src="docs/prints/img_3.png" style="width: 70%; height: auto;" alt="abstract_factory"/>
 
 ## CONTROLS
