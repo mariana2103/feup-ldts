@@ -39,7 +39,7 @@ walls, any object that's visible and even NPC's.
 
 ## GENERAL UML
 <p >
-  <img src="UML/blindfolded_uml.png" style = "width = 100%;" alt="General_UML"/>
+  <img src="UML/last_UML_Blindfolded.png" style = "width = 100%;" alt="General_UML"/>
 </p>
 
 ## DESIGN
