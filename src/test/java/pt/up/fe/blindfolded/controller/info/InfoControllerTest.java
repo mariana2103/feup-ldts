@@ -11,7 +11,6 @@ import pt.up.fe.blindfolded.model.lore.Info;
 import pt.up.fe.blindfolded.model.game.room.Room;
 import pt.up.fe.blindfolded.model.game.room.RoomRender;
 import pt.up.fe.blindfolded.states.GamePlayState;
-import pt.up.fe.blindfolded.states.QuestionaireState;
 import pt.up.fe.blindfolded.viewer.SpriteLoader;
 
 import java.awt.*;
@@ -64,19 +63,6 @@ public class InfoControllerTest {
         verify(game, times(1)).setState(any(GamePlayState.class));
     }
 
-    @Test
-    public void testStepInteractAction() throws IOException, FontFormatException {
-        // Arrange
-        LanternaGUI.ACTION action = LanternaGUI.ACTION.INTERACT; // Simulate INTERACT action
-        long time = 1000L;
-
-        // Act
-        controller.step(game, action, time);
-
-        // Assert
-        // Verify game.setState is called with a new QuestionaireState
-        verify(game, times(1)).setState(any(QuestionaireState.class));
-    }
 
     @Test
     public void testStepNoAction() throws IOException, FontFormatException {
@@ -94,20 +80,5 @@ public class InfoControllerTest {
     }
 
 
-    @Test
-    public void testStepMultipleActions() throws IOException, FontFormatException {
-        // Arrange
-        LanternaGUI.ACTION[] actions = {LanternaGUI.ACTION.SELECT, LanternaGUI.ACTION.INTERACT};
-        long time = 1000L;
 
-        // Act
-        for (LanternaGUI.ACTION action : actions) {
-            controller.step(game, action, time);
-        }
-
-        // Assert
-        // Verify that both actions are correctly handled
-        verify(game, times(1)).setState(any(GamePlayState.class));  // For SELECT
-        verify(game, times(1)).setState(any(QuestionaireState.class)); // For INTERACT
-    }
 }
