@@ -238,6 +238,13 @@ until the end. These classes could benefit from refactoring to improve clarity a
 ## TESTING
 Unit Testing for the testable sections of our code (Model, View, Controller, States, GUI, Sound)
 Mocks have been used in conjunction with Unit Tests
+Mutation Testing using Pitest
+<p >
+    <img src="Testing/pitest.png" alt=""/>
+  </p>
+<p >
+    <img src="Testing/coverage.png" alt=""/>
+  </p>
 
 
  
