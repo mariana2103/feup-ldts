@@ -1,9 +1,3 @@
-I 6 5 0
-"Big hole on the ground."
-"You found a shovel!"
-I 13 14 0
-"Boxes from moving."
-"You found a vacuum cleaner!"
 D 16 1 1
 D 16 2 1
 D 16 3 1
@@ -24,6 +18,8 @@ D 16 17 1
 D 16 18 1
 D 16 19 1
 D 16 20 1
+I 6 5 0
+"Big hole on the ground."
 I 4 5 0
 "Big hole in the ground."
 I 6 5 0
@@ -33,10 +29,11 @@ I 5 5 0
 I 4 4 0
 "Big hole in the ground."
 S 5 5 1
-"You found a shovel"
-"You already have the shovel"
-V 12 13 2
-"You found a vaccum"
-"You already have the vaccum"
-I 12 13 0
-"Moving boxes."
+"You found a shovel."
+"You already have the shovel."
+I 13 14 0
+"Boxes with junk from moving."
+V 13 14 2
+"You found a vaccum cleaner."
+"You already have the vaccum."
+

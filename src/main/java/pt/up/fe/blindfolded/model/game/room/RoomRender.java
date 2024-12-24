@@ -17,7 +17,6 @@ public class RoomRender extends RoomBuilder {
     private final List<String> entities_lines;
     private Winston winston;
     private int width, height;
-    List<Tile> tiles = new ArrayList<>();
 
     public RoomRender(String name) throws IOException {
         // Read map file
@@ -89,8 +88,6 @@ public class RoomRender extends RoomBuilder {
                         walls.add(wall);
                     }
                 }
-
-
             }
         }
         return walls;
@@ -208,6 +205,16 @@ public class RoomRender extends RoomBuilder {
             key.setInfo(params.info);
             key.setInfoUnlocked(params.infoUnlocked);
             return key;
+        });
+    }
+
+    @Override
+    protected List<Leash> createLeashes() {
+        return createObjects('F', params -> { //F for feeling like a freak on a leash with this project
+            Leash leash = (Leash) ObjectFactory.createObject(params.type, params.x, params.y, params.link);
+            leash.setInfo(params.info);
+            leash.setInfoUnlocked(params.infoUnlocked);
+            return leash;
         });
     }
 

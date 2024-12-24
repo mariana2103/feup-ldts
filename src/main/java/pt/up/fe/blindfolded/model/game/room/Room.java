@@ -30,6 +30,7 @@ public class Room {
     private List<Door> doors;
     private List<Shovel> shovels;
     private List<Vaccum> vaccums;
+    private List<Leash> leashes;
 
 
     public Room(int width, int height) {
@@ -37,9 +38,8 @@ public class Room {
         this.width = width;
         this.height = height;
         if (winston == null){
-            winston = new  Winston(5,5);
+            winston = new  Winston(8,14);
         }
-
     }
 
     //Checks collisions
@@ -113,6 +113,24 @@ public class Room {
         return null;
     }
 
+    public Dog isDog(Position position) {
+        for (Dog dog : dogs){
+            if (dog.getPosition().equals(position)){
+                return dog;
+            }
+        }
+        return null;
+    }
+
+    public Ghost isGhost(Position position) {
+        for (Ghost ghost : ghosts){
+            if (ghost.getPosition().equals(position)){
+                return ghost;
+            }
+        }
+        return null;
+    }
+
     public int getWidth() {
         return width;
     }
@@ -173,8 +191,7 @@ public class Room {
     //INFOOBJECTS
     public void setInfoObjects(List<InfoObject> infoObjects) {
 
-        this.infoObjects = infoObjects;
-        System.out.println("InfoObjects set: ");
+        this.infoObjects = infoObjects;;
         for (InfoObject infoObject : infoObjects) {
             System.out.println(infoObject); // This assumes InfoObject has a proper toString() method
         }
@@ -228,13 +245,18 @@ public class Room {
         this.vaccums = vaccums;
     }
 
+    public void setLeashes(List<Leash> leashes) {
+        this.leashes = leashes;
+    }
 
-    public boolean isNPC(Position position) {
+
+    /*public boolean isNPC(Position position) {
         for (NPC npc : nPCs)
             if (npc.getPosition().equals(position))
                 return true;
         return false;
     }
+     */
 
 
     public Door getDoor(Position position) {
@@ -259,6 +281,9 @@ public class Room {
         for (Shovel shovel: shovels)
             if (shovel.getPosition().equals(position))
                 return shovel;
+        for (Leash leash: leashes)
+            if (leash.getPosition().equals(position))
+                return leash;
         return null;
 
     }

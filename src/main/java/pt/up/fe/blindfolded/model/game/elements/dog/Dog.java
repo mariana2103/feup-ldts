@@ -1,8 +1,12 @@
 package pt.up.fe.blindfolded.model.game.elements.dog;
 
 import pt.up.fe.blindfolded.model.game.elements.NPC;
+import pt.up.fe.blindfolded.model.game.elements.gameObjects.GameObject;
+import pt.up.fe.blindfolded.model.game.elements.gameObjects.Leash;
 
-public class Dog extends NPC {
+import java.util.List;
+
+public class Dog extends NPC implements GameObject {
     private DogState currentDogState;
     private DogDirection currentDogDirection;
     private int leftBound;
@@ -23,6 +27,7 @@ public class Dog extends NPC {
     public DogState getState() {
         return currentDogState;
     }
+
     public void setState(DogState state) {
         currentDogState = state;
     }
@@ -30,13 +35,72 @@ public class Dog extends NPC {
     public DogDirection getDirection() {
         return currentDogDirection;
     }
+
     public void setDirection(DogDirection direction) {
         currentDogDirection = direction;
     }
 
-    public int getLeftBound() { return leftBound; }
-    public int getRightBound() { return rightBound; }
+    public int getLeftBound() {
+        return leftBound;
+    }
 
-    public boolean isMovingRight() { return movingRight; }
-    public void setMovingRight(boolean movingRight) { this.movingRight = movingRight; }
+    public int getRightBound() {
+        return rightBound;
+    }
+
+    public boolean isMovingRight() {
+        return movingRight;
+    }
+
+    public void setMovingRight(boolean movingRight) {
+        this.movingRight = movingRight;
+    }
+
+    @Override
+    public String getInfo() {
+        return "";
+    }
+
+    @Override
+    public void setInfo(String info) {
+
+    }
+
+    @Override
+    public boolean isUnlocked() {
+        return false;
+    }
+
+    @Override
+    public String getInfoUnlocked() {
+        return "";
+    }
+
+    @Override
+    public void setInfoUnlocked(String infoUnlocked) {
+
+    }
+
+    @Override
+    public void interact() {
+        interact(null);
+    }
+    public void interact(List<GameObject> inventory) {
+        // If this object is already a Dog, no need for pattern matching
+        if (this instanceof Dog) {
+            for (GameObject item : inventory) {
+                // Check if the item in the inventory is a leash
+                if (item instanceof Leash) {
+                    this.setState(new IdleState(currentDogState.getDirection())); // Change the dog's state to idle
+                    System.out.println("The dog has been calmed using the leash!");
+                    return; // Exit after making the dog idle
+                }
+            }
+            System.out.println("The dog remains active. You need a leash to calm it.");
+        } else {
+            System.out.println("Interaction not supported for this object.");
+        }
+    }
+
+
 }
