@@ -14,23 +14,18 @@ import java.util.List;
 
 public class DogController extends GameController {
     private long lastMovement;
-    private final List<Dog> dogs;
     private static boolean moving =true;
 
     public DogController(Room room) {
         super(room);
-        this.dogs = room.getDogs();
+        List<Dog> dogs = room.getDogs();
     }
 
-    public static void setStoped() {
+    public static void setStopped() {
         moving = false;
     };
 
-    public static void setMoving() {
-        moving = true;
-    };
-
-    public static boolean isStoped() {
+    public static boolean isStopped() {
         return (!moving);
     }
 
@@ -42,53 +37,68 @@ public class DogController extends GameController {
             }
             this.lastMovement = time;
         }
-        else if (!moving){
-            for (Dog dog : getModel().getDogs()) {
-                dog.setState(new IdleState(DogDirection.LEFT));
-            }
-
-        }
     }
-
-    private void moveDog(Dog dog) {
+    public void moveDog(Dog dog) {
         Position currentPos = dog.getPosition();
-        Position nextPos;
-
-        // Check the position in front of the dog
-        if (dog.isMovingRight()) {
-            nextPos = new Position(currentPos.getX() + 1, currentPos.getY());
-            if (!getModel().isEmpty(nextPos) || currentPos.getX() >= dog.getRightBound()) {
-                // Hit obstacle or boundary while moving right - change direction
-                dog.setMovingRight(false);
-                dog.setDirection(DogDirection.LEFT);
-                dog.setState(new WalkingState(DogDirection.LEFT));
-                // Try moving left immediately
-                nextPos = new Position(currentPos.getX() - 1, currentPos.getY());
-            }
-        } else {
-            nextPos = new Position(currentPos.getX() - 1, currentPos.getY());
-            if (!getModel().isEmpty(nextPos) || currentPos.getX() <= dog.getLeftBound()) {
-                // Hit obstacle or boundary while moving left - change direction
-                dog.setMovingRight(true);
-                dog.setDirection(DogDirection.RIGHT);
-                dog.setState(new WalkingState(DogDirection.RIGHT));
-                // Try moving right immediately
-                nextPos = new Position(currentPos.getX() + 1, currentPos.getY());
-            }
-        }
+        Position nextPos = getNextPosition(dog, currentPos);
 
         // Move the dog if the new position is valid
         if (isValidPosition(nextPos)) {
             dog.setPosition(nextPos);
+            updateDogState(dog);
 
-            // Update state to walking in current direction
-            DogDirection direction = dog.isMovingRight() ? DogDirection.RIGHT : DogDirection.LEFT;
-            dog.setState(new WalkingState(direction));
-
+            // Interaction with Winston: decrease velocity if positions match
             if (getModel().getWinston().getPosition().equals(nextPos)) {
-                getModel().getWinston().decreasevelocity();
+                getModel().getWinston().decreaseVelocity();
             }
         }
+    }
+
+    private Position getNextPosition(Dog dog, Position currentPos) {
+        Position nextPos;
+        if (dog.isMovingRight()) {
+            nextPos = moveRight(dog, currentPos);
+        } else {
+            nextPos = moveLeft(dog, currentPos);
+        }
+        return nextPos;
+    }
+
+    private Position moveRight(Dog dog, Position currentPos) {
+        Position nextPos = new Position(currentPos.getX() + 1, currentPos.getY());
+        if (!getModel().isEmpty(nextPos) || currentPos.getX() >= dog.getRightBound()) {
+            // Hit obstacle or boundary while moving right - change direction
+            changeDirectionToLeft(dog);
+            nextPos = new Position(currentPos.getX() - 1, currentPos.getY());  // Try moving left
+        }
+        return nextPos;
+    }
+
+    private Position moveLeft(Dog dog, Position currentPos) {
+        Position nextPos = new Position(currentPos.getX() - 1, currentPos.getY());
+        if (!getModel().isEmpty(nextPos) || currentPos.getX() <= dog.getLeftBound()) {
+            // Hit obstacle or boundary while moving left - change direction
+            changeDirectionToRight(dog);
+            nextPos = new Position(currentPos.getX() + 1, currentPos.getY());  // Try moving right
+        }
+        return nextPos;
+    }
+
+    private void changeDirectionToLeft(Dog dog) {
+        dog.setMovingRight(false);
+        dog.setDirection(DogDirection.LEFT);
+        dog.setState(new WalkingState(DogDirection.LEFT));
+    }
+
+    private void changeDirectionToRight(Dog dog) {
+        dog.setMovingRight(true);
+        dog.setDirection(DogDirection.RIGHT);
+        dog.setState(new WalkingState(DogDirection.RIGHT));
+    }
+
+    private void updateDogState(Dog dog) {
+        DogDirection direction = dog.isMovingRight() ? DogDirection.RIGHT : DogDirection.LEFT;
+        dog.setState(new WalkingState(direction));
     }
 
     private boolean isValidPosition(Position position) {
@@ -98,5 +108,6 @@ public class DogController extends GameController {
                 position.getY() < getModel().getHeight() &&
                 getModel().isEmpty(position);
     }
+
 
 }

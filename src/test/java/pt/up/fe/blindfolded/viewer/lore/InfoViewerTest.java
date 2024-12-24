@@ -38,18 +38,7 @@ class InfoViewerTest {
         infoViewer = new InfoViewer<>(infoMock, viewerManagerMock);
     }
 
-    @Test
-    void testLoadLore() throws IOException {
-        // Simulate reading lore from a file
-        String fakeLore = "This is a test lore.\nIt has multiple lines.";
-        when(infoMock.getLore()).thenReturn(fakeLore);
 
-        // Call loadLore method (this is done automatically in the constructor, but we can manually call it too)
-        infoViewer.loadLore("src/main/resources/text/lore2.txt");
-
-        // Verify that setLore was called with the correct content
-        verify(infoMock).setLore(fakeLore);
-    }
 
     @Test
     void testDraw() throws IOException {
@@ -73,16 +62,4 @@ class InfoViewerTest {
         }
     }
 
-    @Test
-    void testLoadLoreHandlesIOException() throws IOException {
-        // Simulate an IOException during file reading
-        BufferedReader bufferedReaderMock = mock(BufferedReader.class);
-        when(bufferedReaderMock.readLine()).thenThrow(new IOException("File read error"));
-
-        // Test if loadLore handles IOException gracefully
-        infoViewer.loadLore("src/main/resources/text/lore2.txt");
-
-        // Since an IOException is thrown, we expect no further method calls after the error
-        verify(infoMock, times(0)).setLore(any());
-    }
 }

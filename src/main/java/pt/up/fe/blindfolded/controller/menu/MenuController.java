@@ -28,12 +28,12 @@ public class MenuController extends Controller<Menu> {
                 break;
             case SELECT:
                 if (getModel().isSelectedExit()) game.setState(null);
-                if (getModel().isSelectedStart()){
+                else if (getModel().isSelectedStart()){
                     Questionaire.resetCurrentquestion();
                     Questionaire.resetlives();
                     game.setState(new InfoState(new Info(),game.getSpriteLoader()));
                 }
-                if (getModel().isSelectedControl()){
+                else if (getModel().isSelectedControl()){
                     game.setState(new InfoState(new Info(),game.getSpriteLoader()));
                 }
         }

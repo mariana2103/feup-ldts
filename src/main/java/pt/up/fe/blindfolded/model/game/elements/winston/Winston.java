@@ -56,11 +56,11 @@ public class Winston extends Element {
     }
 
     //increase and decrease velocity
-    public void decreasevelocity() {
+    public void decreaseVelocity() {
         this.velocity -- ;
     }
 
-    public void increasevelocity() {
+    public void increaseVelocity() {
         this.velocity ++;
     }
 
@@ -156,5 +156,6 @@ public class Winston extends Element {
     public String hasInformation() {
         return this.information;
     }
+
 }
 

@@ -37,7 +37,7 @@ public class Menu {
     }
 
     public boolean isSelectedExit() {
-        return isSelected(2);
+        return isSelected(getNumberEntries() - 1);
     }
 
     public boolean isSelectedControl() {

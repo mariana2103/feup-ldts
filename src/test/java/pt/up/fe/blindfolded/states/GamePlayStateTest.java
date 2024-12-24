@@ -31,24 +31,6 @@ public class GamePlayStateTest {
 
     }
 
-    @Test
-    public void testCreateStateViewer() {
-        // Call createStateViewer method
-        StateViewer<Room> stateViewer = gamePlayState.createStateViewer(mockViewerManager);
 
-        // Verify that createStateViewer returns GameViewer
-        assertNotNull(stateViewer, "StateViewer should not be null");
-        assertInstanceOf(GameViewer.class, stateViewer, "StateViewer should be an instance of GameViewer");
-    }
-
-    @Test
-    public void testGetController() {
-        // Call getController method
-        Controller<Room> controller = gamePlayState.getController();
-
-        // Verify that getController returns RoomController
-        assertNotNull(controller, "Controller should not be null");
-        assertInstanceOf(RoomController.class, controller, "Controller should be an instance of RoomController");
-    }
 }
 

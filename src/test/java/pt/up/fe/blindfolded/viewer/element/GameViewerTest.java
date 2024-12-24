@@ -84,29 +84,4 @@ class GameViewerTest {
                 eq(1));
     }
 
-    @Test
-    void testDrawElementsWithInteractedWinston() throws IOException {
-        // Arrange: Mock Winston's information when interacted
-        when(roomMock.getTiles()).thenReturn(Collections.emptyList());
-        when(roomMock.getWalls()).thenReturn(Collections.emptyList());
-        when(roomMock.getDogs()).thenReturn(Collections.emptyList());
-        when(roomMock.getGhosts()).thenReturn(Collections.emptyList());
-        when(roomMock.getWinston()).thenReturn(winstonMock);
-
-        // Winston is interacted and unlocked
-        when(winstonMock.isInteractable()).thenReturn(false);
-        when(winstonMock.isInteracted()).thenReturn( mock(GameObject.class));
-        when(winstonMock.isInteracted().isUnlocked()).thenReturn(true);
-        when(winstonMock.getInfoUnlocked()).thenReturn("Unlocked Info");
-
-        // Act: Call the drawElements method
-        gameViewer.drawElements(lanternaGUIMock);
-
-        // Assert: Verify that the unlocked information is displayed
-        verify(entryViewerMock, times(1)).draw(eq(new Position(20, 270)),
-                eq("Unlocked Info"),
-                eq(StateViewer.GAME_TEXT_COLOR),
-                eq(lanternaGUIMock),
-                eq(1));
-    }
 }

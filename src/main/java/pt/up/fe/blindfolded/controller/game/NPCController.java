@@ -33,7 +33,7 @@ public class NPCController extends GameController {
         if (getModel().isEmpty(position)) {
             npcObject.setPosition(position);
             if (getModel().getWinston().getPosition().equals(position))
-                getModel().getWinston().decreasevelocity();
+                getModel().getWinston().decreaseVelocity();
 
         }
     }

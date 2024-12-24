@@ -17,11 +17,15 @@ application {
     mainClass = 'pt.up.fe.blindfolded.Main'
 }
 
-pitest {
-    targetClasses = ['main/**']  // Specify the classes to mutate
-    targetTests = ['test/**']    // Specify the tests to run
-    mutators = ['DEFAULTS']                  // Specify mutators
+application {
+    mainClass = 'pt.up.fe.blindfolded.Main'  // Correctly specifying the main class for your application
 }
+
+pitest {
+    junit5PluginVersion = '1.2.0'
+    pitestVersion = '1.15.0'
+}
+
 
 dependencies {
     testImplementation platform('org.junit:junit-bom:5.10.0')
@@ -43,3 +47,5 @@ java {
         languageVersion = JavaLanguageVersion.of(17)
     }
 }
+
+

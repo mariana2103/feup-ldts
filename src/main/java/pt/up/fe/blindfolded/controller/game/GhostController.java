@@ -39,7 +39,7 @@ public class GhostController extends GameController {
         }
     }
 
-    private Position calculateNextPosition(Ghost ghost) {
+    Position calculateNextPosition(Ghost ghost) {
         Position currentPos = ghost.getPosition();
         Position center = new Position(
                 (ghost.getLeftBound() + ghost.getRightBound()) / 2,
@@ -77,7 +77,7 @@ public class GhostController extends GameController {
         return new Position(nextX, nextY);
     }
 
-    private void updateGhostDirection(Ghost ghost, Position currentPos, Position nextPos) {
+    void updateGhostDirection(Ghost ghost, Position currentPos, Position nextPos) {
         if (nextPos.getX() > currentPos.getX()) {
             ghost.setDirection(GhostDirection.RIGHT);
         } else if (nextPos.getX() < currentPos.getX()) {
@@ -89,13 +89,13 @@ public class GhostController extends GameController {
         }
     }
 
-    private void moveGhost(Ghost ghost, Position nextPosition) {
+    void moveGhost(Ghost ghost, Position nextPosition) {
         if (isValidPosition(nextPosition)) {
             ghost.setState(new AliveState(ghost.getDirection()));
             ghost.setPosition(nextPosition);
 
             if (getModel().getWinston().getPosition().equals(nextPosition)) {
-                getModel().getWinston().decreasevelocity();
+                getModel().getWinston().decreaseVelocity();
             }
         } else {
             ghost.setState(new AliveState(ghost.getDirection()));
